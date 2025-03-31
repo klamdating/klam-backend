@@ -1,0 +1,134 @@
+body.login-page {background: #e0dddd;}
+.login-box{
+    width: 360px;
+    margin: 7% auto;
+}
+.login-logo{
+    font-size: 35px;
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+.login-box .panel-heading { text-align: center; }
+.old_img{ margin-top: 10px; }
+.invalid-feedback,.error-message {
+    width: 100%;
+    margin-top: .25rem;
+    color: #e3342f;
+    font-weight: bold;
+}
+.red_lab{ 
+    color: #ff0000;
+    font-size: 14px;
+    font-weight: bold;
+}
+.pl-0{ padding-left: 0; }
+.txtFntSze ul{ padding: 0; }
+.txtFntSze ul li {
+    float: left;
+    padding-left: 10px;
+    text-decoration: none;
+    list-style: none;
+}
+
+.eye-icon-fa{
+	display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor:pointer;
+  pointer-events:auto!important;
+  font-size:18px;
+}
+
+.cp{
+  top: 23px !important ;
+  right: 11px !important ;
+}
+
+    #suggestions {
+		padding-left:0px;
+        background-color: #f5f5f5;
+        width: 250px;
+        border: 1px solid #e2e2e2;
+        max-height: 200px;
+        overflow-y: auto;
+        display: none;
+        position: absolute;
+        /* Position it absolutely relative to the input field */
+        z-index: 1000;
+        /* Ensure it appears above other elements */
+        border-radius: 3px;
+        /* Add some border radius for a softer look */
+    }
+
+    #suggestions li {
+        list-style: none;
+        padding: 5px;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    #suggestions li:hover {
+        background-color: #3E3E3E;
+        color: #fff;
+    }
+
+    #suggestions li:first-child {
+        border-top: 1px solid #e2e2e2;
+        /* Add a top border for separation */
+    }
+
+    #suggestions li:last-child {
+        border-bottom: 1px solid #e2e2e2;
+        /* Add a bottom border for separation */
+    }
+	.pad0px {padding-left:0px;}
+	
+	#imageInput-error {margin-top:10px;display: block;}
+	.exist_image {margin-top:10px;color:#000 !important;}
+	.image-preview {display:none;margin-top:10px;}
+	.upload_img input {
+  width: 100%;
+}
+.pwdForm .has-feedback label ~ .form-control-feedback{top:0;}
+.red_lab {margin-top:10px;}
+
+
+
+.header_notofication {
+  padding: 0 10px;
+  color: #090909;
+  font-size: 20px;
+  vertical-align: middle;
+  position: relative;
+}
+ /**
+.header_notofication:after {
+  width: 7px;
+  height: 7px;
+  background: #ee0c85;
+  position: absolute;
+  content: "";
+  top: 4px;
+  border-radius: 10px;
+  right: 10px;
+}
+ **/
+
+.notifocaton_count {
+  position: absolute;
+  font-size: 11px;
+  background: #ee0c85;
+  width: 20px;
+  height: 20px;
+  color: #fff;
+  text-align: center;
+  border-radius: 20px;
+  padding: 1px;
+  top: -4px;
+  right: 0px;
+}
+
+ #toast-container > div {
+  opacity: 1!important;
+}

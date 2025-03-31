@@ -1,0 +1,46 @@
+{
+    "msg": "Success",
+    "status": 200,
+    "data": [
+        {
+            "id": 1,
+            "title": "Yes to Love, Yes to More:\nStart Saying Yes!",
+            "description": "Say \"Yes\" to interesting people!\nSwipe right or tap the yes icon to show you're interested. If they say \"Yes\" too, it's a match!",
+            "video": "https://d2k9l1d2zmaw8q.cloudfront.net/AGAPI-1.mp4",
+            "created_at": "2024-05-23 04:59:48",
+            "updated_at": "2024-05-23 04:59:48"
+        },
+        {
+            "id": 2,
+            "title": "Not Feeling It?\nSwipe No & Keep Exploring",
+            "description": "See someone you like? Swipe right!\nNot feeling it? Swipe left or tap the \"No\" icon to keep exploring. It's that easy!",
+            "video": "https://d2k9l1d2zmaw8q.cloudfront.net/AGAPI-3.mp4",
+            "created_at": "2024-05-23 05:01:42",
+            "updated_at": "2024-05-23 05:01:42"
+        },
+        {
+            "id": 3,
+            "title": "Superlike:\nShow Your Super Interest!",
+            "description": "Stand out with a Superlike!\nInstantly notify top profiles of your high interest, see who’s Superliked you, and track your Superlikes. Connect, explore, and make every swipe count!",
+            "video": "https://d2k9l1d2zmaw8q.cloudfront.net/AGAPI-4.mp4",
+            "created_at": "2024-05-23 05:02:23",
+            "updated_at": "2024-05-23 05:02:23"
+        },
+        {
+            "id": 4,
+            "title": "Discover Live:\nConnect with Real-Time Interaction",
+            "description": "Experience instant connections with Discover Live. Explore live streams from users worldwide, ready to engage. Start connecting now!",
+            "video": "https://d2k9l1d2zmaw8q.cloudfront.net/AGAPI-5.mp4",
+            "created_at": "2024-05-23 05:03:32",
+            "updated_at": "2024-05-23 05:03:32"
+        },
+        {
+            "id": 5,
+            "title": "Connect Before You Match:\nUnlock Chat Requests",
+            "description": "Send chat requests from profiles.\nGet to know someone before swiping.\nStart chatting upon acceptance.\nConnect smarter, match better!",
+            "video": "https://d2k9l1d2zmaw8q.cloudfront.net/AGAPI-6.mp4",
+            "created_at": "2024-05-23 05:04:20",
+            "updated_at": "2024-05-23 05:04:20"
+        }
+    ]
+}

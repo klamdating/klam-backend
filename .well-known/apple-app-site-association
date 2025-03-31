@@ -1,0 +1,27 @@
+{
+  "applinks": {
+      "details": [
+           {
+             "appIDs": [ "USGB87D9MX.com.agapimouapp.production" ],
+             "components": [
+               {
+                  "#": "no_universal_links",
+                  "exclude": true,
+                  "comment": "Matches any URL with a fragment that equals no_universal_links and instructs the system not to open it as a universal link."
+               },
+               {
+                  "/": "/referralCode/*",
+                  "comment": "Matches any URL with a path that starts with /referralCode/."
+               },
+               {
+                  "/": "/liveStream/*",
+                  "comment": "Matches any URL with a path that starts with /liveStream/."
+               }
+             ]
+           }
+       ]
+   },
+   "webcredentials": {
+      "apps": [ "USGB87D9MX.com.agapimouapp.production" ]
+   }
+}
