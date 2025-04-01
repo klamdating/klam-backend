@@ -121,14 +121,14 @@ class UserController extends Controller
             $tempData['expire_date']           = $userData->expire_date;
 
             $this->data->userInfo          = $tempData;
-            $bodyType                      = DB::table('body_types')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
-            if (count($bodyType)) {
-                foreach ($bodyType as $bVal) {
-                    $bVal->is_selected = ($userData->body_types == $bVal->id) ? 1 : 0;
-                    $dataBodyType[] = $bVal;
-                }
-            }
-            $this->data->bodyType = $dataBodyType;
+            // $bodyType                      = DB::table('body_types')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
+            // if (count($bodyType)) {
+            //     foreach ($bodyType as $bVal) {
+            //         $bVal->is_selected = ($userData->body_types == $bVal->id) ? 1 : 0;
+            //         $dataBodyType[] = $bVal;
+            //     }
+            // }
+            // $this->data->bodyType = $dataBodyType;
 
             $drinking = DB::table('drinking')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
             if (count($drinking)) {
@@ -149,7 +149,8 @@ class UserController extends Controller
             $this->data->gender = $datagender;
 
              $heightOptions =  Config::get('constants.height_units');
-            $selectedUnit = $userData->height_unit ?? 'feet_inches';
+           
+            $selectedUnit = $userData->height_unit ?? 'meters_cm';
             $heightData = $heightOptions[$selectedUnit];
             $this->data->height = $heightOptions[$selectedUnit];
          
@@ -247,24 +248,24 @@ class UserController extends Controller
 
 
             ////
-            $drinking = DB::table('partner')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
-            if (count($drinking)) {
-                foreach ($drinking as $dVal) {
-                    $dVal->is_selected = ($userData->partner == $dVal->id) ? 1 : 0;
-                    $partners[] = $dVal;
-                }
-            }
-            $this->data->partners = $partners;
+            // $drinking = DB::table('partner')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
+            // if (count($drinking)) {
+            //     foreach ($drinking as $dVal) {
+            //         $dVal->is_selected = ($userData->partner == $dVal->id) ? 1 : 0;
+            //         $partners[] = $dVal;
+            //     }
+            // }
+            // $this->data->partners = $partners;
 
 
-            $drinking = DB::table('fantasy_sub')->where('status', 1)->select('id', 'name', 'fantasy_id as partner_id')->orderBy('name', 'asc')->get()->toArray();
-            if (count($drinking)) {
-                foreach ($drinking as $dVal) {
-                    $dVal->is_selected = ($userData->sub_fantasy == $dVal->id) ? 1 : 0;
-                    $some3[] = $dVal;
-                }
-            }
-            $this->data->fantasy = $some3;
+            // $drinking = DB::table('fantasy_sub')->where('status', 1)->select('id', 'name', 'fantasy_id as partner_id')->orderBy('name', 'asc')->get()->toArray();
+            // if (count($drinking)) {
+            //     foreach ($drinking as $dVal) {
+            //         $dVal->is_selected = ($userData->sub_fantasy == $dVal->id) ? 1 : 0;
+            //         $some3[] = $dVal;
+            //     }
+            // }
+            // $this->data->fantasy = $some3;
 
 
 
