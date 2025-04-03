@@ -299,6 +299,8 @@ class AuthController extends Controller
 					$DB->device_token = $request->device_token;
 					$DB->app_version  = $request->app_version;
 					$DB->os_version   = $request->os_version;
+                    $DB->first_name   = $request->first_name;
+                    $DB->last_name   = $request->last_name;
 					$DB->password     = Hash::make('octal@123');
 					$DB->country      = $phonecode->id;
                     $DB->referral_code      = time().newOtp();

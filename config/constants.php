@@ -23,9 +23,9 @@ return [
     'MUTUAL_MATCH_THRESHOLD_FOR_REWARD' => 30,
     'MUTUAL_MATCH_NO_FOR_REWARD' => 5,
     'STREAK_NO_FOR_REWARD' => 7,
-    'FREE_SUBSCRIPTION_PROFILE_LIKE_THRESHOLD' => 7, // 7
-    'FREE_SUBSCRIPTION_PROFILE_VIEW' => 15, //15
-    'FREE_SUBSCRIPTION_PROFILE_SUPER_LIKE_LIFE_TIME_THRESHOLD' => 20, // 20
+    'FREE_SUBSCRIPTION_PROFILE_LIKE_THRESHOLD' => 7, 
+    'FREE_SUBSCRIPTION_PROFILE_VIEW' => 15,
+    'FREE_SUBSCRIPTION_PROFILE_SUPER_LIKE_LIFE_TIME_THRESHOLD' => 20, 
     'FREE_SUBSCRIPTION_PROFILE_SUPER_LIKE_THRESHOLD' => 1,
     'FREE_SUBSCRIPTION_PROFILE_MAY_BE_LATER_THRESHOLD' => 3,
 	'FAQ_CATEGORY' => [
@@ -34,12 +34,12 @@ return [
     ],
 	'height_units' => [
         'feet_inches' => [
-            'feet' => range(1, 7), // Feet range from 1 to 7
-            'inches' => range(1, 11), // Inches range from 1 to 11
+            'feet' => ["1", "2", "3", "4", "5", "6", "7"], // Feet range from 1 to 7
+            'inches' => ["0","1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"], // Inches range from 1 to 11
         ],
         'meters_cm' => [
-            'meters' => range(0.30, 2.13, 0.01), // Meters range from 0.30 to 2.13
-            'cm' => range(2.54, 29.94, 0.01), // cm range from 2.54 to 29.94
+            'meters' => ["0.30 m", "0.40 m", "0.50 m", "0.60 m", "0.70 m", "0.80 m", "0.90 m", "1.00 m", "1.10 m", "1.20 m", "1.30 m", "1.40 m", "1.50 m", "1.60 m", "1.70 m", "1.80 m", "1.90 m", "2.00 m", "2.10 m", "2.13 m"], 
+            'cm' => ["2.54 cm", "5 cm", "10 cm", "15 cm", "20 cm", "25 cm", "29.94 cm"], 
         ],
     ],
 ];
