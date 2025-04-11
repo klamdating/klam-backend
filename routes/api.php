@@ -49,6 +49,7 @@ Route::group(['middleware' => ['log']], function () {
 		Route::get('/getMe', 'api\UserController@getMe')->name('getMe');
         Route::get('/getIds', 'api\UserController@getIds')->name('getIds');
 		Route::post('/reactUser', 'api\UserController@reactUser')->name('reactUser');
+		Route::post('/verifyPhoto', 'api\UserController@verifyPhoto')->name('verifyPhoto');
 		Route::post('/reportUser', 'api\UserController@reportUser')->name('reportUser');
 		Route::post('/purchaseCoin', 'api\UserController@purchaseCoin')->name('purchaseCoin');
 

@@ -5,38 +5,38 @@
 	    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta content="" name="description" />
 	    <meta content="webthemez" name="author" />
-	    <title>Agapi Mou</title>
+	    <title>{{ env('APP_NAME') }}</title>
 
 
-        <link href={{ asset('images/favicon-32x32.png') }} rel=icon sizes=32x32 type=image/png>
-        <link href={{ asset('images/favicon-16x16.png') }} rel=icon sizes=16x16 type=image/png>
-        <link href={{ asset('images/apple-touch-icon.png') }} rel=apple-touch-icon>
+        <link href={{ asset('public/images/favicon-32x32.png') }} rel=icon sizes=32x32 type=image/png>
+        <link href={{ asset('public/images/favicon-16x16.png') }} rel=icon sizes=16x16 type=image/png>
+        <link href={{ asset('public/images/apple-touch-icon.png') }} rel=apple-touch-icon>
 
 	    <link rel="shortcut icon" type="image/x-icon" href="{{ url('favicon.ico')}}">
 	    <!-- Bootstrap Styles-->
-	    <link href="{{ asset('assets/css/bootstrap.css') }}" rel="stylesheet" />
+	    <link href="{{ asset('public/assets/css/bootstrap.css') }}" rel="stylesheet" />
 	    <!-- FontAwesome Styles-->
-	    <link href="{{ asset('assets/css/font-awesome.css') }}" rel="stylesheet" />
+	    <link href="{{ asset('public/assets/css/font-awesome.css') }}" rel="stylesheet" />
 	    <!-- Morris Chart Styles-->
-	    <link href="{{ asset('assets/js/morris/morris-0.4.3.min.css') }}" rel="stylesheet" />
+	    <link href="{{ asset('public/assets/js/morris/morris-0.4.3.min.css') }}" rel="stylesheet" />
 	    <!-- Custom Styles-->
-	    <link href="{{ asset('assets/css/custom-styles.css') }}?id=<?php echo rand();  ?>" rel="stylesheet" />
+	    <link href="{{ asset('public/assets/css/custom-styles.css') }}?id=<?php echo rand();  ?>" rel="stylesheet" />
 	    <!-- Google Fonts-->
 	    <link href='http://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css' />
-	    <!--<link rel="stylesheet" href="{{ asset('assets/js/Lightweight-Chart/cssCharts.css') }}"> -->
+	    <!--<link rel="stylesheet" href="{{ asset('public/assets/js/Lightweight-Chart/cssCharts.css') }}"> -->
 
-		<script src="{{ asset('assets/js/jquery-3.7.1.min.js') }}"></script>
-		<script src="{{ asset('assets/js/jquery-migrate.min.js') }}"></script>
+		<script src="{{ asset('public/assets/js/jquery-3.7.1.min.js') }}"></script>
+		<script src="{{ asset('public/assets/js/jquery-migrate.min.js') }}"></script>
 	   
 	
-	    <script src="{{ asset('assets/js/bootstrap.min.js') }}"></script>
+	    <script src="{{ asset('public/assets/js/bootstrap.min.js') }}"></script>
 
-	    <link href="{{ asset('css/toastr.min.css') }}" rel="stylesheet">
-	    <script src="{{ asset ('js/toastr.min.js') }}"></script>
+	    <link href="{{ asset('public/css/toastr.min.css') }}" rel="stylesheet">
+	    <script src="{{ asset ('public/js/toastr.min.js') }}"></script>
 
-	    <link href="{{ asset('assets/css/admin-custom.css') }}?id=<?php echo rand();  ?>" rel="stylesheet">
-		<script src="{{ asset ('js/admin/jquery.validate.min.js') }}?id=<?php echo rand();  ?>"></script>
-		<script src="{{ asset ('js/admin/jquery.validate_custom.min.js') }}?id=<?php echo rand();  ?>"></script>
+	    <link href="{{ asset('public/assets/css/admin-custom.css') }}?id=<?php echo rand();  ?>" rel="stylesheet">
+		<script src="{{ asset ('public/js/admin/jquery.validate.min.js') }}?id=<?php echo rand();  ?>"></script>
+		<script src="{{ asset ('public/js/admin/jquery.validate_custom.min.js') }}?id=<?php echo rand();  ?>"></script>
 		
 	</head>
     <body>
@@ -57,29 +57,29 @@
 	</div>
 
     <!-- Metis Menu Js -->
-    <script src="{{ asset('assets/js/jquery.metisMenu.js') }}"></script>
+    <script src="{{ asset('public/assets/js/jquery.metisMenu.js') }}"></script>
     <!-- Morris Chart Js -->
-    <!-- <script src="{{ asset('assets/js/morris/raphael-2.1.0.min.js') }}"></script>
-    <script src="{{ asset('assets/js/morris/morris.js') }}"></script> -->
+    <!-- <script src="{{ asset('public/assets/js/morris/raphael-2.1.0.min.js') }}"></script>
+    <script src="{{ asset('public/assets/js/morris/morris.js') }}"></script> -->
 
 
-	<script src="{{ asset('assets/js/easypiechart.js') }}"></script>
-	<script src="{{ asset('assets/js/easypiechart-data.js') }}"></script>
+	<script src="{{ asset('public/assets/js/easypiechart.js') }}"></script>
+	<script src="{{ asset('public/assets/js/easypiechart-data.js') }}"></script>
 
-	 <script src="{{ asset('assets/js/Lightweight-Chart/jquery.chart.js') }}"></script>
+	 <script src="{{ asset('public/assets/js/Lightweight-Chart/jquery.chart.js') }}"></script>
 
     <!-- Custom Js -->
-    <script src="{{ asset('assets/js/custom-scripts.js') }}"></script>
+    <script src="{{ asset('public/assets/js/custom-scripts.js') }}"></script>
 
 
     <!-- Chart Js -->
     <!--
-    <script type="text/javascript" src="{{ asset('assets/js/chart.min.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('assets/js/chartjs.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('public/assets/js/chart.min.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('public/assets/js/chartjs.js') }}"></script>
     -->
 
-<script src="{{ asset ('assets/js/bootstrap-datepicker.js') }}"></script>
-	<link href="{{ asset('assets/css/bootstrap-datepicker.css') }}" rel="stylesheet">
+<script src="{{ asset ('public/assets/js/bootstrap-datepicker.js') }}"></script>
+	<link href="{{ asset('public/assets/css/bootstrap-datepicker.css') }}" rel="stylesheet">
 <script type="text/javascript">
     $(function() {
 	

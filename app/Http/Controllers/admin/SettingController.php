@@ -38,18 +38,7 @@ class SettingController extends Controller
                 'min' => 'Block profile report count min length 1.',
                 'max' => 'Block profile report count max length 999.',
             ],
-            'free_coins_nu' => [
-                'required' => 'Free coins for new user is required.',
-                'numeric' => 'Free coins for new user only digits.',
-                'min' => 'Free coins for new user min length 1.',
-                'max' => 'Free coins for new user max length 999.',
-            ],
-            'free_coins_rf' => [
-                'required' => 'Free coins for refer friends is required.',
-                'numeric' => 'Free coins for refer friends only digits.',
-                'min' => 'Free coins for refer friends min length 1.',
-                'max' => 'Free coins for refer friends max length 999.',
-            ],
+           
             'no_in_u_c_select' => [
                 'required' => 'Number of interest user can select is required.',
                 'numeric' => 'Number of interest user can select only digits.',
@@ -80,8 +69,6 @@ class SettingController extends Controller
             array(
                 'warning_prc' => 'required|numeric|min:1|max:999',
                 'block_prc' => 'required|numeric|min:1|max:999',
-                'free_coins_nu' => 'required|numeric|min:1|max:9999',
-                'free_coins_rf' => 'required|numeric|min:1|max:9999',
                 'no_in_u_c_select' => 'required|numeric|min:3|max:9',
                 'photo_min_limit' => 'required|numeric|min:1|max:999',
                 'photo_max_limit' => 'required|numeric|min:1|max:999',
@@ -117,20 +104,20 @@ class SettingController extends Controller
                     'value' => $request->input('block_prc')
                 ]
             );
-            Setting::updateOrInsert(
-                ['name' => 'Free Coins For New User'],
-                [
-                    'name' => 'Free Coins For New User',
-                    'value' => $request->input('free_coins_nu')
-                ]
-            );
-            Setting::updateOrInsert(
-                ['name' => 'Free Coins For Refer Friends'],
-                [
-                    'name' => 'Free Coins For Refer Friends',
-                    'value' => $request->input('free_coins_rf')
-                ]
-            );
+            // Setting::updateOrInsert(
+            //     ['name' => 'Free Coins For New User'],
+            //     [
+            //         'name' => 'Free Coins For New User',
+            //         'value' => $request->input('free_coins_nu')
+            //     ]
+            // );
+            // Setting::updateOrInsert(
+            //     ['name' => 'Free Coins For Refer Friends'],
+            //     [
+            //         'name' => 'Free Coins For Refer Friends',
+            //         'value' => $request->input('free_coins_rf')
+            //     ]
+            // );
             Setting::updateOrInsert(
                 ['name' => 'Number of Interest User Can Select'],
                 [

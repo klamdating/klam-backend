@@ -2,8 +2,11 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\checkPermission;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
+use Carbon\Carbon;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -46,6 +49,17 @@ Route::get('/liveStream', function () {
     }
 
     return "Welcome";
+});
+
+Route::get('/generate-captcha', function () {
+    $captcha = Str::random(6); 
+    Session::put('captcha', [
+        'code' => $captcha,
+        'expires_at' => now()->addMinutes(2), 
+        'attempts' => 0, 
+    ]);
+
+    return response()->json(['captcha' => $captcha]);
 });
 
 Route::get('/referralCode', function () {

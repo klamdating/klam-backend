@@ -32,11 +32,11 @@
       </li>
 
 
-      @can('SUB_ADMIN_LIST')
+      <!-- @can('SUB_ADMIN_LIST')
       <li>
         <a class="{{ ($segment2=='sub-admin-list') ? 'active-menu' : '' }}" href="{{Route('admin.listSubadmin')}}"><i class="fa fa-user"></i>Sub-Admin Management</a>
       </li>
-      @endcan
+      @endcan -->
 	   @can('USER_LIST')
       <li>
         <a class="{{ (request()->is('admin/user-list') || $segment2=='users') ? 'active-menu' : '' }}" href="{{Route('admin.listUsers')}}"><i class="fa fa-user"></i>User Management</a>
@@ -117,11 +117,11 @@
           </li>
           @endcan
 
-          @can('STANDOUT_FEATURE_LIST')
+          <!-- @can('STANDOUT_FEATURE_LIST')
           <li>
             <a class="{{ ($segment2=='standout-list') ? 'active-menu' : '' }}" href="{{Route('admin.Standoutlist')}}">Standout Feature List</a>
           </li>
-          @endcan
+          @endcan -->
 
           @can('PARTNER_LIST')
           <li>
@@ -131,6 +131,16 @@
           @can('GENDER_LIST')
           <li>
             <a class="{{ (request()->is('admin/dropdown/index/genders')|| request()->is('admin/dropdown/add/genders') || $segment5=='genders') ? 'active-menu' : '' }}" href="{{ url('admin/dropdown/index/genders') }}"> Gender List</a>
+          </li>
+          @endcan
+          @can('ETHNICITY_LIST')
+          <li>
+            <a class="{{ (request()->is('admin/dropdown/index/ethnicitys')|| request()->is('admin/dropdown/add/ethnicitys') || $segment5=='ethnicitys') ? 'active-menu' : '' }}" href="{{ url('admin/dropdown/index/ethnicitys') }}"> Ethnicity List</a>
+          </li>
+          @endcan
+          @can('LANGUAGE_LIST')
+          <li>
+            <a class="{{ (request()->is('admin/dropdown/index/languages')|| request()->is('admin/dropdown/add/languages') || $segment5=='languages') ? 'active-menu' : '' }}" href="{{ url('admin/dropdown/index/languages') }}"> Languages List</a>
           </li>
           @endcan
     <!--
@@ -149,18 +159,18 @@
         <a class="{{ ($segment2=='subscription-plans') ? 'active-menu' : '' }}" href="{{Route('SubscriptionPlan.index')}}"><i class="fa fa-money"></i>Subscription Management</a>
       </li>
       @endcan
-      @can('GIFT_MANAGEMENT_LIST')
+      <!-- @can('GIFT_MANAGEMENT_LIST')
       <li>
         <a class="{{ ($segment2=='gift-manager-list' or $segment2=='gift-purchase-list'  ) ? 'active-menu' : '' }}" href="{{Route('admin.GiftManagerlist')}}"><i class="fa fa-gift"></i>Gift Management</a>
 
       </li>
-      @endcan
-      @can('COIN_MANAGEMENT_LIST')
+      @endcan -->
+      <!-- @can('COIN_MANAGEMENT_LIST')
       <li>
         <a class="{{ ($segment2=='coin-manager-list' or $segment2=='coin-purchase-list' ) ? 'active-menu' : '' }}" href="{{Route('admin.CoinManagerlist')}}"><i class="fa fa-money"></i>Coin Pack Management</a>
 
       </li>
-      @endcan
+      @endcan -->
       @can('REPORT_MANAGEMENT_LIST')
       <li>
         <a class="{{ ($segment2=='report-manager-list' or $segment2=='report-manager-view' ) ? 'active-menu' : '' }}" href="{{Route('admin.ReportManagerlist')}}"><i class="fa fa-file"></i>Report Management</a>

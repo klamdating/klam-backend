@@ -30,6 +30,77 @@ class AdminLoginController extends Controller
 		return view('admin.login.admin-login');
 	}
 
+	public function adminLoginfff(Request $request)
+{
+    $messages = [
+        'password.regex' => trans('Your password must be more than 8 characters long, should contain at least 1 Uppercase, 1 Lowercase, 1 Numeric, and 1 special character.'),
+    ];
+
+    $validator = Validator::make(
+        $request->all(),
+        [
+            'username' => 'required|email|max:50',
+            'password' => [
+                'required',
+                'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*(_|[^\w])).+$/',
+                'max:20',
+                'min:8'
+            ],
+            'captcha' => 'required'
+        ],
+        $messages,
+        ['username' => 'Email']
+    );
+
+    if ($validator->fails()) {
+        return redirect()->route('login')->withErrors($validator)->withInput();
+    }
+    $captchaSession = Session::get('captcha');
+
+    if (!$captchaSession || now()->greaterThan($captchaSession['expires_at'])) {
+        return back()->withErrors(['captcha' => 'CAPTCHA expired. Please refresh and try again.'])->withInput();
+    }
+
+    if (strcasecmp($request->captcha, $captchaSession['code']) !== 0) {
+        // Increment CAPTCHA attempt count
+        $attempts = $captchaSession['attempts'] + 1;
+        Session::put('captcha.attempts', $attempts);
+
+        if ($attempts >= 5) {
+            Session::forget('captcha'); 
+            return back()->withErrors(['captcha' => 'Maximum CAPTCHA attempts reached, please try again later.'])->withInput();
+        }
+
+        return back()->withErrors(['captcha' => 'Invalid CAPTCHA code, please try again.'])->withInput();
+    }
+		Session::forget('captcha');
+		$userDetail = User::where('email', $request->username)->where('status', 0)->count();
+		$remember_me = $request->has('remember') ? true : false;
+		$roleIds = [2, 3];
+
+    if (
+        Auth::guard('admin')->attempt(['email' => $request->username, 'password' => $request->password, 'status' => 1], $remember_me) &&
+        in_array(Auth::guard('admin')->user()->role_id, $roleIds)
+    ) {
+        if ($remember_me) {
+			
+            setcookie("admin_email", $request->username, time() + (86400 * 30), "/");
+            setcookie("admin_password", $request->password, time() + (86400 * 30), "/");
+        } else {
+            setcookie("admin_email", "", time() - 3600, "/");
+            setcookie("admin_password", "", time() - 3600, "/");
+        }
+
+        return redirect()->to('admin/dashboard')->with('info', 'You are now logged in!');
+    } elseif ($userDetail) {
+        return back()->withErrors(['error' => 'Your account is deactivated by admin.'])->withInput();
+    } else {
+        return back()->withErrors(['error' => 'Wrong credentials.'])->withInput();
+    }
+}
+
+
+
 	public function adminLogin(Request $request)
 	{
 		$messages = array(
@@ -45,7 +116,25 @@ class AdminLoginController extends Controller
 			['username' => 'Email']
 		);
 
-		//echo 123;die;
+		$captchaSession = Session::get('captcha');
+
+		if (!$captchaSession || now()->greaterThan($captchaSession['expires_at'])) {
+			return back()->withErrors(['captcha' => 'CAPTCHA expired. Please refresh and try again.'])->withInput();
+		}
+	
+		if (strcasecmp($request->captcha, $captchaSession['code']) !== 0) {
+			// Increment CAPTCHA attempt count
+			$attempts = $captchaSession['attempts'] + 1;
+			Session::put('captcha.attempts', $attempts);
+	
+			if ($attempts >= 5) {
+				Session::forget('captcha'); 
+				return back()->withErrors(['captcha' => 'Maximum CAPTCHA attempts reached, please try again later.'])->withInput();
+			}
+	
+			return back()->withErrors(['captcha' => 'Invalid CAPTCHA code, please try again.'])->withInput();
+		}
+			Session::forget('captcha');
 		if ($validator->fails()) {
 			return redirect()->route('login')->withErrors($validator)->withInput();
 		} else {
@@ -77,7 +166,7 @@ class AdminLoginController extends Controller
 				return Redirect::back()->withInput();
 			}
 		}
-	} // end adminLogin()
+	} 
 
 	public function forgetPassword()
 	{
@@ -115,7 +204,7 @@ class AdminLoginController extends Controller
 					$route_url      	=  URL::to('admin/reset-new-password/' . $forgot_password_validate_string);
 					//echo $route_url;die;
 					$data = ['username' => $full_name, 'link' => $route_url];
-					echo $route_url;
+					
 					try {
 						Mail::to($email)->send(new ResetPassword($data));
 					} catch (\Exception $e) { echo $e->getMessage();die;

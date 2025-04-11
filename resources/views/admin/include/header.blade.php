@@ -6,7 +6,7 @@
             <span class="icon-bar"></span>
             <span class="icon-bar"></span>
         </button>
-        <a class="navbar-brand" href="{{ url("/")}}"><img src="{{ asset('/images/logo.png')}}" alt="Logo" width="200" /></a>
+        <a class="navbar-brand" href="{{ url("/")}}"><img src="{{ asset('public/images/logo.png')}}" alt="Logo" width="200" /></a>
 
         <div id="sideNav" href="">
             <i class="fa fa-bars icon"></i>

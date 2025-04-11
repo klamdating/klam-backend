@@ -17,6 +17,7 @@ use App\Models\UserGift;
 use App\Models\UserStreak;
 use App\Models\UserNotification;
 use App\Helper2\Helper2;
+use Illuminate\Validation\Rule;
 use App\Rules\ActiveUser;
 use Carbon\Carbon;
 use DB, Config, Validator, File, stdClass;
@@ -93,13 +94,10 @@ class UserController extends Controller
         } else {
 
             //$userData = User::where('users.id',$request->user_id)->with('likes') // superlike CR
-            $userData = User::where('users.id', $request->user_id)->select('users.id', 'ethnicity_status','user_language','work_location_country','work_location_city','home_town_country','home_town_city','gender','user_occupation','user_study','user_education', 'points', 'full_name', 'about_me', 'dob', 'first_name', 'last_name', 'nick_name', 'relationship_status', 'children_status', 'smoking_status', 'email', 'some3', 'country', 'height_type', 'height', 'interested_in', 'body_types', 'religions', 'fantasy', 'partner', 'sub_fantasy', 'drinking', 'looking_for', 'users.workouts_id', 'users.interests_id', 'users.standouts_id', 'users.country', 'users.nationality', 'lifestyle_choices', 'nationality_with_interest', 'is_verified', 'subscription_plan', 'subscription_plan_name', 'subscription_plan_desc', 'expire_date', 'referral_code')
+            $userData = User::where('users.id', $request->user_id)->select('users.id','address', 'photo_verified','ethnicity_status','user_language','work_location_country','work_location_city','home_town_country','home_town_city','gender','user_occupation','user_study','user_education', 'points', 'full_name', 'about_me', 'dob', 'first_name', 'last_name', 'nick_name', 'relationship_status', 'children_status', 'email',  'country', 'height_type', 'height', 'interested_in', 'body_types', 'religions', 'partner',  'drinking', 'looking_for', 'users.interests_id', 'users.country',  'lifestyle_choices', 'nationality_with_interest', 'is_verified', 'subscription_plan', 'subscription_plan_name', 'subscription_plan_desc', 'expire_date', 'referral_code')
                 ->selectRaw("TIMESTAMPDIFF(YEAR,dob,CURDATE()) AS age")
                 ->first();
-
-
-
-
+                
             $tempData['id']                = $userData->id;
             $tempData['email']             = $userData->email;
             $tempData['full_name']         = $userData->full_name;
@@ -107,6 +105,7 @@ class UserController extends Controller
             $tempData['last_name']         = $userData->last_name;
             $tempData['nick_name']         = $userData->nick_name;
             $tempData['points']            = $userData->points;
+            $tempData['address']            = $userData->address;
             $tempData['dob']               = $userData->dob;
             $tempData['user_education']            = $userData->user_education;
             $tempData['user_study']            = $userData->user_study;
@@ -127,7 +126,7 @@ class UserController extends Controller
             $tempData['subscription_plan_name']           = $userData->subscription_plan_name;
             $tempData['subscription_plan_desc']           = $userData->subscription_plan_desc;
             $tempData['expire_date']           = $userData->expire_date;
-
+            $tempData['photo_verified']         = $userData->photo_verified;
             $this->data->userInfo          = $tempData;
             $drinking = DB::table('drinking')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
             if (count($drinking)) {
@@ -216,14 +215,6 @@ class UserController extends Controller
             }
             $this->data->lifestyleChoices = $dataLifestyleChoices;
 
-            // $religions = DB::table('religions')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
-            // if (count($religions)) {
-            //     foreach ($religions as $rVal) {
-            //         $rVal->is_selected = ($userData->religions == $rVal->id) ? 1 : 0;
-            //         $dataReligions[] = $rVal;
-            //     }
-            // }
-            // $this->data->religions = $dataReligions;
 
 
             $religions = DB::table('religions')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
@@ -245,8 +236,8 @@ class UserController extends Controller
            
             if (count($interests)) {
                 foreach ($interests as $val) {
-                    $val->thumb     =      ($val->image == '' or !File::exists(public_path("uploads" . DIRECTORY_SEPARATOR . "interests" . DIRECTORY_SEPARATOR . 'thumb-' . $val->image))) ? url("public/images/no-image.png") : url("/uploads/interests/thumb-" . $val->image);
-                    $val->image     =      ($val->image == '' or !File::exists(public_path("uploads" . DIRECTORY_SEPARATOR . "interests" . DIRECTORY_SEPARATOR . $val->image))) ? url("public/images/no-image.png") : url("/uploads/interests/" . $val->image);
+                    $val->thumb     =      ($val->image == '' or !File::exists(public_path("uploads" . DIRECTORY_SEPARATOR . "interests" . DIRECTORY_SEPARATOR . 'thumb-' . $val->image))) ? url("public/images/no-image.png") : url("public/uploads/interests/thumb-" . $val->image);
+                    $val->image     =      ($val->image == '' or !File::exists(public_path("uploads" . DIRECTORY_SEPARATOR . "interests" . DIRECTORY_SEPARATOR . $val->image))) ? url("public/images/no-image.png") : url("public/uploads/interests/" . $val->image);
 
 
                     $val->is_selected = (in_array($val->id, $addedInterests) == 1) ? 1 : 0;
@@ -256,18 +247,6 @@ class UserController extends Controller
             $this->data->interests = $datainterest;
         
 
-            // $data = array();
-            // $standOuts = DB::table('standouts')->where('status', 1)->select('id', 'name', 'flag')->orderBy('name', 'asc')->get()->toArray();
-            // $addedStandouts = explode(",", $userData->standouts_id);
-            // if (count($standOuts)) {
-            //     foreach ($standOuts as $val) {
-            //         $val->thumb     =      ($val->flag == '' or !File::exists(public_path("uploads" . DIRECTORY_SEPARATOR . "standout" . DIRECTORY_SEPARATOR . 'thumb-' . $val->flag))) ? url("public/images/no-image.png") : url("public/uploads/standout/thumb-" . $val->flag);
-            //         $val->image     =      ($val->flag == '' or !File::exists(public_path("uploads" . DIRECTORY_SEPARATOR . "standout" . DIRECTORY_SEPARATOR . $val->flag))) ? url("public/images/no-image.png") : url("public/uploads/standout/" . $val->flag);
-            //         $val->is_selected = (in_array($val->id, $addedStandouts) == 1) ? 1 : 0;
-            //         $data[] = $val;
-            //     }
-            // }
-            // $this->data->standOuts = $data;
             $connectCountrys = ConnectCountry::where(['status' => 1])->select('*')->orderBy('name', 'asc')->get();
             if (count($connectCountrys)) {
                 foreach ($connectCountrys as $con) {
@@ -280,26 +259,15 @@ class UserController extends Controller
                     $countryList[] = $temp;
                 }
             }
-            // $this->data->countryList = $countryList;
-            // $userData->nationality_with_interest        =     explode(",", $userData->nationality_with_interest);
-            // $nationalities = DB::table('nationalities')->where('status', 1)->select('id', 'name', 'flag')->orderBy('name', 'asc')->get()->toArray();
-            // if (count($nationalities)) {
-            //     foreach ($nationalities as $naVal) {
-            //         $naVal->is_selected                   = ($naVal->id == $userData->nationality) ? 1 : 0;
-            //         $naVal->is_selectedInterested         =  (in_array($naVal->id, $userData->nationality_with_interest) == 1) ? 1 : 0;
-            //         $naVal->flag                          = url("public/uploads/nationality/" . $naVal->flag);
-            //         $dataNationalities[]                  = $naVal;
-            //     }
-            // }
-            // $this->data->nationalities             = $dataNationalities;
+          
 
             if ($request->user_id) {
                 $user_photos = DB::table('user_photos')->where('user_id', $request->user_id)->select('id', 'photo_type', 'image', 'thumb', 'is_primary')->get()->toArray();
              
                 if (count($user_photos)) {
                     foreach ($user_photos as $val) {
-                        $val->image = url('/uploads/users/' . $request->user_id . "/" . $val->image);
-                        $val->thumb = url('/uploads/users/' . $request->user_id . "/" . $val->thumb);;
+                        $val->image = url('public/uploads/users/' . $request->user_id . "/" . $val->image);
+                        $val->thumb = url('public/uploads/users/' . $request->user_id . "/" . $val->thumb);;
                         if ($val->photo_type == 1) {
                             $private_photos[] = $val;
                         } else {
@@ -339,12 +307,29 @@ class UserController extends Controller
 
     public function signOut(Request $request)
     {
+        
+
+            $userId     =     JWTAuth::user()->id;
+
+            DB::table('users')->where(['id' => $userId])->update(['auth_token' => NULL, 'device_token' => '']);
+
+            JWTAuth::user()->auth_token = NULL;
+            JWTAuth::user()->save();
+            JWTAuth::invalidate($request->token);
+            $this->msg = __("messages.singOut");
+            $this->status = 200;
+        
+        return response()->json([
+            'msg' => $this->msg,
+            'status' => $this->status,
+            'data' => $this->data
+        ]);
+    }
+
+    public function verifyPhoto(Request $request)
+    {
         $validator = Validator::make($request->all(), [
-            'apikey'        => 'required',
-            'device_type'   => 'required|in:Android,iOS',
-            'device_token'  => 'required|string|max:255',
-            'app_version'   => 'required|string|max:50',
-            'os_version'    => 'required|string|max:50',
+            'user_id'        => 'required',
         ]);
         if ($validator->fails()) {
             $messages     =   $validator->messages();
@@ -356,28 +341,33 @@ class UserController extends Controller
                 }
             }
         } else {
+            try {
+            $count = DB::table('user_photos')->where('user_id', JWTAuth::user()->id)->where('photo_type', 0)->count();
+            $Udata = User::where('id', $request->user_id)->first();
+            if ($count >= 4) {
+            $Udata['is_profile_completed']       = 6;
 
-            $userId     =     JWTAuth::user()->id;
-
-            DB::table('users')->where(['id' => $userId])->update(['auth_token' => NULL, 'device_token' => '']);
-
-            JWTAuth::user()->auth_token = NULL;
-            JWTAuth::user()->save();
-            JWTAuth::invalidate($request->token);
-
-
-
-
-
-
-            $this->msg = __("messages.singOut");
-            $this->status = 200;
+            }
+            
+            $Udata['photo_verified']       = 1;
+            if ($Udata->save()) {
+                }
+                $this->msg = "Photo verified successfully.";
+                $this->status = 200;
+                $this->data=$Udata;
+            } catch (\Throwable $e) {
+                            $this->msg = $e->getMessage();
+                            $this->status = 201;
+                        }
         }
+
         return response()->json([
             'msg' => $this->msg,
             'status' => $this->status,
             'data' => $this->data
         ]);
+
+
     }
 
     public function reactUser(Request $request)
@@ -433,20 +423,6 @@ class UserController extends Controller
                             ->whereRaw('DATE_FORMAT(`updated_at`, "%Y-%m-%d") >= ?', [$startDate])
                             ->count();
 
-                        // Superlike count from start date
-                        $superlikeCount = DB::table('likes')
-                            ->where(['user_id' => $user_id, 'action' => 'superlike'])
-                            ->whereRaw('DATE_FORMAT(`updated_at`, "%Y-%m-%d") >= ?', [$startDate])
-                            ->count();
-
-                        if ($subscription) {
-                            $superlikeTotalCount = $superlikeCount;
-                        }
-
-
-
-
-
                         if ($likeCount && $user->is_verified < 1 && $likeCount >= Config::get('constants.FREE_SUBSCRIPTION_PROFILE_LIKE_THRESHOLD') && $like_action=='like') {
                             return   response()->json([
                                 'msg'    => "In free subscription you can like up to " . Config::get('constants.FREE_SUBSCRIPTION_PROFILE_LIKE_THRESHOLD') . " profiles daily. Subscribe to Premium Plan just now for unlimited access.",
@@ -454,47 +430,12 @@ class UserController extends Controller
                                 'data'   => []
                             ]);
                         }
-
-                        if ($superlikeTotalCount && $user->is_verified < 1 && $superlikeTotalCount >= Config::get('constants.FREE_SUBSCRIPTION_PROFILE_SUPER_LIKE_LIFE_TIME_THRESHOLD') && $like_action=='superlike') {
-                            return  response()->json([
-                                'msg'    => "In free subscription you can superlike up to " . Config::get('constants.FREE_SUBSCRIPTION_PROFILE_SUPER_LIKE_LIFE_TIME_THRESHOLD') . " profiles in a lifetime. Subscribe to Premium Plan just now for unlimited access.",
-                                'status' => 201,
-                                'data'   => []
-                            ]);
-                        }
-
-                        if ($superlikeCount && $user->is_verified < 1 && $superlikeCount >= Config::get('constants.FREE_SUBSCRIPTION_PROFILE_SUPER_LIKE_THRESHOLD') && $like_action=='superlike') {
-                            return  response()->json([
-                                'msg'    => "In free subscription you can superlike up to " . Config::get('constants.FREE_SUBSCRIPTION_PROFILE_SUPER_LIKE_THRESHOLD') . " profiles daily. Subscribe to Premium Plan just now for unlimited access.",
-                                'status' => 201,
-                                'data'   => []
-                            ]);
-                        }
-
-
-
-
-
-
                 }
 
 
 
 
 
-                /*
-				// superlike cr
-				$likeCount		 =  DB::table('likes')->where(['user_id'=>$user_id,'action'=>'later'])->whereRaw('DATE_FORMAT(`updated_at`,"%Y-%m-%d") = "'.date("Y-m-d").'"')->count();
-				if($likeCount && JWTAuth::user()->is_verified < 1 && $likeCount > Config::get('constants.FREE_SUBSCRIPTION_PROFILE_MAY_BE_LATER_THRESHOLD')){
-
-					return response()->json([
-						'msg'    => "In free subscription you can mark upto ".Config::get('constants.FREE_SUBSCRIPTION_PROFILE_MAY_BE_LATER_THRESHOLD')." profiles as \"May Be Later\" daily. Subscribe Premium Plan just now for unlimited access.",
-						'status' => 201,
-						'data'   => []
-					]);
-
-				}
-			*/
 
                 $count             =     DB::table('likes')->where(['user_id' => $user_id, 'profile_id' => $request->react_user_id])->count();
                 if ($count == 0) {
@@ -1080,6 +1021,7 @@ class UserController extends Controller
             case '4':
                 $validator = Validator::make($request->all(), [
                     'user_id'       => 'required',
+                    'address'       => 'required',
                   
                   
                 ]);
@@ -1102,6 +1044,20 @@ class UserController extends Controller
                     'height_type'   => 'required',
                     'height'        => 'required',
                     'image'         => 'nullable|image|mimes:jpeg,jpg,png,gif|max:1024',
+                    'email' => [
+
+                'nullable',
+
+                'email',
+
+                'min:2',
+
+                'max:100',
+
+                Rule::unique('users', 'email')->ignore($request->user_id),
+
+            ],
+
                 
          
                 ]);
@@ -1121,8 +1077,9 @@ class UserController extends Controller
                 $Udata = User::where('id', $request->user_id)->first();
 
                 switch ($request->step) {
-
+                   
                     case '1':
+                        $convertedHeight = $this->convertToFeetInches($request->height);
                         $Udata['full_name']     = $request->first_name.' '.$request->last_name;
                         $Udata['first_name']     = $request->first_name;
                         $Udata['last_name']     = $request->last_name;
@@ -1132,6 +1089,7 @@ class UserController extends Controller
                         $Udata['interested_in'] = $request->interested_in;
                         $Udata['height_type']   = $request->height_type;
                         $Udata['height']        = $request->height;
+                        $Udata['converted_height']     = $convertedHeight;
                         $Udata['email']         = $request->email;
                      
 
@@ -1146,7 +1104,6 @@ class UserController extends Controller
                         $Udata['relationship_status'] = $request->relationship_status;
                         $Udata['children_status'] = $request->children_status;
                         $Udata['drinking']         = $request->drinking;
-                        $Udata['smoking_status']    = $request->smoking_status;
                         $Udata['lifestyle_choices']         = $request->lifestyle_choices;
                         $Udata['about_me']      = (isset($request->about_me) ? $request->about_me : "");
                      
@@ -1169,6 +1126,9 @@ class UserController extends Controller
                         $Udata['home_town_country']       = $request->home_town_country;
                         $Udata['home_town_city']       = $request->home_town_city;
                         $Udata['religions']         = $request->religions;
+                        $Udata['latitude']         = $request->latitude;
+                        $Udata['longitude']         = $request->longitude;
+                        $Udata['address']         = $request->address;
                         break;
 
                     case '5':
@@ -1255,21 +1215,23 @@ class UserController extends Controller
 
                 $user = User::find(JWTAuth::user()->id);
                 if ($user->is_profile_completed < 6)
-                    if ($count >= 3) {
-                        $user->is_profile_completed = 6;
-                        $user->save();
+                    if ($count >= 4) {
 
-                        //
-                        if (!empty($user->parent_id)) {
-                            $parentDetails         =     User::where('id', $user->parent_id)->first();
-                            $notification_data     = [
-                                "user_id" => $parentDetails->id, "type" => "ReferralJoined",
-                                "title" => "One of user joined with your referral code.",
-                                "description" => "One of user joined with your referral code.", "link_id" => $user->id
-                            ];
-                            Helper2::sendPushNotification($parentDetails, $notification_data);
-                        }
-                        //
+                        if($user->photo_verified==1){
+                            $user->is_profile_completed = 6;
+                            $user->save();
+                                if (!empty($user->parent_id)) {
+                                    $parentDetails         =     User::where('id', $user->parent_id)->first();
+                                    $notification_data     = [
+                                        "user_id" => $parentDetails->id, "type" => "ReferralJoined",
+                                        "title" => "One of user joined with your referral code.",
+                                        "description" => "One of user joined with your referral code.", "link_id" => $user->id
+                                    ];
+                                    Helper2::sendPushNotification($parentDetails, $notification_data);
+                                }
+                        
+
+                         }
 
                     }
 
@@ -1755,41 +1717,20 @@ class UserController extends Controller
         \DB::connection()->enableQueryLog();
 
         $data = $arr = array();
-        $validator = Validator::make($request->all(), [
-            'latitude'        => 'required',
-            'longitude'       => 'required',
-        ]);
-        if ($validator->fails()) {
-            $messages     =   $validator->messages();
-            if ($messages->count() > 0) {
-                foreach ($messages->all() as $message) {
-                    $this->msg = $message;
-                    $this->status = 201;
-                    break;
-                }
-            }
-        } else {
-
-
             $userId = JWTAuth::user()->id;
-
             Helper2::startStreak(JWTAuth::user()->id);
-
             $DB =  new User();
 
-            $update = User::Where('id', $userId)->Update(['latitude' => $request->latitude, 'longitude' => $request->longitude]);
-            if ($update) {
-                JWTAuth::user()->latitude  = $request->latitude;
-                JWTAuth::user()->longitude = $request->longitude;
-            }
-
-            $haversine = "(6371 * acos(cos(radians(" . JWTAuth::user()->latitude . "))
-                         * cos(radians(latitude))
-                         * cos(radians(longitude)
-                         - radians(" . JWTAuth::user()->longitude . "))
-                         + sin(radians(" . JWTAuth::user()->latitude . "))
-                         * sin(radians(latitude))))";
-
+            $latitude = $request->search_latitude ?? JWTAuth::user()->latitude;
+            $longitude = $request->search_longitude ?? JWTAuth::user()->longitude;
+            
+            $haversine = "(6371 * acos(
+                cos(radians($latitude)) 
+                * cos(radians(latitude)) 
+                * cos(radians(longitude) - radians($longitude)) 
+                + sin(radians($latitude)) 
+                * sin(radians(latitude))
+            ))";
             $DB = $DB->newQuery();
 
 
@@ -1831,49 +1772,38 @@ class UserController extends Controller
                 $DB->whereNotIn('users.id', $users);
             }
 
-            if ($request->country != '') {
-                $DB->where('country', $request->country);
-            }
-
-            if ($request->body_types != '') {
-                $DB->where('body_types', $request->body_types);
-            }
+           
             if ($request->lifestyle_choices != '') {
                 $DB->where('lifestyle_choices', $request->lifestyle_choices);
             }
+
+            if ($request->children_status != '') {
+                $DB->where('children_status', $request->children_status);
+            }
+
+            if ($request->relationship_status != '') {
+                $DB->where('relationship_status', $request->relationship_status);
+            }
+
+
             if ($request->drinking != '') {
                 $DB->where('drinking', $request->drinking);
             }
 
-            if ($request->some3 != '' && $request->some3 != 0) { // check if some3 filter is on
-                
-                if (
-                    $request->sub_fantasy == 1 || $request->sub_fantasy == 3
-                    || $request->sub_fantasy == 5 || $request->sub_fantasy == 6
-                ) {  // need  Male
 
-                    $DB->where(function ($query) {
-                        $query->where('gender', '=', 1)
-                            ->orWhere('partner', '=', 1)
-                            ->orWhereIn('sub_fantasy', [1, 3, 5, 6]);
-                    });
-                } elseif (
-                    $request->sub_fantasy == 2 || $request->sub_fantasy == 4
-                    || $request->sub_fantasy == 5 || $request->sub_fantasy == 7
-                ) {  // need  Female
-
-                    $DB->where(function ($query) {
-                        $query->where('gender', '=', 2)
-                            ->orWhere('partner', '=', 2)
-                            ->orWhereIn('sub_fantasy', [2, 4, 5, 7]);
-                    });
-                }
-
-				$DB->where('some3', 1);
-
-            } elseif ($request->interested_in != '') {
-                $DB->where('gender', $request->interested_in);
+            if ($request->drinking != '') {
+                $DB->where('drinking', $request->drinking);
             }
+
+
+            
+
+         
+            
+            // if ($request->interested_in != '') {
+            //     $DB->where('gender', $request->interested_in);
+            // }
+
 
             if ($request->age != '') {
                 $ageSq = 'TIMESTAMPDIFF(YEAR,dob,CURDATE())';
@@ -1887,6 +1817,43 @@ class UserController extends Controller
                 $DB->whereRaw("{$haversine} >= ? ", ($distance[0] / 0.621371));
                 $DB->whereRaw("{$haversine} <= ? ", ($distance[1] / 0.621371));
             }
+            if (!empty($request->interested_in)) {
+                $interestedInArray = explode(',', $request->interested_in);
+            
+                $DB->where(function ($query) use ($interestedInArray) {
+                    foreach ($interestedInArray as $value) {
+                        $query->orWhereRaw("FIND_IN_SET(?, interested_in)", [$value]);
+                    }
+                });
+            }
+            if (!empty($request->user_language )) {
+                $userLangInArray = explode(',', $request->user_language);
+            
+                $DB->where(function ($query) use ($userLangInArray) {
+                    foreach ($userLangInArray as $langvalue) {
+                        $query->orWhereRaw("FIND_IN_SET(?, user_language)", [$langvalue]);
+                    }
+                });
+            }
+
+            if (!empty($request->ethnicity  )) {
+                $ethnicityInArray = explode(',', $request->ethnicity );
+            
+                $DB->where(function ($query) use ($ethnicityInArray) {
+                    foreach ($ethnicityInArray as $ethvalue) {
+                        $query->orWhereRaw("FIND_IN_SET(?, ethnicity_status)", [$ethvalue]);
+                    }
+                });
+            }
+
+            if ($request->height != '') {
+                $convertedHeight = $this->convertToFeetInches($request->height);
+           // die($convertedHeight);die;
+                if ($convertedHeight) {
+                    $DB->where('converted_height', $convertedHeight); 
+                }
+            }
+
 
             $userData = $DB->where(['users.status' => 1, 'users.role_id' => 1])->with('photos')
                 ->where('users.id', '!=', $userId)
@@ -1899,33 +1866,11 @@ class UserController extends Controller
                     'about_me',
                     'dob',
                     'email',
-                    'some3',
-                    'height_type',
-                    'height',
-                    'interested_in',
-                    'partner',
-                    'partner.name as partnerName',
-                    'sub_fantasy',
-                    'fantasy_sub.name as fantasy_sub_name',
-                    'users.workouts_id',
-                    'users.interests_id',
-                    'users.standouts_id',
-                    'users.country',
-                    'connect_countrys.name as countryName',
-                    'connect_countrys.image as countryFlag',
-                    'connect_countrys.emoji',
-                    'users.nationality',
-                    'nationalities.name as nationalityName',
-                    'users.nationality_with_interest',
-                    'ns.name as nationalityWithInterest'
+                    'address',
+                   
                 )
                 ->selectRaw("{$haversine} AS km")
                 ->selectRaw("TIMESTAMPDIFF(YEAR,dob,CURDATE()) AS age")
-                ->leftJoin('partner', 'partner.id', '=', 'users.partner')
-                ->leftJoin('fantasy_sub', 'fantasy_sub.id', '=', 'users.sub_fantasy')
-                ->leftJoin('connect_countrys', 'connect_countrys.id', '=', 'users.country')
-                ->leftJoin('nationalities', 'nationalities.id', '=', 'users.nationality')
-                ->leftJoin('nationalities as ns', 'ns.id', '=', 'users.nationality_with_interest')
 
                 ->paginate($this->paginate);
 
@@ -1936,12 +1881,7 @@ class UserController extends Controller
 
 
                 $likes = DB::table('likes')->select('action', 'profile_id')->where('user_id', '=', $userId)->pluck('action', 'profile_id')->toArray();
-                $standouts = DB::table('standouts')->select('id', 'name', 'flag')->get()->toArray();
-                if (!empty($standouts)) {
-                    foreach ($standouts as $row) {
-                        $standoutsx[$row->id] = $row;
-                    }
-                }
+                
                 $this->data->current_page = $userData->currentPage();
                 $this->data->last_page = $userData->lastPage();
                 $this->data->next_page = ($userData->lastPage() >= ($userData->currentPage() + 1)) ? $userData->currentPage() + 1 : 0;
@@ -1956,50 +1896,11 @@ class UserController extends Controller
                     }
                     $arr['verified']           =     $value->is_verified;
                     $arr['user_id']            =     $value->id;
+                    $arr['id']            =     $value->id;
                     $arr['full_name']          =     $value->full_name;
                     $arr['dob']                =     $value->dob;
                     $arr['age']                =     $value->age;
-                    $arr['gender']             =     $value->gender == 1 ? 'Male' : 'Female';
-                    $arr['gender_id']          =     $value->gender;
-                    $arr['interested_in']      =     $value->interested_in == 1 ? 'Male' : 'Female';
-                    $arr['interested_in_id']   =     $value->interested_in;
-                    $arr['some3']               =     $value->some3;
-                    $arr['partner']            =      $value->partnerName;
-                    $arr['partner_id']         =      $value->partner;
-                    $arr['fantasy_sub']        =      $value->fantasy_sub_name;
-                    $arr['fantasy_sub_id']     =      $value->sub_fantasy;
-                    $arr['height_type']        =     $value->height_type;
-                    $arr['height']             =     $value->height;
-                    $arr['about_me']           =     (isset($request->about_me) ? $request->about_me : "");
-
-                    // step 02 data
-                    $standoutsE                =    [];
-                    // step 04 data
-
-                    if (!empty($value->standouts_id)) {
-                        $standouts        =    explode(",", $value->standouts_id);
-                        //pr($standouts);die;
-                        foreach ($standouts as $standout) {
-                            $tempStandOut        =    clone $standoutsx[$standout];
-                            $tempStandOut->flag    =    ($standoutsx[$standout]->flag == '' or !File::exists(public_path("uploads" . DIRECTORY_SEPARATOR . "standout" . DIRECTORY_SEPARATOR . "thumb-" . $standoutsx[$standout]->flag))) ? url("public/images/no-image.png") : url("/public/uploads/standout/thumb-" . $standoutsx[$standout]->flag);
-
-                            $standoutsE[]  = $tempStandOut;
-                            //echo $standoutsx[$standout]->flag;die;
-                        }
-                    }
-
-                    $arr['standouts']    =     $standoutsE;
-
-
-                    $arr['country_id']            =     $value->country;
-                    $arr['countryName']            =     $value->countryName;
-                    //$arr['countryFlag']			= 	($value->countryFlag == '')? url("public/images/no-image.png"):url("public/uploads/flag/thumb-".$value->countryFlag);
-                    $arr['countryFlag']                = $this->countryFlagUrl . $value->countryFlag;
-                    $arr['countryEmoji']                = $value->emoji;
-                    $arr['nationality_id']        =     $value->nationality;
-                    $arr['nationalityName']        =     $value->nationalityName;
-                    $arr['nationality_with_interest_id']        =     $value->nationality_with_interest;
-                    $arr['nationalityWithInterest']        =     $value->nationalityWithInterest;
+                    $arr['address']             =     $value->address;
 
 
                     // step 06 data
@@ -2024,13 +1925,44 @@ class UserController extends Controller
             $this->data->unreadNotificationCount = DB::table('user_notifications')->where(['status' => 0, 'user_id' => $userId])->count();
             $this->msg    = __("messages.success");
             $this->status = 200;
-        }
+        
         return response()->json([
             'msg'    => $this->msg,
             'status' => $this->status,
             'data'   => $this->data
         ]);
     }
+
+
+    function convertToFeetInches($height)
+{
+    $height = strtolower(trim($height));
+
+    // Check for meters
+    if (str_contains($height, 'm')) {
+        $height = str_replace('m', '', $height);
+        $meters = floatval($height);
+        $totalInches = $meters * 39.3701;
+    }
+    // Check for cm
+    elseif (str_contains($height, 'cm')) {
+        $height = str_replace('cm', '', $height);
+        $cm = floatval($height);
+        $totalInches = $cm * 0.393701;
+    }
+    // Check for feet_inches format like 5'8
+    elseif (preg_match("/^(\d+)'(\d+)$/", $height, $matches)) {
+        return $matches[1] . "'" . $matches[2]; // already in correct format
+    } else {
+        return null; // invalid format
+    }
+
+    // Convert total inches to feet + inches
+    $feet = floor($totalInches / 12);
+    $inches = round($totalInches % 12);
+
+    return "{$feet}'{$inches}";
+}
 
     public function isViewed(Request $request)
     {
@@ -2201,176 +2133,183 @@ class UserController extends Controller
                     'notification_status',
                     'email',
                     'is_verified',
-                    'some3',
-                    'country',
                     'height_type',
                     'height',
                     'interested_in',
-                    'body_types',
-                    'body_types.name as bodyTypeName',
                     'religions',
-                    'religions.name as religionName',
-                    'partner',
-                    'partner.name as partnerName',
-                    'sub_fantasy',
                     'drinking',
-                    'fantasy_sub.name as fantasy_sub_name',
-                    'looking_for',
+                   'looking_for',
                     'looking_for.name as lookingForName',
                     'lifestyle_choices',
-                    'lifestyle_choices.name as lifeStyleChoice',
-                    'drinking.name as drinkingName',
-                    'users.workouts_id',
                     'users.interests_id',
-                    'users.standouts_id',
-                    'users.country',
                     'users.status as user_status',
-                    'connect_countrys.name as countryName',
-                    'connect_countrys.image as countryFlag',
-                    'connect_countrys.emoji',
-                    'users.nationality',
-                    'nationalities.name as nationalityName',
-                    'users.nationality_with_interest',
-                    'ns.name as nationalityWithInterest',
-                    'referral_code'
+                    'referral_code',
+                    'address',
+                    'user_education',
+                    'user_study',
+                    'user_occupation',
+                    'country',
+                    'work_location_country',
+                    'work_location_city',
+                    'home_town_country',
+                    'home_town_city',
+                    'relationship_status',
+                    'children_status',
+                    'ethnicity_status',
+                    'user_language',
+
                 )
                 ->selectRaw("TIMESTAMPDIFF(YEAR,dob,CURDATE()) AS age")
                 ->selectRaw("{$haversine} AS km")
                 ->selectRaw("(select count(*) from `likes` where `users`.`id` = `likes`.`profile_id` and `action` = 'like') as `likes_count`")
                 ->selectRaw("(select count(*) from `likes` where `users`.`id` = `likes`.`profile_id` and `action` = 'dislike') as `dislike_count`")
                 ->selectRaw("(select count(*) from `likes` where `users`.`id` = `likes`.`profile_id` and `action` = 'superlike') as `superlike_count`")
-                ->leftJoin('partner', 'partner.id', '=', 'users.partner')
-                ->leftJoin('fantasy_sub', 'fantasy_sub.id', '=', 'users.sub_fantasy')
-                ->leftJoin('body_types', 'body_types.id', '=', 'users.body_types')
-                ->leftJoin('religions', 'religions.id', '=', 'users.religions')
                 ->leftJoin('looking_for', 'looking_for.id', '=', 'users.looking_for')
-                ->leftJoin('lifestyle_choices', 'lifestyle_choices.id', '=', 'users.lifestyle_choices')
-                ->leftJoin('drinking', 'drinking.id', '=', 'users.drinking')
-                ->leftJoin('connect_countrys', 'connect_countrys.id', '=', 'users.country')
-                ->leftJoin('nationalities', 'nationalities.id', '=', 'users.nationality')
-                ->leftJoin('nationalities as ns', 'ns.id', '=', 'users.nationality_with_interest')
                 ->first();
 
             if ($value) {
 
                 //DB::table('likes')->select('action', 'profile_id')->where('user_id','=',$userId)->where('profile_id','=',$request->user_id)->pluck('action', 'profile_id')->toArray();
-                $workouts = DB::table('workouts')->select('id', 'name')->get()->toArray();
+              
                 $interests = DB::table('interests')->select('id', 'name', 'image')->get()->toArray();
-                $standouts = DB::table('standouts')->select('id', 'name', 'flag')->get()->toArray();
-                $workoutsx  = $interestsx = $standoutsx = array();
-                if (!empty($workouts)) {
-                    foreach ($workouts as $row) {
-                        $workoutsx[$row->id] = $row;
-                    }
-                }
+               
+              
                 if (!empty($interests)) {
                     foreach ($interests as $row) {
                         $interestsx[$row->id] = $row;
                     }
                 }
-                if (!empty($standouts)) {
-                    foreach ($standouts as $row) {
-                        $standoutsx[$row->id] = $row;
-                    }
-                }
+             
 
                 $muttualCount             =     DB::table('mutual')
                     ->where(function ($q) use ($userId, $request) {
                         $q->whereRaw("user_id_1 = '{$userId}'")->orWhereRaw("user_id_2 = '{$userId}'");
                     })->count();
+                $drinking = DB::table('drinking')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
+                if (count($drinking)) {
+                    foreach ($drinking as $dVal) {
+                        $dVal->is_selected = ($value->drinking == $dVal->id) ? 1 : 0;
+                        $dataDrinking[] = $dVal;
+                    }
+                }
 
+                $genders = DB::table('genders')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
+                if (count($genders)) {
+                    foreach ($genders as $gVal) {
+                        $gVal->is_selected = ($value->gender == $gVal->id) ? 1 : 0;
+                        $datagender[] = $gVal;
+                    }
+                }
+                $relationships = DB::table('relationships')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
+                if (count($relationships)) {
+                    foreach ($relationships as $relVal) {
+                        $relVal->is_selected = ($value->relationship_status == $relVal->id) ? 1 : 0;
+                        $relationship_data[] = $relVal;
+                    }
+                }
+                $childrens = DB::table('children_data')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
+                if (count($childrens)) {
+                    foreach ($childrens as $celVal) {
+                        $celVal->is_selected = ($value->children_status == $celVal->id) ? 1 : 0;
+                        $children_data[] = $celVal;
+                    }
+                }
+
+                $interests_in = DB::table('genders')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
+            $interests_in_data = explode(",", $value->interested_in);
+            if (count($interests_in)) {
+                foreach ($interests_in as $val) {
+                    $val->is_selected = (in_array($val->id, $interests_in_data) == 1) ? 1 : 0;
+                    $interdata[] = $val;
+                }
+            }
+            $ethnicitys = DB::table('ethnicitys')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
+            $ethnicitys_data = explode(",", $value->ethnicity_status);
+            if (count($ethnicitys)) {
+                foreach ($ethnicitys as $val) {
+                    $val->is_selected = (in_array($val->id, $ethnicitys_data) == 1) ? 1 : 0;
+                    $eth_data[] = $val;
+                }
+            }
+
+            $userlanguage = DB::table('languages')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
+            $lang_data = explode(",", $value->user_language);
+            if (count($userlanguage)) {
+                foreach ($userlanguage as $val) {
+                    $val->is_selected = (in_array($val->id, $lang_data) == 1) ? 1 : 0;
+                    $lan_data[] = $val;
+                }
+            }
+            $lifestyleChoices = DB::table('lifestyle_choices')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
+            if (count($lifestyleChoices)) {
+                foreach ($lifestyleChoices as $lCVal) {
+                    $lCVal->is_selected = ($value->lifestyle_choices == $lCVal->id) ? 1 : 0;
+                    $dataLifestyleChoices[] = $lCVal;
+                }
+            }
+
+            
+            $religions = DB::table('religions')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
+            $lang_data = explode(",", $value->religions);
+            if (count($religions)) {
+                foreach ($religions as $rVal) {
+                    $rVal->is_selected = (in_array($rVal->id, $lang_data) == 1) ? 1 : 0;
+                    $dataReligions[] = $rVal;
+                }
+            }
+
+
+            $interests = DB::table('interests')->where('status', 1)->select('id', 'name', 'image', 'thumb')->orderBy('name', 'asc')->get()->toArray();
+            $addedInterests = explode(",", $value->interests_id);
+
+           
+            if (count($interests)) {
+                foreach ($interests as $val) {
+                    $val->thumb     =      ($val->image == '' or !File::exists(public_path("uploads" . DIRECTORY_SEPARATOR . "interests" . DIRECTORY_SEPARATOR . 'thumb-' . $val->image))) ? url("public/images/no-image.png") : url("public/uploads/interests/thumb-" . $val->image);
+                    $val->image     =      ($val->image == '' or !File::exists(public_path("uploads" . DIRECTORY_SEPARATOR . "interests" . DIRECTORY_SEPARATOR . $val->image))) ? url("public/images/no-image.png") : url("public/uploads/interests/" . $val->image);
+
+
+                    $val->is_selected = (in_array($val->id, $addedInterests) == 1) ? 1 : 0;
+                    $datainterest[] = $val;
+                }
+            }
+
+
+               
                 $arr['mutualCount']       =     $muttualCount;
                 $arr['notification_status']       =     $value->notification_status;
                 $arr['user_id']            =     $value->id;
                 $arr['full_name']          =     $value->full_name;
                 $arr['email']                =     $value->email;
                 $arr['phone_number']       =     $value->phone_number;
-                $arr['dob']                =     $value->dob;
+                $arr['address']            = $value->address;
+                $arr['dob']               = $value->dob;
+                $arr['user_education']            = $value->user_education;
+                $arr['user_study']            = $value->user_study;
+                $arr['user_occupation']            = $value->user_occupation;
+                $arr['country']           = $value->country;
+                $arr['work_location_country']           = $value->work_location_country;
+                $arr['work_location_city']           = $value->work_location_city;
+                $arr['home_town_country']           = $value->home_town_country;
+                $arr['home_town_city']           = $value->home_town_city;
                 $arr['age']                =     $value->age;
-                $arr['gender']             =     $value->gender == 1 ? 'Male' : 'Female';
-                $arr['gender_id']          =     $value->gender;
-                $arr['interested_in']      =     $value->interested_in == 1 ? 'Male' : 'Female';
-                $arr['interested_in_id']   =     $value->interested_in;
-                $arr['some3']               =     $value->some3;
+                $arr['interests']       =     $datainterest;
+                $arr['religions']       =     $dataReligions;
+                $arr['lifestyleChoices']       =     $dataLifestyleChoices;
+                $arr['user_language']       =     $lan_data;
+                $arr['ethnicity']       =     $eth_data;
+                $arr['interested_in']       =     $interdata;
+                $arr['children_status']       =     $children_data;
+                $arr['relationship_status']       =     $relationship_data;
+                $arr['gender']       =     $datagender;
+                $arr['drinking']       =     $dataDrinking;
                 $arr['verified']           =     $value->is_verified;
-                $arr['partner']            =      $value->partnerName;
-                $arr['partner_id']         =      $value->partner;
-                $arr['fantasy_sub']        =      $value->fantasy_sub_name;
-                $arr['fantasy_sub_id']     =      $value->sub_fantasy;
                 $arr['height_type']        =     $value->height_type;
                 $arr['height']             =     $value->height;
-                $arr['bodyTypeName']       =     $value->bodyTypeName;
-                $arr['body_types_id']      =     $value->body_types;
                 $arr['about_me']           =     $value->about_me;
                 $arr['points']                =     $value->points;
                 $arr['referral_code']                =     $value->referral_code;
                 $arr['user_status']                =     $value->user_status;
-
-
-                // step 02 data
-
-                $arr['religionName']       =     $value->religionName;
-                $arr['religions_id']       =     $value->religions;
-                $arr['lookingForName']     =     $value->lookingForName;
-                $arr['looking_for_id']     =     $value->looking_for;
-                $arr['lifeStyleChoiceName'] =     $value->lifeStyleChoice;
-                $arr['lifeStyle_choice_id'] =     $value->lifestyle_choices;
-                $arr['drinkingName']        =     $value->drinkingName;
-                $arr['drinking_name_id']    =     $value->drinking;
-
-                $workoutsE    = $interestsE = $standoutsE                =    [];
-
-                if (!empty($value->workouts_id)) {
-                    $works        =    explode(",", $value->workouts_id);
-                    foreach ($works as $work) {
-                        if (isset($workoutsx[$work])) {
-                            $workoutsE[]  = $workoutsx[$work];
-                        }
-                    }
-                }
-                $arr['workouts']    =     $workoutsE;
-
-                // step 03 data
-
-                if (!empty($value->interests_id)) {
-                    $interests        =    explode(",", $value->interests_id);
-                    foreach ($interests as $interest) {
-                        if (isset($interestsx[$interest])) {
-                            $interestsx[$interest]->image    =    ($interestsx[$interest]->image == '') ? url("public/images/user-dummy.png") : url("public/uploads/interests/" . $interestsx[$interest]->image);
-                            $interestsE[]  = $interestsx[$interest];
-                        }
-                    }
-                }
-                $arr['interests']    =     $interestsE;
-
-                // step 04 data
-
-                if (!empty($value->standouts_id)) {
-                    $standouts        =    explode(",", $value->standouts_id);
-                    foreach ($standouts as $standout) {
-                        if (isset($standoutsx[$standout])) {
-                            $tempStandOut        =    clone $standoutsx[$standout];
-                            $tempStandOut->flag    =    ($standoutsx[$standout]->flag == '' or !File::exists(public_path("uploads" . DIRECTORY_SEPARATOR . "standout" . DIRECTORY_SEPARATOR . "thumb-" . $standoutsx[$standout]->flag))) ? url("public/images/no-image.png") : url("/public/uploads/standout/thumb-" . $standoutsx[$standout]->flag);
-                            $standoutsE[]  = $tempStandOut;
-                        }
-                    }
-                }
-                $arr['standouts']    =     $standoutsE;
-
-                // step 05 data
-
-                $arr['country_id']            =     $value->country;
-                $arr['countryName']            =     $value->countryName;
-                //$arr['countryFlag']			= 	($value->countryFlag == '')? url("public/images/no-image.png"):url("public/uploads/flag/thumb-".$value->countryFlag);
-                $arr['countryFlag']                = $this->countryFlagUrl . $value->countryFlag;
-                $arr['countryEmoji']                = $value->emoji;
-                $arr['nationality_id']        =     $value->nationality;
-                $arr['nationalityName']        =     $value->nationalityName;
-                $arr['nationality_with_interest_id']        =     $value->nationality_with_interest;
-                $arr['nationalityWithInterest']        =     $value->nationalityWithInterest;
-
-
-                // step 06 data
 
                 if (!empty($value->photos)) {
                     for ($i = 0; $i < count($value->photos); $i++) {
@@ -2413,7 +2352,6 @@ class UserController extends Controller
                     ->leftJoin('gift_managers', 'gift_managers.id', '=', 'user_gifts.gift_id')
                     ->leftJoin('users as sender', 'sender.id', '=', 'user_gifts.user_id')
                     ->leftJoin('religions', 'religions.id', '=', 'sender.religions')
-                    ->leftJoin('connect_countrys', 'connect_countrys.id', '=', 'sender.country')
                     ->where(['receiver_id' => $request->user_id])
                     ->orderBy('name', 'asc')->paginate($this->paginate);
 
@@ -2438,9 +2376,7 @@ class UserController extends Controller
 
                         $row['gift_image']   = ($row['gift_image'] == '' or !File::exists(public_path("uploads" . DIRECTORY_SEPARATOR . "giftmanager" . DIRECTORY_SEPARATOR . "thumb-" . $row['gift_image']))) ? url("public/images/no-image.png") : url("public/uploads/giftmanager/thumb-" . $row['gift_image']);
 
-                        //$row['countryFlag']		   = 	($row->countryFlag == '' or !File::exists(public_path("uploads".DIRECTORY_SEPARATOR."flag".DIRECTORY_SEPARATOR.'thumb-'.$row->countryFlag)))? url("public/images/no-image.png"):url("public/uploads/flag/thumb-".$row->countryFlag);
-                        $row['countryFlag']                = $this->countryFlagUrl . $row->countryFlag;
-                        $row['countryEmoji']                = $row->emoji;
+                       
                         $mile                      =     $row->km * 0.621371;
                         $distance                  =     ($mile > 1) ? oneDecimal($mile) . ' Miles' : oneDecimal($mile) . ' Miles';
                         $row['distance']           =     $distance;

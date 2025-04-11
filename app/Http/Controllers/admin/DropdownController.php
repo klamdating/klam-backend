@@ -40,6 +40,12 @@ class DropdownController extends Controller
         } else if ($type == "genders") {
             $permission = 'GENDER_ADD';
         }
+        else if ($type == "ethnicitys") {
+            $permission = 'ETHNICTY_ADD';
+        }
+        else if ($type == "languages") {
+            $permission = 'LANGUAGE_ADD';
+        }
 
         if (Auth::user()->hasPermission($permission) || Auth::user()->role_id == 2) {
             // User has the required permission, proceed with the action
@@ -85,6 +91,11 @@ class DropdownController extends Controller
             $permission = 'PARTNER_LIST';
         } else if ($type == "genders") {
             $permission = 'GENDER_LIST';
+        }else if ($type == "ethnicitys") {
+            $permission = 'ETHNICTY_LIST';
+        }
+        else if ($type == "languages") {
+            $permission = 'LANGUAGE_LIST';
         }
 
         if (Auth::user()->hasPermission($permission) || Auth::user()->role_id == 2) {
@@ -164,6 +175,11 @@ class DropdownController extends Controller
             $permission = 'PARTNER_EDIT';
         }else if ($type == "genders") {
             $permission = 'GENDER_EDIT';
+        }else if ($type == "ethnicitys") {
+            $permission = 'ETHNICTY_EDIT';
+        }
+        else if ($type == "languages") {
+            $permission = 'LANGUAGE_EDIT';
         }
 
         if (Auth::user()->hasPermission($permission) || Auth::user()->role_id == 2) {
@@ -209,6 +225,11 @@ class DropdownController extends Controller
             $permission = 'PARTNER_CHANGE_STATUS';
         } else if ($type == "genders") {
             $permission = 'GENDER_CHANGE_STATUS';
+        }else if ($type == "ethnicitys") {
+            $permission = 'ETHNICTY_CHANGE_STATUS';
+        }
+        else if ($type == "language") {
+            $permission = 'LANGUAGE_CHANGE_STATUS';
         }
 
         if (Auth::user()->hasPermission($permission) || Auth::user()->role_id == 2) {

@@ -55,20 +55,20 @@
                                 <tr>
                                     <th>Looking for</th>
                                     <td>
-                                        {{ $data->interested_in == 1 ? 'Looking for men' : 'Looking for Women' }}
+                                    {{ getname('genders', $data->interested_in) }}
                                     </td>
                                 </tr>
+
                                 <tr>
-                                    <th>Open to 3 Some</th>
-                                    <td>{{ $data->some3 == 1 ? 'Yes' : 'No' }}</td>
+                                    <th>Ethnicity </th>
+                                    <td>
+                                    {{ getname('ethnicitys', $data->ethnicity_status) }}
+                                    </td>
                                 </tr>
+                               
                                 <tr>
                                     <th>Current Partner</th>
-                                    <td>{{ $data->partnerName }}</td>
-                                </tr>
-                                <tr>
-                                    <th>3some Fantasies</th>
-                                    <td>{{ $data->fantasy_sub_name }}</td>
+                                    <td>{{ $data->partnerName?$data->partnerName:'N/A' }}</td>
                                 </tr>
                                 <tr>
                                     <th>Height</th>
@@ -85,10 +85,10 @@
                                         {{ getname('religions', $data->religions) }}
                                     </td>
                                 </tr>
-                                <tr>
+                                <!-- <tr>
                                     <th>What are you looking for?</th>
                                     <td>{{ getname('looking_for', $data->looking_for) }}</td>
-                                </tr>
+                                </tr> -->
                                 <tr>
                                     <th>Lifestyle Choices</th>
                                     <td>{{ getname('lifestyle_choices', $data->lifestyle_choices) }}</td>
@@ -97,14 +97,7 @@
                                     <th>Drinking</th>
                                     <td>{{ getname('drinking', $data->drinking) }}</td>
                                 </tr>
-                                <tr>
-                                    <th>Workout</th>
-                                    <td>{{ userWorkouts($data->workouts_id) }}</td>
-                                </tr>
-                                <tr>
-                                    <th>Standout Feature</th>
-                                    <td>{{ userStandouts($data->standouts_id) }}</td>
-                                </tr>
+                                
                                 <tr>
                                     <th>Interest</th>
                                     <td>{{ userInterests($data->interests_id) }}</td>
@@ -127,14 +120,7 @@
                                     <th>Country</th>
                                     <td>{{ getname('connect_countrys', $data->country) }}</td>
                                 </tr>
-                                <tr>
-                                    <th>Nationality</th>
-                                    <td>{{ getname('nationalities', $data->nationality) }}</td>
-                                </tr>
-                                <tr>
-                                    <th>Interested Nationality</th>
-                                    <td>{{ userNationality_with_interest($data->nationality_with_interest) }}</td>
-                                </tr>
+                               
                                 {{--<tr>
                                     <th>Subscription Type</th>
                                     <td>{{ $data->subscription_plan == 0 ? 'Free' : 'Paid' }}</td>
