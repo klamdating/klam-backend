@@ -87,6 +87,18 @@
           </li>
           @endcan
 
+          @can('DIETARY_LIST')
+          <li>
+            <a class="{{ (request()->is('admin/dropdown/index/dietarys')|| request()->is('admin/dropdown/add/dietarys') || $segment5=='dietarys') ? 'active-menu' : '' }}" href="{{ url('admin/dropdown/index/dietarys') }}">Dietary List</a>
+          </li>
+          @endcan
+
+          @can('QUESTION_LIST')
+          <li>
+            <a class="{{ (request()->is('admin/dropdown/index/questions')|| request()->is('admin/dropdown/add/questions') || $segment5=='questions') ? 'active-menu' : '' }}" href="{{ url('admin/dropdown/index/questions') }}">Predefined questions  List</a>
+          </li>
+          @endcan
+
           @can('LIFESTYLE_CHOICES_LIST')
           <li>
             <a class="{{ (request()->is('admin/dropdown/index/lifestyle_choices')|| request()->is('admin/dropdown/add/lifestyle_choices') || $segment5=='lifestyle_choices') ? 'active-menu' : '' }}" href="{{ url('admin/dropdown/index/lifestyle_choices') }}">Lifestyle Choices List</a>

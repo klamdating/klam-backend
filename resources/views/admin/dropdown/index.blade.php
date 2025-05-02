@@ -51,6 +51,20 @@
 					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
 					@endcan
 					@endif
+
+					@if($type == "dietarys")
+					@can('DIETARY_ADD')
+					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
+					@endcan
+					@endif
+
+					@if($type == "questions")
+					@can('QUESTION_ADD')
+					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
+					@endcan
+					@endif
+
+
 					@if($type == "genders")
 					@can('GENDER_ADD')
 					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
@@ -217,6 +231,18 @@
 									@endcan
 									@endif
 
+									@if($type == "dietarys")
+									@can('DIETARY_EDIT')
+									<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}" title="Edit" class="btn btn-primary"><i class="fa fa-edit "></i></a>
+									@endcan
+									@endif
+
+									@if($type == "questions")
+									@can('QUESTION_EDIT')
+									<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}" title="Edit" class="btn btn-primary"><i class="fa fa-edit "></i></a>
+									@endcan
+									@endif
+
 
 									@if($type == "lifestyle_choices")
 									@can('LIFESTYLE_CHOICES_EDIT')
@@ -310,6 +336,32 @@
 
 									@endcan
 									@endif
+
+									@if($type == "dietarys")
+									@can('DIETARY_CHANGE_STATUS')
+
+									@if($value->status == 1)
+									<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}" class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
+									@else
+									<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}" class=" btn btn-warning btn-small status_any_item"><span class="fa fa-ban"></span></a>
+									@endif
+
+									@endcan
+									@endif
+
+
+									@if($type == "questions")
+									@can('QUESTION_CHANGE_STATUS')
+
+									@if($value->status == 1)
+									<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}" class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
+									@else
+									<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}" class=" btn btn-warning btn-small status_any_item"><span class="fa fa-ban"></span></a>
+									@endif
+
+									@endcan
+									@endif
+
 
 
 									@if($type == "lifestyle_choices")

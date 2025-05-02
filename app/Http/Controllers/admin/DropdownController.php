@@ -46,14 +46,28 @@ class DropdownController extends Controller
         else if ($type == "languages") {
             $permission = 'LANGUAGE_ADD';
         }
+        else if ($type == "dietarys") {
+            $permission = 'DIETARY_ADD';
+        }
+        else if ($type == "questions") {
+            $permission = 'QUESTION_ADD';
+        }
 
         if (Auth::user()->hasPermission($permission) || Auth::user()->role_id == 2) {
             // User has the required permission, proceed with the action
             if ($request->all()) {
-                $validator = Validator::make(
-                    $request->all(),
-                    array('name' => 'required|unique:' . $type . '|max:30|min:2',)
-                );
+                if($type=='questions'){
+                    $validator = Validator::make(
+                        $request->all(),
+                        array('name' => 'required|unique:' . $type . '|max:100|min:2',)
+                    );
+                }else{
+                    $validator = Validator::make(
+                        $request->all(),
+                        array('name' => 'required|unique:' . $type . '|max:30|min:2',)
+                    );
+                }
+               
                 if ($validator->fails()) {
                     return redirect()->back()
                         ->withErrors($validator)->withInput();
@@ -65,7 +79,12 @@ class DropdownController extends Controller
                         ->with('success', ucfirst($type) . ' has been added successfully.');
                 }
             }
-            return view('admin.dropdown.add', compact('type'));
+            if ($type == "questions") {
+                return view('admin.dropdown.questionadd', compact('type'));
+            }else{
+                return view('admin.dropdown.add', compact('type'));
+            }
+           
         } else {
             // User does not have the required permission, handle the permission denied scenario
             abort(403); // You can customize this response as needed
@@ -96,6 +115,11 @@ class DropdownController extends Controller
         }
         else if ($type == "languages") {
             $permission = 'LANGUAGE_LIST';
+        }
+        else if ($type == "dietarys") {
+            $permission = 'DIETARY_LIST';
+        } else if ($type == "questions") {
+            $permission = 'QUESTION_LIST';
         }
 
         if (Auth::user()->hasPermission($permission) || Auth::user()->role_id == 2) {
@@ -180,15 +204,27 @@ class DropdownController extends Controller
         }
         else if ($type == "languages") {
             $permission = 'LANGUAGE_EDIT';
+        } else if ($type == "dietarys") {
+            $permission = 'DIETARY_EDIT';
+        }else if ($type == "questions") {
+            $permission = 'QUESTION_EDIT';
         }
 
         if (Auth::user()->hasPermission($permission) || Auth::user()->role_id == 2) {
             $data  =   DB::table($type)->find($Id);
             if ($request->all()) {
-                $validator = Validator::make(
-                    $request->all(),
-                    array('name' => 'required|min:2|max:30|unique:' . $type . ',name,' . $Id,)
-                );
+                if($type=='questions'){
+                    $validator = Validator::make(
+                        $request->all(),
+                        array('name' => 'required|min:2|max:100|unique:' . $type . ',name,' . $Id,)
+                    );
+                }else{
+                    $validator = Validator::make(
+                        $request->all(),
+                        array('name' => 'required|min:2|max:30|unique:' . $type . ',name,' . $Id,)
+                    );
+                }
+               
                 if ($validator->fails()) {
                     return redirect()->back()
                         ->withErrors($validator)->withInput();
@@ -198,7 +234,12 @@ class DropdownController extends Controller
                         ->with('success', ucfirst($type) . ' has been updated successfully.');
                 }
             }
-            return view('admin.dropdown.edit', compact('type', 'data'));
+            if ($type == "questions") {
+                return view('admin.dropdown.questionedit', compact('type', 'data'));
+            }else{
+                return view('admin.dropdown.edit', compact('type', 'data'));
+            }
+           
         } else {
             // User does not have the required permission, handle the permission denied scenario
             abort(403); // You can customize this response as needed
@@ -230,6 +271,10 @@ class DropdownController extends Controller
         }
         else if ($type == "language") {
             $permission = 'LANGUAGE_CHANGE_STATUS';
+        }else if ($type == "dietarys") {
+            $permission = 'DIETARY_CHANGE_STATUS';
+        }else if ($type == "questions") {
+            $permission = 'QUESTION_CHANGE_STATUS';
         }
 
         if (Auth::user()->hasPermission($permission) || Auth::user()->role_id == 2) {
