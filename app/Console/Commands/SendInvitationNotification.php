@@ -16,9 +16,10 @@ class SendInvitationNotification extends Command
 
     public function handle()
     {
+        $logFile = storage_path('logs/cronlog_' . Carbon::now()->format('Y-m-d') . '.log');
         // Define the target time
         $targetTime = Carbon::now()->addMinutes(15);
-
+        // echo $targetTime->copy()->subSeconds(30);
         // Get invitations within the target time range
         $invitations = DB::table('invitations')
             ->where('status', 2)
@@ -28,9 +29,8 @@ class SendInvitationNotification extends Command
             ])
             ->whereNull('last_message_from')
             ->get();
-        
         // Create the custom log file path
-        $logFile = storage_path('logs/cronlog_' . Carbon::now()->format('Y-m-d') . '.log');
+       
         
      
 
@@ -49,7 +49,7 @@ class SendInvitationNotification extends Command
                     "user_id"     => $fromUser->id,
                     "type"        => "InvitationReminder",
                     "title"       => "Upcoming Date Invitation",
-                    "description" => "You have an invitation at {$invitationTime}",
+                    "description" => "Your meeting will start in 15 minutes.",
                     "link_id"     => $invitation->id,
                 ];
                 Helper2::sendPushNotification($fromUser, $notificationData);
@@ -64,7 +64,7 @@ class SendInvitationNotification extends Command
                     "user_id"     => $toUser->id,
                     "type"        => "InvitationReminder",
                     "title"       => "Upcoming Date Invitation",
-                    "description" => "You have an invitation at {$invitationTime}",
+                    "description" => "Your meeting will start in 15 minutes.",
                     "link_id"     => $invitation->id,
                 ];
                 Helper2::sendPushNotification($toUser, $notificationData);

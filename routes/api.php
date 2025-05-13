@@ -44,7 +44,7 @@ Route::group(['middleware' => ['log']], function () {
 		//User Profile
 
 		Route::get('/coinListing', 'api\UserController@coinListing')->name('coinListing');
-		Route::get('/questionListing', 'api\UserController@questionListing')->name('questionListing');
+		Route::post('/questionListing', 'api\UserController@questionListing')->name('questionListing');
 		Route::get('/receivedGiftListing', 'api\UserController@receivedGiftListing')->name('receivedGiftListing');
 		Route::get('/giftListing', 'api\UserController@giftListing')->name('giftListing');
 		Route::get('/getMe', 'api\UserController@getMe')->name('getMe');
@@ -53,6 +53,7 @@ Route::group(['middleware' => ['log']], function () {
 		Route::post('/sendMobileRequest', 'api\UserController@sendMobileRequest')->name('sendMobileRequest');
 		Route::post('/shareMobileRequest', 'api\UserController@shareMobileRequest')->name('shareMobileRequest');
 		Route::post('/shareFeedback', 'api\UserController@shareFeedback')->name('shareFeedback');
+		Route::post('/personalQuestion', 'api\UserController@personalQuestion')->name('personalQuestion');
 		Route::post('/verifyPhoto', 'api\UserController@verifyPhoto')->name('verifyPhoto');
 		Route::post('/reportUser', 'api\UserController@reportUser')->name('reportUser');
 		Route::post('/purchaseCoin', 'api\UserController@purchaseCoin')->name('purchaseCoin');
@@ -60,6 +61,7 @@ Route::group(['middleware' => ['log']], function () {
 		Route::post('/completeProfile', 'api\UserController@completeProfile')->name('completeProfile');
 
 		Route::post('/uploadPhoto', 'api\UserController@uploadPhoto')->name('uploadPhoto');
+		Route::post('/uploadAudio', 'api\UserController@uploadAudio')->name('uploadAudio');
 		Route::post('/photoDelete', 'api\UserController@photoDelete')->name('photoDelete');
 		Route::post('/makeProfilePic', 'api\UserController@makeProfilePic')->name('makeProfilePic');
 

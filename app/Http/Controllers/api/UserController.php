@@ -95,7 +95,7 @@ class UserController extends Controller
         } else {
 
             //$userData = User::where('users.id',$request->user_id)->with('likes') // superlike CR
-            $userData = User::where('users.id', $request->user_id)->select('users.id','address', 'photo_verified','ethnicity_status','user_language','latitude','longitude','work_location_country','work_location_city','home_town_country','home_town_city','gender','user_occupation','user_study','user_education', 'points', 'full_name', 'about_me', 'dob', 'first_name', 'last_name', 'nick_name', 'relationship_status', 'children_status', 'email',  'country', 'height_type', 'height', 'interested_in', 'body_types', 'religions', 'partner',  'drinking', 'looking_for', 'users.interests_id', 'users.country',  'lifestyle_choices', 'nationality_with_interest', 'is_verified', 'subscription_plan', 'subscription_plan_name', 'subscription_plan_desc', 'expire_date', 'referral_code')
+            $userData = User::where('users.id', $request->user_id)->select('users.id','address', 'photo_verified','diet_status','ethnicity_status','user_language','latitude','longitude','work_location_country','work_location_city','home_town_country','home_town_city','gender','user_occupation','user_study','user_education', 'points', 'full_name', 'about_me', 'dob', 'first_name', 'last_name', 'nick_name', 'relationship_status', 'children_status', 'email',  'country', 'height_type', 'height', 'interested_in', 'body_types', 'religions', 'partner',  'drinking', 'looking_for', 'users.interests_id', 'users.country',  'lifestyle_choices', 'nationality_with_interest', 'is_verified', 'subscription_plan', 'subscription_plan_name', 'subscription_plan_desc', 'expire_date', 'referral_code')
                 ->selectRaw("TIMESTAMPDIFF(YEAR,dob,CURDATE()) AS age")
                 ->first();
                 
@@ -159,14 +159,7 @@ class UserController extends Controller
             }
             $this->data->relationship_status = $relationship_data;
 
-            $dietarys = DB::table('dietarys')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
-            if (count($dietarys)) {
-                foreach ($dietarys as $dietVal) {
-                    $dietVal->is_selected = ($userData->diet_status == $dietVal->id) ? 1 : 0;
-                    $relationship_data[] = $dietVal;
-                }
-            }
-            $this->data->relationship_status = $relationship_data;
+           
 
 
             $childrens = DB::table('children_data')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
@@ -205,6 +198,17 @@ class UserController extends Controller
                 }
             }
             $this->data->ethnicity = $eth_data;
+
+             $dietrydata = DB::table('dietarys')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
+                    $ethnicitys_datas = explode(",", $userData->diet_status);
+                    if (count($dietrydata)) {
+                        foreach ($dietrydata as $val) {
+                            $val->is_selected = (in_array($val->id, $ethnicitys_datas) == 1) ? 1 : 0;
+                            $diet_data[] = $val;
+                        }
+                    }
+            $this->data->dietary = $diet_data;
+
 
             $userlanguage = DB::table('languages')->where('status', 1)->select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
             $lang_data = explode(",", $userData->user_language);
@@ -577,29 +581,21 @@ class UserController extends Controller
         } else {
 
             try {
-
+                $today = date("Y-m-d");
+                $user = JWTAuth::user();
                 if ($request->action != 'dislike') {
 
-                    //\DB::connection()->enableQueryLog();
-
-
-                    //Bhoopendra Kumar
-                    // $likeCount         =  DB::table('likes')->where(['user_id' => $user_id, 'action' => 'like'])->orWhere(function ($query) use ($user_id) {
-                    //     $query->where(['user_id' => $user_id, 'action' => 'superlike']);
-                    // })->whereRaw('DATE_FORMAT(`updated_at`,"%Y-%m-%d") = "' . date("Y-m-d") . '"')->count();
-
-                     $user = JWTAuth::user();
+                    
                      $like_action=$request->action;
-                      $today = date("Y-m-d");
+                    
 
-                      $subscription = DB::table('user_subscriptions')
+                       $subscription = DB::table('user_subscriptions')
                                 ->where('user_id', $user_id)
                                 ->orderBy('expiry', 'desc')
                                 ->first();
-
-                    $superlikeTotalCount = DB::table('likes')
-                            ->where(['user_id' => $user_id, 'action' => 'superlike'])
-                            ->count();
+                        $subscriptionPlan = DB::table('subscription_plans')
+                                ->where('id', $subscription->plan_id)
+                                ->first();
 
                     $startDate = $subscription ? ($subscription->expiry < $today ? $subscription->expiry : $today) : $today;
 
@@ -609,19 +605,14 @@ class UserController extends Controller
                             ->whereRaw('DATE_FORMAT(`updated_at`, "%Y-%m-%d") >= ?', [$startDate])
                             ->count();
 
-                        if ($likeCount && $user->is_verified < 1 && $likeCount >= Config::get('constants.FREE_SUBSCRIPTION_PROFILE_LIKE_THRESHOLD') && $like_action=='like') {
+                        if ($likeCount && $user->is_verified < 1 && $likeCount >= $subscriptionPlan->match_profile && $like_action=='like') {
                             return   response()->json([
-                                'msg'    => "In free subscription you can like up to " . Config::get('constants.FREE_SUBSCRIPTION_PROFILE_LIKE_THRESHOLD') . " profiles daily. Subscribe to Premium Plan just now for unlimited access.",
+                                'msg'    => "In free subscription you can like up to " . $likeCount >= $subscriptionPlan->match_profile . " profiles daily. Subscribe to Premium Plan just now for unlimited access.",
                                 'status' => 201,
                                 'data'   => []
                             ]);
                         }
                 }
-
-
-
-
-
 
                 $count             =     DB::table('likes')->where(['user_id' => $user_id, 'profile_id' => $request->react_user_id])->count();
                 if ($count == 0) {
@@ -639,11 +630,11 @@ class UserController extends Controller
                     Helper2::sendPushNotification($profileData, $notification_data);
                 }
 
-                if ($request->action == 'superlike') {
-                    // sendNotification
-                    $notification_data = ["user_id" => $profileData->id, "type" => "ProfileSuperLiked", "title" => "Your profile have a new superlike.", "description" => $userDetails->full_name . " superliked your profile.", "link_id" => $userDetails['id']];
-                    Helper2::sendPushNotification($profileData, $notification_data);
-                }
+                // if ($request->action == 'superlike') {
+                //     // sendNotification
+                //     $notification_data = ["user_id" => $profileData->id, "type" => "ProfileSuperLiked", "title" => "Your profile have a new superlike.", "description" => $userDetails->full_name . " superliked your profile.", "link_id" => $userDetails['id']];
+                //     Helper2::sendPushNotification($profileData, $notification_data);
+                // }
 
                 /*
             if($request->action == 'dislike'){
@@ -652,6 +643,32 @@ class UserController extends Controller
 			*/
 
             if($request->action == 'dislike'){
+
+         $subscription = DB::table('user_subscriptions')
+                ->where('user_id', $user_id)
+                ->orderBy('expiry', 'desc')
+                ->first();
+
+        $subscriptionPlan = DB::table('subscription_plans')
+                ->where('id', $subscription->plan_id)
+                ->first();
+
+    $startDate = $subscription ? ($subscription->expiry < $today ? $subscription->expiry : $today) : $today;
+
+        // Like count from start date
+        $likeCount = DB::table('likes')
+            ->where(['user_id' => $user_id, 'action' => 'dislike'])
+            ->whereRaw('DATE_FORMAT(`updated_at`, "%Y-%m-%d") >= ?', [$startDate])
+            ->count();
+
+        if ($likeCount && $user->is_verified < 1 && $likeCount >= $subscriptionPlan->unmatch_profile && $like_action=='dislike') {
+            return   response()->json([
+                'msg'    => "In this subscription you can dislike like up to " . $likeCount >= $subscriptionPlan->unmatch_profile . " profiles daily. Subscribe to Premium Plan just now for unlimited access.",
+                'status' => 201,
+                'data'   => []
+            ]);
+        }
+
                 DB::table('likes')
                 ->where([
                     'user_id' => $request->react_user_id,
@@ -730,56 +747,56 @@ class UserController extends Controller
 
                         ///
                         // give reward to user 01
-                        $rewardCount = DB::table('points')->where([
-                            'action' => 'MutualMatchReward',
-                            'user_id' => $user_id_1
-                        ])->count();
-                        if ($rewardCount  == 0) {
-                            $viewCount = DB::table('mutual')->where(['user_id_1' => $user_id_1])
-                                ->orWhere(['user_id_2' => $user_id_1])->count();
-                            if ($viewCount == Config::get('constants.MUTUAL_MATCH_THRESHOLD_FOR_REWARD')) {
-                                doWalletTransaction(
-                                    $user_id_1,
-                                    Config::get('constants.MUTUAL_MATCH_NO_FOR_REWARD'),
-                                    'CREDIT',
-                                    'MutualMatchReward',
-                                    0
-                                );
+                        // $rewardCount = DB::table('points')->where([
+                        //     'action' => 'MutualMatchReward',
+                        //     'user_id' => $user_id_1
+                        // ])->count();
+                        // if ($rewardCount  == 0) {
+                        //     $viewCount = DB::table('mutual')->where(['user_id_1' => $user_id_1])
+                        //         ->orWhere(['user_id_2' => $user_id_1])->count();
+                        //     if ($viewCount == Config::get('constants.MUTUAL_MATCH_THRESHOLD_FOR_REWARD')) {
+                        //         doWalletTransaction(
+                        //             $user_id_1,
+                        //             Config::get('constants.MUTUAL_MATCH_NO_FOR_REWARD'),
+                        //             'CREDIT',
+                        //             'MutualMatchReward',
+                        //             0
+                        //         );
 
-                                $receiverDetails         =     User::where('id', $user_id_1)->first();
-                                $notification_data = [
-                                    'user_id' => $receiverDetails->id, 'title' => 'You received new reward.',
-                                    'description' => "Congratulations! You've earned coins for achieving " . Config::get('constants.MUTUAL_MATCH_THRESHOLD_FOR_REWARD') . " mutual matches on your profile.",
-                                    'type' => 'MutualMatchReward', 'link_id' => 0
-                                ];
-                                Helper2::sendPushNotification($receiverDetails, $notification_data);
-                            }
-                        }
-                        $rewardCount = DB::table('points')->where([
-                            'action' => 'MutualMatchReward',
-                            'user_id' => $user_id_2
-                        ])->count();
-                        if ($rewardCount  == 0) {
-                            $viewCount = DB::table('mutual')->where(['user_id_1' => $user_id_2])
-                                ->orWhere(['user_id_2' => $user_id_2])->count();
-                            if ($viewCount == Config::get('constants.MUTUAL_MATCH_THRESHOLD_FOR_REWARD')) {
-                                doWalletTransaction(
-                                    $user_id_2,
-                                    Config::get('constants.MUTUAL_MATCH_NO_FOR_REWARD'),
-                                    'CREDIT',
-                                    'MutualMatchReward',
-                                    0
-                                );
+                        //         $receiverDetails         =     User::where('id', $user_id_1)->first();
+                        //         $notification_data = [
+                        //             'user_id' => $receiverDetails->id, 'title' => 'You received new reward.',
+                        //             'description' => "Congratulations! You've earned coins for achieving " . Config::get('constants.MUTUAL_MATCH_THRESHOLD_FOR_REWARD') . " mutual matches on your profile.",
+                        //             'type' => 'MutualMatchReward', 'link_id' => 0
+                        //         ];
+                        //         Helper2::sendPushNotification($receiverDetails, $notification_data);
+                        //     }
+                        // }
+                        // $rewardCount = DB::table('points')->where([
+                        //     'action' => 'MutualMatchReward',
+                        //     'user_id' => $user_id_2
+                        // ])->count();
+                        // if ($rewardCount  == 0) {
+                        //     $viewCount = DB::table('mutual')->where(['user_id_1' => $user_id_2])
+                        //         ->orWhere(['user_id_2' => $user_id_2])->count();
+                        //     if ($viewCount == Config::get('constants.MUTUAL_MATCH_THRESHOLD_FOR_REWARD')) {
+                        //         doWalletTransaction(
+                        //             $user_id_2,
+                        //             Config::get('constants.MUTUAL_MATCH_NO_FOR_REWARD'),
+                        //             'CREDIT',
+                        //             'MutualMatchReward',
+                        //             0
+                        //         );
 
-                                $receiverDetails         =     User::where('id', $user_id_2)->first();
-                                $notification_data = [
-                                    'user_id' => $receiverDetails->id, 'title' => 'You received new reward.',
-                                    'description' => "Congratulations! You've earned coins for achieving " . Config::get('constants.MUTUAL_MATCH_THRESHOLD_FOR_REWARD') . " mutual matches on your profile.",
-                                    'type' => 'MutualMatchReward', 'link_id' => 0
-                                ];
-                                Helper2::sendPushNotification($receiverDetails, $notification_data);
-                            }
-                        }
+                        //         $receiverDetails         =     User::where('id', $user_id_2)->first();
+                        //         $notification_data = [
+                        //             'user_id' => $receiverDetails->id, 'title' => 'You received new reward.',
+                        //             'description' => "Congratulations! You've earned coins for achieving " . Config::get('constants.MUTUAL_MATCH_THRESHOLD_FOR_REWARD') . " mutual matches on your profile.",
+                        //             'type' => 'MutualMatchReward', 'link_id' => 0
+                        //         ];
+                        //         Helper2::sendPushNotification($receiverDetails, $notification_data);
+                        //     }
+                        // }
                         // give reward to user 02
 
                         ///
@@ -789,31 +806,31 @@ class UserController extends Controller
                 }
 
 
-                if ($request->action == 'like' || $request->action == 'superlike') {
+                // if ($request->action == 'like' || $request->action == 'superlike') {
 
-                    $rewardCount = DB::table('points')->where(['action' => 'ProfileLikedReward', 'user_id' => $request->react_user_id])->count();
-                    // pr($rewardCount);die;
-                    if ($rewardCount  == 0) {
-                        $likeCount = DB::table('likes')->where(['action' => 'like', 'profile_id' => $request->react_user_id])->count();
-                        if ($likeCount == Config::get('constants.PROFILE_LIKE_THRESHOLD_FOR_REWARD')) {
-                            doWalletTransaction(
-                                $request->react_user_id,
-                                Config::get('constants.PROFILE_LIKE_NO_FOR_REWARD'),
-                                'CREDIT',
-                                'ProfileLikedReward',
-                                0
-                            );
+                //     $rewardCount = DB::table('points')->where(['action' => 'ProfileLikedReward', 'user_id' => $request->react_user_id])->count();
+                //     // pr($rewardCount);die;
+                //     if ($rewardCount  == 0) {
+                //         $likeCount = DB::table('likes')->where(['action' => 'like', 'profile_id' => $request->react_user_id])->count();
+                //         if ($likeCount == Config::get('constants.PROFILE_LIKE_THRESHOLD_FOR_REWARD')) {
+                //             doWalletTransaction(
+                //                 $request->react_user_id,
+                //                 Config::get('constants.PROFILE_LIKE_NO_FOR_REWARD'),
+                //                 'CREDIT',
+                //                 'ProfileLikedReward',
+                //                 0
+                //             );
 
-                            $receiverDetails         =     User::where('id', $request->react_user_id)->first();
-                            $notification_data = [
-                                'user_id' => $receiverDetails->id, 'title' => 'You received new reward.',
-                                'description' => "Congratulations! You've earned coins for gaining " . Config::get('constants.PROFILE_LIKE_THRESHOLD_FOR_REWARD') . " likes on your profile.",
-                                'type' => 'ProfileLikedReward', 'link_id' => 0
-                            ];
-                            Helper2::sendPushNotification($receiverDetails, $notification_data);
-                        }
-                    }
-                }
+                //             $receiverDetails         =     User::where('id', $request->react_user_id)->first();
+                //             $notification_data = [
+                //                 'user_id' => $receiverDetails->id, 'title' => 'You received new reward.',
+                //                 'description' => "Congratulations! You've earned coins for gaining " . Config::get('constants.PROFILE_LIKE_THRESHOLD_FOR_REWARD') . " likes on your profile.",
+                //                 'type' => 'ProfileLikedReward', 'link_id' => 0
+                //             ];
+                //             Helper2::sendPushNotification($receiverDetails, $notification_data);
+                //         }
+                //     }
+                // }
 
                 $this->msg = __("Action executed successfully.");
                 $this->status = 200;
@@ -852,9 +869,9 @@ class UserController extends Controller
                 try {
                     $profileData = User::where('id', $request->user_id)->first();
                     $userDetail = User::where('id', $user_id)->first();
-                    $notification_data = ["user_id" => $profileData->id, "type" => "sendMobileRequest", "title" => "Mobile number requested by" . $userDetail->full_name . ".", "description" => "Mobile number requested by" . $userDetail->full_name . ".", "link_id" => $profileData['id']];
+                    $notification_data = ["user_id" => $profileData->id, "type" => "sendMobileRequest", "title" => "Mobile number requested by " . $userDetail->full_name . ".", "description" => "Mobile number requested by " . $userDetail->full_name . ".", "link_id" => $user_id];
                     Helper2::sendPushNotification($profileData, $notification_data);
-                    $this->msg = __("Action executed successfully.");
+                    $this->msg = __("Mobile request send successfully.");
                     $this->status = 200;
                 } catch (\Throwable $e) {
                     $this->msg = $e->getMessage();
@@ -875,7 +892,9 @@ class UserController extends Controller
         $user_id        =    JWTAuth::user()->id;
 
         $validator = Validator::make($request->all(), [
-            'user_id' => 'required|exists:users,id'
+            'user_id' => 'required|exists:users,id',
+            'is_accepted' => 'required',
+            'id' => 'required',
         ]);
         if ($validator->fails()) {
             $messages     =   $validator->messages();
@@ -890,10 +909,22 @@ class UserController extends Controller
                 try {
                     $profileData = User::where('id', $user_id)->first();
                     $userDetail = User::where('id', $request->user_id)->first();
-                    $notification_data = ["user_id" => $profileData->id, "type" => "shareMobileRequest", "title" => "Hey, ". $profileData->full_name." has shared their mobile number with you.", "description" => "Hey, ". $profileData->full_name." has shared their mobile number +".$profileData->phone_number." with you.", "link_id" => $profileData['id']];
-                    Helper2::sendPushNotification($userDetail, $notification_data);
-                    $this->msg = __("Action executed successfully.");
+                    DB::table('user_notifications')
+                    ->where('id', $request->id)->update(['is_accepted' => $request->is_accepted]);
+                    if($request->is_accepted==2){
+                    
+                        $notification_data = ["user_id" => $profileData->id, "type" => "shareMobileRequest", "title" => "Hey, ". $profileData->full_name." has shared their mobile number with you.", "description" => "Hey, ". $profileData->full_name." has shared their mobile number +".$profileData->phone_number." with you.", "link_id" => $profileData['id']];
+                        Helper2::sendPushNotification($userDetail, $notification_data);
+                    $this->msg = __("Mobile number share request successfully.");
                     $this->data->mobile_number=$profileData->phone_number;
+                    }else{
+                        $notification_data = ["user_id" => $profileData->id, "type" => "shareMobileRequestReject", "title" => "Hey, ". $profileData->full_name." has rejected mobile number request.", "description" => "Hey, ". $profileData->full_name." has rejected mobile number request", "link_id" => $profileData['id']];
+                        Helper2::sendPushNotification($userDetail, $notification_data);
+                        $this->msg = __("Mobile number request rejected successfully.");
+                        $this->data->mobile_number='';
+                    }
+                    
+                    
                     $this->status = 200;
                 } catch (\Throwable $e) {
                     $this->msg = $e->getMessage();
@@ -933,7 +964,7 @@ class UserController extends Controller
                     $userDetail = User::where('id', $user_id)->first();
                     $notification_data = ["user_id" => $profileData->id, "type" => "shareFeedback", "title" => "Feedback shared by the " . $userDetail->full_name . ".", "description" => "Feedback shared by the " . $userDetail->full_name . ". Rating ".$request->rating.". description".$request->description.".", "link_id" => $profileData['id']];
                     Helper2::sendPushNotification($profileData, $notification_data);
-                    $this->msg = __("Action executed successfully.");
+                    $this->msg = __("Feedback shared successfully.");
                     $this->status = 200;
                 } catch (\Throwable $e) {
                     $this->msg = $e->getMessage();
@@ -947,6 +978,56 @@ class UserController extends Controller
         }
 
     }
+
+   public function personalQuestion(Request $request)
+{
+    $user_id = JWTAuth::user()->id;
+    $validator = Validator::make($request->all(), [
+        'personal_question' => 'required|array|min:1',
+        'personal_question.*' => 'required|string',
+    ]);
+
+    if ($validator->fails()) {
+        $messages = $validator->messages();
+        $firstMessage = $messages->first();
+
+        return response()->json([
+            'msg' => $firstMessage,
+            'status' => 201,
+            'data' => []
+        ]);
+    }
+
+    try {
+        $questions = $request->personal_question;
+        $other_user_id = $request->other_user_id;
+        $insertData = [];
+
+        foreach ($questions as $question) {
+            $insertData[] = [
+                'user_id' => $user_id,
+                'other_user_id' => $other_user_id,
+                'personal_question' => $question,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+        }
+
+        DB::table('user_questions')->insert($insertData);
+
+        return response()->json([
+            'msg' => __("Personalised questions inserted successfully."),
+            'status' => 200,
+            'data' => []
+        ]);
+    } catch (\Throwable $e) {
+        return response()->json([
+            'msg' => $e->getMessage(),
+            'status' => 201,
+            'data' => []
+        ]);
+    }
+}
 
     public function initiateChat(Request $request)
     {
@@ -1151,43 +1232,53 @@ class UserController extends Controller
     }
 
     public function questionListing(Request $request)
-    {
+{
+    $user_id = JWTAuth::user()->id;
+    $other_user_id=$request->other_user_id;
 
-        $validator = Validator::make($request->all(), []);
-        if ($validator->fails()) {
-            $messages     =   $validator->messages();
-            if ($messages->count() > 0) {
-                foreach ($messages->all() as $message) {
-                    $this->msg = $message;
-                    $this->status = 201;
-                    break;
-                }
-            }
-        } else {
+    // No validation rules, so skipping unnecessary check
+    try {
+        // Fetch predefined questions
+        $predefinedQuery = Question::where('status', 1)
+            ->orderBy('name', 'asc')
+            ->paginate($this->paginate);
 
-            $DB             =         new Question();
-            $DB             =         $DB->newQuery();
-            $coinData         =         $DB->where(['status' => 1])->orderBy('name', 'asc')->paginate($this->paginate);
-            $this->data->current_page         =         $coinData->currentPage();
-            $this->data->last_page              =         $coinData->lastPage();
-            $this->data->next_page              =         ($coinData->lastPage() >= ($coinData->currentPage() + 1)) ? $coinData->currentPage() + 1 : 0;
-            $this->data->total                  =         $coinData->total();
-            if ($coinData->count() > 0) {
-                foreach ($coinData as $row) {
-                    $this->data->data[]             =        $row;
-                }
-            }
+        $predefineQuestions = [
+            'current_page' => $predefinedQuery->currentPage(),
+            'last_page' => $predefinedQuery->lastPage(),
+            'next_page' => ($predefinedQuery->lastPage() >= ($predefinedQuery->currentPage() + 1)) ? $predefinedQuery->currentPage() + 1 : 0,
+            'total' => $predefinedQuery->total(),
+            'data' => $predefinedQuery->items(),
+        ];
 
-            $this->msg = __("Action executed successfully.");
-            $this->status = 200;
-        }
+        // Fetch personal questions of the user
+        $personalQuestions = DB::table('user_questions')
+            ->where('user_id', $user_id)
+            ->where('other_user_id', $other_user_id)
+            ->select('id', 'personal_question')
+            ->orderBy('id', 'desc')
+            ->get();
+
+        $this->msg = __("Action executed successfully.");
+        $this->status = 200;
 
         return response()->json([
             'msg' => $this->msg,
             'status' => $this->status,
-            'data' => $this->data
+            'data' => [
+                'predefineQuestions' => $predefineQuestions,
+                'personalQuestions' => $personalQuestions
+            ]
+        ]);
+    } catch (\Throwable $e) {
+        return response()->json([
+            'msg' => $e->getMessage(),
+            'status' => 500,
+            'data' => []
         ]);
     }
+}
+
 
     public function unMatch(Request $request)
     {
@@ -1381,6 +1472,7 @@ class UserController extends Controller
                 $validator = Validator::make($request->all(), [
                     'user_id'       => 'required',
                     'address'       => 'required',
+                     'diet_status'       => 'required',
                   
                   
                 ]);
@@ -1487,6 +1579,7 @@ class UserController extends Controller
                         $Udata['religions']         = $request->religions;
                         $Udata['latitude']         = $request->latitude;
                         $Udata['longitude']         = $request->longitude;
+                        $Udata['diet_status']         = $request->diet_status;
                         $Udata['address']         = $request->address;
                         break;
 
@@ -1600,6 +1693,42 @@ class UserController extends Controller
                 $this->data->thumb = url('public/uploads/users/' . JWTAuth::user()->id . "/" . $data['thumb']);
                 $this->data->photo_type = $request->photo_type;
                 $this->msg = __("messages.photo_upload");
+                $this->status = 200;
+            } catch (\Throwable $e) {
+                $this->msg = $e->getMessage();
+                $this->status = 201;
+            }
+        }
+
+        return response()->json([
+            'msg' => $this->msg,
+            'status' => $this->status,
+            'data' => $this->data
+        ]);
+    }
+
+    public function uploadAudio(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+           'audio_file' => 'required|mimes:mp3,wav,m4a,aac,ogg|max:2048',
+        ]);
+        if ($validator->fails()) {
+            $messages     =   $validator->messages();
+            if ($messages->count() > 0) {
+                foreach ($messages->all() as $message) {
+                    $this->msg = $message;
+                    $this->status = 201;
+                    break;
+                }
+            }
+        } else {
+            try {
+                $file      = fileUpload($request->audio_file, '', "/uploads/audio/" . JWTAuth::user()->id);
+                $data['audio_file'] = $file;
+                $data['user_id']    = JWTAuth::user()->id;
+                $temp = DB::table('user_audio')->insertGetId($data);
+                $this->data->audio_file = url('public/uploads/audio/' . JWTAuth::user()->id . "/" . $data['audio_file']);
+                $this->msg = __("Audio file uploaded");
                 $this->status = 200;
             } catch (\Throwable $e) {
                 $this->msg = $e->getMessage();
@@ -2517,6 +2646,18 @@ class UserController extends Controller
                     }
                 });
             }
+
+             if (!empty($request->diet_status)) {
+                $diet_statusInArray = explode(',', $request->diet_status);
+            
+                $DB->where(function ($query) use ($diet_statusInArray) {
+                    foreach ($diet_statusInArray as $value) {
+                        $query->orWhereRaw("FIND_IN_SET(?, diet_status)", [$value]);
+                    }
+                });
+            }
+
+
             if (!empty($request->user_language )) {
                 $userLangInArray = explode(',', $request->user_language);
             
@@ -3269,7 +3410,7 @@ class UserController extends Controller
                 } else {
                     if (empty($transactionDetails)) {
                         $expire_date         =     date('Y-m-d', strtotime("+ " . $planDetails->validity . "days"));
-                        DB::table('user_subscriptions')->insert(['user_id' => $userId, 'plan_name' => $planDetails->plan_name, 'price' => $planDetails->price, 'validity' => $planDetails->validity, 'transaction_id' => $request->transaction_id, 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s'), 'expiry' => $expire_date]);
+                        DB::table('user_subscriptions')->insert(['user_id' => $userId, 'plan_id' => $planDetails->plan_id,'plan_name' => $planDetails->plan_name, 'price' => $planDetails->price, 'validity' => $planDetails->validity, 'transaction_id' => $request->transaction_id, 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s'), 'expiry' => $expire_date]);
 
                         User::where('id', $userId)->update(['is_verified' => 1, 'subscription_plan' => $planDetails->id, 'subscription_plan_name' => $planDetails->plan_name, 'subscription_plan_desc' => $planDetails->description, 'expire_date' => $expire_date, 'expiry_notification' => 0]);
 
@@ -3381,7 +3522,7 @@ class UserController extends Controller
 
         $userId     =         JWTAuth::user()->id;
         DB::table('user_notifications')
-            ->where('user_id', $userId)->where('id', $request->id)->delete();
+            ->where('user_id', $userId)->delete();
         return response()->json([
             'msg'    => __('messages.success'),
             'status' => 200,

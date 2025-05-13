@@ -323,7 +323,7 @@ class AuthController extends Controller
         $planDetails           =     DB::table('subscription_plans')->where('id', 1)->first();
         $expire_date         =     date('Y-m-d', strtotime("+ " . $planDetails->validity . "days"));
 
-        DB::table('user_subscriptions')->insert(['user_id' => $userId, 'plan_name' => $planDetails->plan_name, 'price' => $planDetails->price, 'validity' => $planDetails->validity, 'transaction_id' => $request->transaction_id, 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s'), 'expiry' => $expire_date]);
+        DB::table('user_subscriptions')->insert(['user_id' => $userId,'plan_id' => $planDetails->plan_id, 'plan_name' => $planDetails->plan_name, 'price' => $planDetails->price, 'validity' => $planDetails->validity, 'transaction_id' => $request->transaction_id, 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s'), 'expiry' => $expire_date]);
 
         User::where('id', $userId)->update(['is_verified' => 1, 'subscription_plan' => $planDetails->id, 'subscription_plan_name' => $planDetails->plan_name, 'subscription_plan_desc' => $planDetails->description, 'expire_date' => $expire_date, 'expiry_notification' => 0]);
 
@@ -505,7 +505,7 @@ class AuthController extends Controller
                         $userId=$user->id;
                         $planDetails           =     DB::table('subscription_plans')->where('id', 1)->first();
                 
-                        DB::table('user_subscriptions')->insert(['user_id' => $userId, 'plan_name' => $planDetails->plan_name, 'price' => $planDetails->price, 'validity' => $planDetails->validity, 'transaction_id' => $request->transaction_id, 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s'), 'expiry' => $expire_date]);
+                        DB::table('user_subscriptions')->insert(['user_id' => $userId,'plan_id' => $planDetails->id, 'plan_name' => $planDetails->plan_name, 'price' => $planDetails->price, 'validity' => $planDetails->validity, 'transaction_id' => $request->transaction_id, 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s'), 'expiry' => $expire_date]);
                 
                         User::where('id', $userId)->update(['is_verified' => 1, 'subscription_plan' => $planDetails->id, 'subscription_plan_name' => $planDetails->plan_name, 'subscription_plan_desc' => $planDetails->description, 'expire_date' => $expire_date, 'expiry_notification' => 0]);
                 
