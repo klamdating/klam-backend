@@ -51,7 +51,7 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- <div class="col-md-12">
+                        <div class="col-md-12">
                             <div class="col-md-6">
                                 <label class="col-md-6 pad0px" for="free_coins_nu">Free Coins For New User<span class="red_lab"> *</span></label>
                                 <div class="form-group row">
@@ -82,7 +82,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div> -->
+                        </div>
 
                         <div class="col-md-12" style="display:none;">
                             <div class="col-md-6">
@@ -168,18 +168,18 @@
                     min: 1,
                     max: 999
                 },
-                // free_coins_nu: {
-                //     required: true,
-                //     digits: true,
-                //     min: 1,
-                //     max: 999
-                // },
-                // free_coins_rf: {
-                //     required: true,
-                //     digits: true,
-                //     min: 1,
-                //     max: 999
-                // },
+                free_coins_nu: {
+                    required: true,
+                    digits: true,
+                    min: 1,
+                    max: 999
+                },
+                free_coins_rf: {
+                    required: true,
+                    digits: true,
+                    min: 1,
+                    max: 999
+                },
                 no_in_u_c_select: {
                     required: true,
                     digits: true,

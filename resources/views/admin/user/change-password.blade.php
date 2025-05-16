@@ -28,7 +28,7 @@
 											<strong>{{ $errors->first('current_password') }}</strong>
 										</span>
 									@endif
-									<i class="fa fa-eye-slash form-control-feedback cp eye-icon-fa" id="togglePassword"></i>
+									<i class="fa fa-eye form-control-feedback cp eye-icon-fa" id="togglePassword"></i>
 								</div>
 							</div>
 							<div class="form-group">
@@ -40,7 +40,7 @@
 											<strong>{{ $errors->first('new_password') }}</strong>
 										</span>
 									@endif
-									<i class="fa fa-eye-slash form-control-feedback cp eye-icon-fa" id="togglePassword2"></i>
+									<i class="fa fa-eye form-control-feedback cp eye-icon-fa" id="togglePassword2"></i>
 								</div>
 							</div>
 							<div class="form-group">
@@ -52,7 +52,7 @@
 											<strong>{{ $errors->first('confirm_password') }}</strong>
 										</span>
 									@endif
-									<i class="fa fa-eye-slash form-control-feedback cp eye-icon-fa" id="togglePassword3"></i>
+									<i class="fa fa-eye form-control-feedback cp eye-icon-fa" id="togglePassword3"></i>
 								</div>
 							</div>
 							<div class="box-footer">
@@ -125,11 +125,11 @@
 					'text' : 'password';
 				var cls = password
 					.getAttribute('type') === 'password' ?
-					'fa-eye' : 'fa-eye-slash';
+					'fa-eye-slash' : 'fa-eye';
 				password.setAttribute('type', type);
 				// Toggle the eye and bi-eye icon
-				document.getElementById("togglePassword").classList.remove('fa-eye-slash');
 				document.getElementById("togglePassword").classList.remove('fa-eye');
+				document.getElementById("togglePassword").classList.remove('fa-eye-slash');
 				document.getElementById("togglePassword").classList.add(cls);
 			});
 			
@@ -144,11 +144,11 @@
 					'text' : 'password';
 				var cls2 = password2
 					.getAttribute('type') === 'password' ?
-					'fa-eye' : 'fa-eye-slash';
+					'fa-eye-slash' : 'fa-eye';
 				password2.setAttribute('type', type2);
 				// Toggle the eye and bi-eye icon
-				document.getElementById("togglePassword2").classList.remove('fa-eye-slash');
 				document.getElementById("togglePassword2").classList.remove('fa-eye');
+				document.getElementById("togglePassword2").classList.remove('fa-eye-slash');
 				document.getElementById("togglePassword2").classList.add(cls2);
 			});
 			
@@ -163,11 +163,11 @@
 					'text' : 'password';
 				var cls3 = password3
 					.getAttribute('type') === 'password' ?
-					'fa-eye' : 'fa-eye-slash';
+					'fa-eye-slash' : 'fa-eye';
 				password3.setAttribute('type', type3);
 				// Toggle the eye and bi-eye icon
-				document.getElementById("togglePassword3").classList.remove('fa-eye-slash');
 				document.getElementById("togglePassword3").classList.remove('fa-eye');
+				document.getElementById("togglePassword3").classList.remove('fa-eye-slash');
 				document.getElementById("togglePassword3").classList.add(cls3);
 			});
 			

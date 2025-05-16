@@ -36,7 +36,7 @@ class CmsController extends Controller
         $cmsPage = Cms::where('slug', $slug)->where('is_active', 1)->first();
         $faqs = Faq::where('category', $slug)->where('status', 1)->get();
 
-        if (!$cmsPage && $slug != 'privacy-policy' && $slug != 'faq') {
+        if (!$cmsPage) {
             return response()->json([
                 'status' => 404,
                 'error' => 'No CMS page found for the slug.',

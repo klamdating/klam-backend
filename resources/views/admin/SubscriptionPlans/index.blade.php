@@ -54,9 +54,9 @@ use Carbon\Carbon;
                     <button type="submit" class="btn btn-primary">{{ trans('Search') }}</button>
                     <a href="{{Route('SubscriptionPlan.index')}}" class="btn btn-primary" style="margin-right:5px;"><i class='fa fa-refresh '></i> {{ trans("Reset") }}</a>
 					<div class="form-action_status">
-                    @can('SUBSCRIPTION_MANAGEMENT_ADD')
+                    <!--@can('SUBSCRIPTION_MANAGEMENT_ADD')
                     <a href="{{ Route('admin.SubscriptionPlan.add')}}" class="btn btn-success btn-small  pull-right" style="margin:0;">{{ trans("Add New Subscription") }} </a>
-                    @endcan
+                    @endcan-->
 					</div></div></div>
                     {{ Form::close() }}
 
@@ -155,7 +155,7 @@ use Carbon\Carbon;
                                     }}
                                     </th>
 
-                                   <th width="10%"> {{ trans("Action") }}</th>
+                                   <!-- <th width="10%"> {{ trans("Action") }}</th> -->
                                 </tr>
 
                                 @php
@@ -181,7 +181,7 @@ use Carbon\Carbon;
                                     <td>
                                         {{ isset($record->created_at) ?  date('Y-m-d h:i:s A',strtotime($record->created_at)) : ''}}
                                     </td>
-                                     
+                                     <!--
                                     <td>
                                         @can('SUBSCRIPTION_MANAGEMENT_EDIT')
                                         <a title="{{ trans('Edit') }}" href="{{URL::to('admin/subscription-plans/edit-subscription/'.$record->id)}}" class="btn btn-primary">
@@ -204,7 +204,7 @@ use Carbon\Carbon;
                                         @endcan
 
                                     </td>
-                                    
+                                     -->
                                 </tr>
                                 @endforeach
                                 @else

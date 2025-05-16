@@ -2,11 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Middleware\checkPermission;
-use Illuminate\Support\Facades\Session;
-use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Str;
-use Carbon\Carbon;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -21,96 +17,11 @@ use Carbon\Carbon;
 Route::get('/cache-clear', function () {
 	$exitCode = Artisan::call('route:clear');
 	$exitCode = Artisan::call('view:clear');
-	//$exitCode = Artisan::call('config:cache');
+	$exitCode = Artisan::call('config:cache');
 	$exitCode = Artisan::call('cache:clear');
 	$exitCode = Artisan::call('optimize:clear');
 	return '<h1>Cleared!</h1>';
 });
-
-Route::get('/linkstorage', function () {
-
-    Artisan::call('storage:link');
-
-});
-
-
-Route::get('/liveStream', function () {
-
-    // Check if the request is from an iOS device
-    $isIOS = preg_match('/iPhone|iPad|iPod/i', Request::header('User-Agent'));
-	$isAndroid = preg_match('/Android/i',Request::header('User-Agent'));
-    if ($isIOS) {
-		
-        return response()->view('redirect-script', ['url' => 'https://apps.apple.com/us/app/agapi-mou/id6741750040']);
-    }
-
-	if ($isAndroid) {
-        return response()->view('redirect-script', ['url' => 'https://play.google.com/store/apps/details?id=com.agapimauapp&hl=en']);
-    }
-
-    return "Welcome";
-});
-
-Route::get('/generate-captcha', function () {
-    $captcha = Str::random(6); 
-    Session::put('captcha', [
-        'code' => $captcha,
-        'expires_at' => now()->addMinutes(2), 
-        'attempts' => 0, 
-    ]);
-
-    return response()->json(['captcha' => $captcha]);
-});
-
-Route::get('/referralCode', function () {
-
-    $isIOS = preg_match('/iPhone|iPad|iPod/i', Request::header('User-Agent'));
-	$isAndroid = preg_match('/Android/i', Request::header('User-Agent'));
-    if ($isIOS) {
-
-        return response()->view('redirect-script', ['url' => 'https://apps.apple.com/us/app/agapi-mou/id6741750040']);
-    }
-	if ($isAndroid) {
-        return response()->view('redirect-script', ['url' => 'https://play.google.com/store/apps/details?id=com.agapimauapp&hl=en']);
-    }
-
-    return "Welcome";
-    // Or return view('welcome');
-});
-
-
-
-Route::get('/apple-app-site-association', function () {
-    // Path to the file
-    $filePath = public_path('apple-app-site-association');
-
-    // Check if the file exists
-    if (!file_exists($filePath)) {
-        abort(404, 'File not found.');
-    }
-
-    // Serve the file as a download
-    return response()->download($filePath, 'apple-app-site-association', [
-        'Content-Type' => 'application/json',
-    ]);
-});
-
-Route::get('/send-test-email', function () {
-    try {
-        $email = 'bhoopendra.jogi@octalsoftware.com'; // Replace with your email
-
-        Mail::raw('Hi, this is a test email!', function ($message) use ($email) {
-            $message->to($email)
-                    ->subject('Test Email');
-        });
-
-        return 'Test email sent successfully!';
-    } catch (\Exception $e) {
-        Log::error('Error sending test email: ' . $e->getMessage());
-        return response()->json(['error' => 'Failed to send email: ' . $e->getMessage()], 500);
-    }
-});
-
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -131,8 +42,8 @@ Route::get('/everyDay', 'CronController@everyDay')->name('everyDay');
 ############## Admin Routh #################
 Route::prefix('admin')->group(function () {
 	Route::group(array('middleware' => 'App\Http\Middleware\GuestAdmin', 'namespace' => 'admin'), function () {
+
 		Route::get('/', 'AdminLoginController@showLoginForm')->name('login');
-	
 		Route::get('/login', 'AdminLoginController@showLoginForm')->name('login');
 		Route::post('/admin-login', 'AdminLoginController@adminLogin')->name('admin-login');
 		Route::get('/forgot-password', 'AdminLoginController@forgetPassword')->name('forgotpassword');
@@ -239,6 +150,22 @@ Route::prefix('admin')->group(function () {
 		Route::get('/sub-admin/view-user/{id}', 'UserController@viewSubadmin')->middleware('App\Http\Middleware\checkPermission:SUB_ADMIN_CHANGE_STATUS');
 
 
+## Question Routes
+		Route::any('/question-list', 'QuestionController@listQuestion')->name('admin.listQuestion')->middleware('App\Http\Middleware\checkPermission:QUESTION_LIST');
+		Route::get('/question-list/add', 'QuestionController@addQuestion')->name('admin.Question_add')->middleware('App\Http\Middleware\checkPermission:QUESTION_ADD');
+		Route::post('/question/saveQuestion', 'QuestionController@saveQuestion')->name('admin.saveQuestion')->middleware('App\Http\Middleware\checkPermission:QUESTION_ADD');
+		Route::get('/question-list/edit/{id}', 'QuestionController@editQuestion')->middleware('App\Http\Middleware\checkPermission:QUESTION_EDIT');
+		Route::post('/question-list/update/{id}', 'QuestionController@updateQuestion')->name('admin.updateQuestion')->middleware('App\Http\Middleware\checkPermission:QUESTION_EDIT');
+		Route::get('/question-list/view/{id}', 'QuestionController@viewQuestion')->middleware('App\Http\Middleware\checkPermission:QUESTION_LIST');
+
+		## Answer Routes
+		Route::any('/answer-list', 'AnswerController@listAnswer')->name('admin.listAnswer')->middleware('App\Http\Middleware\checkPermission:ANSWER_LIST');
+		Route::get('/answer-list/add', 'AnswerController@addAnswer')->name('admin.Answer_add')->middleware('App\Http\Middleware\checkPermission:ANSWER_ADD');
+		Route::post('/answer/saveAnswer', 'AnswerController@saveAnswer')->name('admin.saveAnswer')->middleware('App\Http\Middleware\checkPermission:ANSWER_ADD');
+		Route::get('/answer-list/edit/{id}', 'AnswerController@editAnswer')->middleware('App\Http\Middleware\checkPermission:ANSWER_EDIT');
+		Route::post('/answer-list/update/{id}', 'AnswerController@updateAnswer')->name('admin.updateAnswer')->middleware('App\Http\Middleware\checkPermission:ANSWER_EDIT');
+		Route::get('/answer-list/view/{id}', 'AnswerController@viewAnswer')->middleware('App\Http\Middleware\checkPermission:ANSWER_LIST');
+		Route::get('/answer-list/delete/{id}', 'AnswerController@deleteAnswer')->middleware('App\Http\Middleware\checkPermission:ANSWER_DELETE');
 
 
 		##Notification

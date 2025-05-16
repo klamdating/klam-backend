@@ -13,23 +13,6 @@
 <section id="page-inner">
     <!-- /.row -->
     <div class="row">
-        <?php
-                                    function formatTitle($string) {
-                                        // Check if the minus sign is present
-                                        if (strpos($string, '-') !== false) {
-                                            // Remove the minus sign and convert to title case
-                                            $string = ucwords(str_replace('-', ' ', $string));
-                                        } else {
-                                            if($string=='faq'){
-                                                $string = strtoupper($string);
-                                            }else{
-                                                $string = ucwords($string);
-                                            }
-
-                                        }
-                                        return $string;
-                                    }
-                                ?>
         <div class="col-md-12">
             <div class="panel panel-default">
                 <div class="panel-body">
@@ -56,13 +39,13 @@
 						<div class="form-action ">
                     		<button type="submit" class="btn btn-primary">{{ trans('Search') }}</button>
                     		<a href="{{ URL::to('admin/faq-list') }}" class="btn btn-primary" style="margin:30;"><i class='fa fa-refresh '></i> {{ trans("Reset") }}</a>
-
+				
 							@can('FAQ_ADD')
 								<a href="{{ Route('admin.faq.add') }}" class="btn btn-success btn-small  pull-right" style="margin:0;">{{ trans('Add New FAQ') }} </a>
 								@endcan
-						</div>
+						</div>	
 					</div>
-
+						
                     {{ Form::close() }}
 
                 </div>
@@ -87,9 +70,8 @@
                                         trans("Question"),
                                         array(
                                             'sortBy' => 'question',
-                                            'category' =>isset($_REQUEST['category']) ? htmlspecialchars($_REQUEST['category']) : '',
                                             'order' => ($sortBy == 'question' && $order == 'desc') ? 'asc' : 'desc',
-
+                                          
                                         ),
                                         array('class' => (($sortBy == 'question' && $order == 'desc') ? 'sorting desc' : (($sortBy == 'question' && $order == 'asc') ? 'sorting asc' : 'sorting')) )
                                         )
@@ -102,32 +84,12 @@
                                          trans("Answer"),
                                         array(
                                             'sortBy' => 'answer',
-                                            'category' =>isset($_REQUEST['category']) ? htmlspecialchars($_REQUEST['category']) : '',
                                             'order' => ($sortBy == 'answer' && $order == 'desc') ? 'asc' : 'desc',
-
+                                          
                                         ),
                                         array('class' => (($sortBy == 'answer' && $order == 'desc') ? 'sorting desc' : (($sortBy == 'answer' && $order == 'asc') ? 'sorting asc' : 'sorting')) )
                                         )
                                     }}
-                                </th>
-                                <th>
-                                    {{ link_to_route(
-                                                'admin.faq.index',
-                                                trans('Category'),
-                                                [
-                                                    'sortBy' => 'category',
-                                                    'category' =>isset($_REQUEST['category']) ? htmlspecialchars($_REQUEST['category']) : '',
-                                                    'order' => $sortBy == 'category' && $order == 'desc' ? 'asc' : 'desc',
-                                                ],
-                                                [
-                                                    'class' =>
-                                                        $sortBy == 'category' && $order == 'desc'
-                                                            ? 'sorting desc'
-                                                            : ($sortBy == 'category' && $order == 'asc'
-                                                                ? 'sorting asc'
-                                                                : 'sorting'),
-                                                ],
-                                            ) }}
                                 </th>
                                 <th width="40%">
                                     {{
@@ -136,9 +98,8 @@
                                         trans("Updated On"),
                                         array(
                                             'sortBy' => 'question',
-                                            'category' =>isset($_REQUEST['category']) ? htmlspecialchars($_REQUEST['category']) : '',
                                             'order' => ($sortBy == 'question' && $order == 'desc') ? 'asc' : 'desc',
-
+                                          
                                         ),
                                         array('class' => (($sortBy == 'question' && $order == 'desc') ? 'sorting desc' : (($sortBy == 'question' && $order == 'asc') ? 'sorting asc' : 'sorting')) )
                                         )
@@ -150,7 +111,6 @@
                                                 trans('Status'),
                                                 [
                                                     'sortBy' => 'status',
-                                                    'category' =>isset($_REQUEST['category']) ? htmlspecialchars($_REQUEST['category']) : '',
                                                     'order' => $sortBy == 'status' && $order == 'desc' ? 'asc' : 'desc',
                                                 ],
                                                 [
@@ -184,7 +144,6 @@
                                 </td>
                                 <td>{{ isset($value->question) ? (substr(strip_tags($value->question), 0, 20) . (strlen($value->question) > 20 ? '...' : '')) : '' }}</td>
                                 <td>{!! isset($value->answer) ? (substr(strip_tags($value->answer), 0, 50) . (strlen($value->answer) > 50 ? '...' : '')) : '' !!}</td>
-                                <td><?php echo  $formattedString = formatTitle($value->category); ?></td>
 
                                 <td>{{ isset($value->updated_at) ?  date('Y-m-d h:i:s A',strtotime($value->updated_at)) : ''}}</td>
 								<td>
@@ -195,7 +154,6 @@
                                     @endif
 
                                 </td>
-
                                 <td>
                                     @can('FAQ_EDIT')
                                     <a href="{{ url('admin/faq-list/edit/'.$value->id)}}" title="Edit" class="btn btn-primary"><i class="fa fa-edit "></i></a>
@@ -209,9 +167,9 @@
 										@endif
 									@endcan
                                 </td>
-
-
-
+								
+								
+								
                             </tr>
                             <?php $count++;  ?>
                             @endforeach
@@ -223,7 +181,7 @@
                         </table>
                         <div class="box-footer clearfix">
                                     @include('pagination.default', ['paginator' => $result])
-                        </div>
+                        </div>        
                     </div>
                 </div><!-- /.panel-body -->
             </div><!-- /.panel panel-default -->

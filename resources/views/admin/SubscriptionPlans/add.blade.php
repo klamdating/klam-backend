@@ -73,24 +73,24 @@
 						</div>
 						<div class="row">
 						<div class="col-md-6">
-							<div class="form-group <?php echo ($errors->first('match_profile')) ? 'has-error' : ''; ?>"">
-                            <label for=" match_profile">Match Profile <span class="red_lab"> *</span></label>
-								{{ Form::text('match_profile',old('match_profile'),['class' => 'form-control','maxlength'=>'150', 'placeholder' => "Match Profile","required"=>"required"]) }}
-								@if ($errors->has('match_profile'))
+							<div class="form-group <?php echo ($errors->first('premium_feature_1')) ? 'has-error' : ''; ?>"">
+                            <label for=" premium_feature_1">Premium Feature 1 <span class="red_lab"> *</span></label>
+								{{ Form::text('premium_feature_1',old('premium_feature_1'),['class' => 'form-control','maxlength'=>'150', 'placeholder' => "Premium Feature 1","required"=>"required"]) }}
+								@if ($errors->has('premium_feature_1'))
 								<span class="invalid-feedback" role="alert">
-									<strong>{{ $errors->first('match_profile') }}</strong>
+									<strong>{{ $errors->first('premium_feature_1') }}</strong>
 								</span>
 								@endif
 							</div>
 						</div>
 
 						<div class="col-md-6">
-							<div class="form-group <?php echo ($errors->first('unmatch_profile')) ? 'has-error' : ''; ?>"">
-                            <label for=" unmatch_profile">Unmatch Profile <span class="red_lab"> *</span></label>
-								{{ Form::text('unmatch_profile',old('unmatch_profile'),['class' => 'form-control','maxlength'=>'150', 'placeholder' => "Unmatch Profile","required"=>"required"]) }}
-								@if ($errors->has('unmatch_profile'))
+							<div class="form-group <?php echo ($errors->first('premium_feature_2')) ? 'has-error' : ''; ?>"">
+                            <label for=" premium_feature_2">Premium Feature 2 <span class="red_lab"> *</span></label>
+								{{ Form::text('premium_feature_2',old('premium_feature_2'),['class' => 'form-control','maxlength'=>'150', 'placeholder' => "Premium Feature 2","required"=>"required"]) }}
+								@if ($errors->has('premium_feature_2'))
 								<span class="invalid-feedback" role="alert">
-									<strong>{{ $errors->first('unmatch_profile') }}</strong>
+									<strong>{{ $errors->first('premium_feature_2') }}</strong>
 								</span>
 								@endif
 							</div>
@@ -98,12 +98,12 @@
 						</div>
 						<div class="row">
 						<div class="col-md-6">
-							<div class="form-group <?php echo ($errors->first('remove_profile')) ? 'has-error' : ''; ?>"">
-                            <label for=" remove_profile">Remove Profile <span class="red_lab"> *</span></label>
-								{{ Form::text('remove_profile',old('remove_profile'),['class' => 'form-control','maxlength'=>'150', 'placeholder' => "Remove Profile","required"=>"required"]) }}
-								@if ($errors->has('remove_profile'))
+							<div class="form-group <?php echo ($errors->first('premium_feature_3')) ? 'has-error' : ''; ?>"">
+                            <label for=" premium_feature_3">Premium Feature 3 <span class="red_lab"> *</span></label>
+								{{ Form::text('premium_feature_3',old('premium_feature_3'),['class' => 'form-control','maxlength'=>'150', 'placeholder' => "Premium Feature 3","required"=>"required"]) }}
+								@if ($errors->has('premium_feature_3'))
 								<span class="invalid-feedback" role="alert">
-									<strong>{{ $errors->first('remove_profile') }}</strong>
+									<strong>{{ $errors->first('premium_feature_3') }}</strong>
 								</span>
 								@endif
 							</div>
@@ -111,11 +111,11 @@
 
 						<div class="col-md-6">
 							<div class="form-group">
-								<label for="description">Dates Arranged at any one time <span class="red_lab"> *</span></label>
-								{{ Form::text('date_arrange_at_a_time',null,['class' => 'form-control', 'placeholder' => "Dates Arranged at any one time"]) }}
-								@if ($errors->has('date_arrange_at_a_time'))
+								<label for="description">Android Product Id <span class="red_lab"> *</span></label>
+								{{ Form::text('pid_anrdoid',null,['class' => 'form-control', 'placeholder' => "Android Product Id"]) }}
+								@if ($errors->has('pid_anrdoid'))
 								<span class="invalid-feedback" role="alert">
-									<strong>{{ $errors->first('date_arrange_at_a_time') }}</strong>
+									<strong>{{ $errors->first('pid_anrdoid') }}</strong>
 								</span>
 								@endif
 							</div>
@@ -125,11 +125,11 @@
                     <div class="row">
 						<div class="col-md-6">
 							<div class="form-group">
-								<label for="description">Reschedule Date <span class="red_lab"> *</span></label>
-								{{ Form::text('reschedule_date',null,['class' => 'form-control', 'placeholder' => "Reschedule Date"]) }}
-								@if ($errors->has('reschedule_date'))
+								<label for="description">iOS Product Id <span class="red_lab"> *</span></label>
+								{{ Form::text('pid_ios',null,['class' => 'form-control', 'placeholder' => "iOS Product Id"]) }}
+								@if ($errors->has('pid_ios'))
 								<span class="invalid-feedback" role="alert">
-									<strong>{{ $errors->first('reschedule_date') }}</strong>
+									<strong>{{ $errors->first('pid_ios') }}</strong>
 								</span>
 								@endif
 							</div>
@@ -137,32 +137,17 @@
 
 
 						<div class="col-md-6">
-							<div class="form-group <?php echo ($errors->first('question_card')) ? 'has-error' : ''; ?>"">
-                            <label for=" question_card">Question Cards <span class="red_lab"> *</span></label>
-								{{ Form::text('question_card',old('question_card'),['class' => 'form-control','maxlength'=>'150', 'placeholder' => "Question Cards","required"=>"required"]) }}
-								@if ($errors->has('question_card'))
+							<div class="form-group <?php echo ($errors->first('premium_feature_4')) ? 'has-error' : ''; ?>"">
+                            <label for=" premium_feature_4">Premium Feature 4 <span class="red_lab"> *</span></label>
+								{{ Form::text('premium_feature_4',old('premium_feature_4'),['class' => 'form-control','maxlength'=>'150', 'placeholder' => "Premium Feature 4","required"=>"required"]) }}
+								@if ($errors->has('premium_feature_4'))
 								<span class="invalid-feedback" role="alert">
-									<strong>{{ $errors->first('question_card') }}</strong>
+									<strong>{{ $errors->first('premium_feature_4') }}</strong>
 								</span>
 								@endif
 							</div>
 						</div>
 						</div>
-
-
-						<div class="row">
-							<div class="col-md-6">
-								<div class="form-group">
-									<label for="description">Change Current Location <span class="red_lab"> *</span></label>
-									{{ Form::text('change_location',null,['class' => 'form-control', 'placeholder' => "Change Current Location"]) }}
-									@if ($errors->has('change_location'))
-									<span class="invalid-feedback" role="alert">
-										<strong>{{ $errors->first('change_location') }}</strong>
-									</span>
-									@endif
-								</div>
-							</div>
-					    </div>
 
 					<div class="row">
 						<div class="col-md-12">
@@ -194,7 +179,7 @@
 				price:{
 					required: true,
 					number:true,
-					range: ['0', 100000]
+					range: ['0.1', 100000]
 				},
 				validity:{
 					required: true,
@@ -209,25 +194,29 @@
 					minlength:2,
 					maxlength:100,
 				},
-				match_profile:{
+				premium_feature_1:{
 					required: true,
-					minlength:1,
+					minlength:2,
 					maxlength:100,
+					notNumber:true
 				},
-				unmatch_profile:{
+				premium_feature_2:{
 					required: true,
-					minlength:1,
+					minlength:2,
 					maxlength:100,
+					notNumber:true
 				},
-				remove_profile:{
+				premium_feature_3:{
 					required: true,
-					minlength:1,
+					minlength:2,
 					maxlength:100,
+					notNumber:true
 				},
-				question_card:{
+				premium_feature_4:{
 					required: true,
-					minlength:1,
+					minlength:2,
 					maxlength:100,
+					notNumber:true
 				},
 
 			},
