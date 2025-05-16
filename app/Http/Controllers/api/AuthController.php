@@ -26,6 +26,7 @@ class AuthController extends Controller
         $this->currentDatetime = date('Y-m-d H:i:s');
 
     }
+    
 
 
     function sendSms($phone_number,$otp){
