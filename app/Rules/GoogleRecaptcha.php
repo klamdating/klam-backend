@@ -30,7 +30,7 @@ class GoogleRecaptcha implements Rule
         $response = $client->post('https://www.google.com/recaptcha/api/siteverify',
             [
                 'form_params' => [
-                    'secret' => '6Ld2SMkbAAAAAEltV0Bfkl3QbL-NC_gJg07JXeFK',
+                    'secret' => '6LeKwQgrAAAAAMu_331qA-R7pDfXlAUA3nFZIJCm',
                     // 'secret' => '6Lc0DbIZAAAAABELQo4BnghtmZA43CSO6q8BN3zi',
                     'remoteip' => request()->getClientIp(),
                     'response' => $value

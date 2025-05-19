@@ -24,9 +24,9 @@ class AuthController extends Controller
         $this->msg             = __("messages.errorRequest");
         $this->status          = 405;
         $this->currentDatetime = date('Y-m-d H:i:s');
+        $this->countryFlagUrl         = "https://country-code-au6g.vercel.app/";
 
     }
-    
 
 
     function sendSms($phone_number,$otp){
@@ -87,29 +87,30 @@ class AuthController extends Controller
 					]);
 				}
 
-				if($temp->status==0){
+				if($temp->status==0 || $temp->status == 3){
 					return response()->json([
 						'status' => 201,
 						'msg'    => __('messages.deactiveAccount'),
 						'data'   => $this->data
 					]);
 				}
-                if($temp->status == 3){ // reactivate deactivated account in case of login
-					DB::table('users')->where(['id'=>$temp->id])->update(['status' => 1]);
-				}
+                // if($temp->status == 3){ // reactivate deactivated account in case of login
+				// 	DB::table('users')->where(['id'=>$temp->id])->update(['status' => 1]);
+				// }
 				$otp = newOtp();
-				if($request->country_code == 91 && $request->phone_number == '6376704847'){ // 1234 OTP requested by tarun and sagar
+                $otp=1234;
+				if(($request->country_code == 91 && $request->phone_number == '6376704847') || ($request->country_code == 91 && $request->phone_number == '1122334455')){ // 1234 OTP requested by tarun and sagar
 					$otp=1234;
 				}
 				$checkOtp = UsersOtp::where('phone_number',$request->country_code.$request->phone_number)->first();
 				if($checkOtp){
 					$checkOtp->otp = $otp;
-                    $checkOtp->expired_at = time()+120;
+                    $checkOtp->expired_at = time()+300;
 					$checkOtp->save();
 					$otpId = $checkOtp->id;
 				}else{
 					$data['otp']          = $otp;
-                    $data['expired_at'] = time()+120;
+                    $data['expired_at'] = time()+300;
 					$data['phone_number'] = $request->country_code.$request->phone_number;
 					$otpId                = UsersOtp::create($data)->id;
 				}
@@ -158,15 +159,16 @@ class AuthController extends Controller
 				}
 
 				$otp 	  = newOtp();
+                $otp=1234;
 				$checkOtp = UsersOtp::where('phone_number',$request->country_code.$request->phone_number)->first();
 				if($checkOtp){
 					$checkOtp->otp = $otp;
-                    $checkOtp->expired_at = time()+120;
+                    $checkOtp->expired_at = time()+300;
 					$checkOtp->save();
 					$otpId = $checkOtp->id;
 				}else{
 					$data['otp']          = $otp;
-                    $data['expired_at']          = time()+120;
+                    $data['expired_at']          = time()+300;
 					$data['phone_number'] = $request->country_code.$request->phone_number;
 					$otpId                = UsersOtp::create($data)->id;
 				}
@@ -274,7 +276,7 @@ class AuthController extends Controller
         }else {
 
             $this->status = 201;
-            $this->msg    = __("Invalid OTP or OTP expired.");
+            $this->msg    = __("Invalid OTP. Please try again.");
             $checkOtp     = DB::table('users_otp')
             ->where(['phone_number'=>$request->country_code.$request->phone_number,'otp'=>$request->otp])
             ->where('expired_at','>=',time())
@@ -300,6 +302,9 @@ class AuthController extends Controller
 					$DB->device_token = $request->device_token;
 					$DB->app_version  = $request->app_version;
 					$DB->os_version   = $request->os_version;
+                    $DB->first_name   = $request->first_name;
+                    $DB->last_name   = $request->last_name;
+                    $DB->full_name =$request->first_name.' '.$request->last_name;
 					$DB->password     = Hash::make('octal@123');
 					$DB->country      = $phonecode->id;
                     $DB->referral_code      = time().newOtp();
@@ -314,6 +319,14 @@ class AuthController extends Controller
 					if($settings->value > 0){
 						doWalletTransaction($DB->id,$settings->value,'CREDIT','JOININGBONUS',0);
 					}
+        $userId=$DB->id;
+        $planDetails           =     DB::table('subscription_plans')->where('id', 1)->first();
+        $expire_date         =     date('Y-m-d', strtotime("+ " . $planDetails->validity . "days"));
+
+        DB::table('user_subscriptions')->insert(['user_id' => $userId,'plan_id' => $planDetails->plan_id, 'plan_name' => $planDetails->plan_name, 'price' => $planDetails->price, 'validity' => $planDetails->validity, 'transaction_id' => $request->transaction_id, 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s'), 'expiry' => $expire_date]);
+
+        User::where('id', $userId)->update(['is_verified' => 1, 'subscription_plan' => $planDetails->id, 'subscription_plan_name' => $planDetails->plan_name, 'subscription_plan_desc' => $planDetails->description, 'expire_date' => $expire_date, 'expiry_notification' => 0]);
+
 
 
 					$adminDetails		 = 	User::where('id', 1)->first();
@@ -395,9 +408,22 @@ class AuthController extends Controller
 
                         $image   = ($user->image=='')?"public/images/user-dummy.png":"public/uploads/users/".$user->image;
                         $user->image = $image;
-
+                        $value = User::where('users.id', $user->id)
+                        ->select(
+                            'users.email',
+                            'users.country',
+                            'connect_countrys.name as countryName',
+                            'connect_countrys.image as countryFlag',
+                            'connect_countrys.emoji',
+        
+                        )
+                        ->leftJoin('connect_countrys', 'connect_countrys.id', '=', 'users.country')
+                        ->first();
+                        $user->image = $image;
+                        $user->countryName           =     $value->countryName;
+                        $user->countryFlag                = $this->countryFlagUrl . $value->countryFlag;
+                        $user->countryEmoji                = $value->emoji;
                         $this->data->userInfo = $user;
-
                         $this->msg    = __("messages.success");
                         $this->status = 200;
                 }
@@ -475,6 +501,15 @@ class AuthController extends Controller
                         $user->save();
 
                         $image   = ($user->image=='')?"public/mages/user-dummy.png":"public_uploads/users/".$user->image;
+
+                        $userId=$user->id;
+                        $planDetails           =     DB::table('subscription_plans')->where('id', 1)->first();
+                
+                        DB::table('user_subscriptions')->insert(['user_id' => $userId,'plan_id' => $planDetails->id, 'plan_name' => $planDetails->plan_name, 'price' => $planDetails->price, 'validity' => $planDetails->validity, 'transaction_id' => $request->transaction_id, 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s'), 'expiry' => $expire_date]);
+                
+                        User::where('id', $userId)->update(['is_verified' => 1, 'subscription_plan' => $planDetails->id, 'subscription_plan_name' => $planDetails->plan_name, 'subscription_plan_desc' => $planDetails->description, 'expire_date' => $expire_date, 'expiry_notification' => 0]);
+                
+
                         $user->image = $image;
                         $this->data->userInfo = $user;
                         $this->msg            = __("messages.success");

@@ -78,11 +78,11 @@
 					<div class="row">
 						<div class="col-md-6">
 							<div class="form-group">
-								<label for="description">Premium Feature 1 <span class="red_lab"> *</span></label>
-								{{ Form::text('premium_feature_1',null,['class' => 'form-control', 'placeholder' => "Premium Feature 1"]) }}
-								@if ($errors->has('premium_feature_1'))
+								<label for="description">Match Profile <span class="red_lab"> *</span></label>
+								{{ Form::text('match_profile',null,['class' => 'form-control', 'placeholder' => "Match Profile"]) }}
+								@if ($errors->has('match_profile'))
 								<span class="invalid-feedback" role="alert">
-									<strong>{{ $errors->first('premium_feature_1') }}</strong>
+									<strong>{{ $errors->first('match_profile') }}</strong>
 								</span>
 								@endif
 							</div>
@@ -90,11 +90,11 @@
 
 						<div class="col-md-6">
 							<div class="form-group">
-								<label for="description">Premium Feature 2 <span class="red_lab"> *</span></label>
-								{{ Form::text('premium_feature_2',null,['class' => 'form-control', 'placeholder' => "Premium Feature 2"]) }}
-								@if ($errors->has('premium_feature_2'))
+								<label for="description">Unmatch Profile  <span class="red_lab"> *</span></label>
+								{{ Form::text('unmatch_profile',null,['class' => 'form-control', 'placeholder' => "Unmatch Profile"]) }}
+								@if ($errors->has('unmatch_profile'))
 								<span class="invalid-feedback" role="alert">
-									<strong>{{ $errors->first('premium_feature_2') }}</strong>
+									<strong>{{ $errors->first('unmatch_profile') }}</strong>
 								</span>
 								@endif
 							</div>
@@ -103,11 +103,11 @@
 					<div class="row">
 						<div class="col-md-6">
 							<div class="form-group">
-								<label for="description">Premium Feature 3 <span class="red_lab"> *</span></label>
-								{{ Form::text('premium_feature_3',null,['class' => 'form-control', 'placeholder' => "Premium Feature 3"]) }}
-								@if ($errors->has('premium_feature_3'))
+								<label for="description">Remove Profile <span class="red_lab"> *</span></label>
+								{{ Form::text('remove_profile',null,['class' => 'form-control', 'placeholder' => "Remove Profile"]) }}
+								@if ($errors->has('remove_profile'))
 								<span class="invalid-feedback" role="alert">
-									<strong>{{ $errors->first('premium_feature_3') }}</strong>
+									<strong>{{ $errors->first('remove_profile') }}</strong>
 								</span>
 								@endif
 							</div>
@@ -115,11 +115,11 @@
 
 						<div class="col-md-6">
 							<div class="form-group">
-								<label for="description">Premium Feature 4 <span class="red_lab"> *</span></label>
-								{{ Form::text('premium_feature_4',null,['class' => 'form-control', 'placeholder' => "Premium Feature 4"]) }}
-								@if ($errors->has('premium_feature_4'))
+								<label for="description">Dates Arranged at any one time<span class="red_lab"> *</span></label>
+								{{ Form::text('date_arrange_at_a_time',null,['class' => 'form-control', 'placeholder' => "Dates Arranged at any one time"]) }}
+								@if ($errors->has('date_arrange_at_a_time'))
 								<span class="invalid-feedback" role="alert">
-									<strong>{{ $errors->first('premium_feature_4') }}</strong>
+									<strong>{{ $errors->first('date_arrange_at_a_time') }}</strong>
 								</span>
 								@endif
 							</div>
@@ -130,11 +130,11 @@
 					<div class="row">
 						<div class="col-md-6">
 							<div class="form-group">
-								<label for="description">Android Product Id <span class="red_lab"> *</span></label>
-								{{ Form::text('pid_anrdoid',null,['class' => 'form-control', 'placeholder' => "Android Product Id"]) }}
-								@if ($errors->has('pid_anrdoid'))
+								<label for="description">Reschedule Date <span class="red_lab"> *</span></label>
+								{{ Form::text('reschedule_date',null,['class' => 'form-control', 'placeholder' => "Reschedule Date"]) }}
+								@if ($errors->has('reschedule_date'))
 								<span class="invalid-feedback" role="alert">
-									<strong>{{ $errors->first('pid_anrdoid') }}</strong>
+									<strong>{{ $errors->first('reschedule_date') }}</strong>
 								</span>
 								@endif
 							</div>
@@ -142,15 +142,32 @@
 
 						<div class="col-md-6">
 							<div class="form-group">
-								<label for="description">iOS Product Id <span class="red_lab"> *</span></label>
-								{{ Form::text('pid_ios',null,['class' => 'form-control', 'placeholder' => "iOS Product Id"]) }}
-								@if ($errors->has('pid_ios'))
+								<label for="description">Question Cards <span class="red_lab"> *</span></label>
+								{{ Form::text('question_card',null,['class' => 'form-control', 'placeholder' => "Question Card"]) }}
+								@if ($errors->has('question_card'))
 								<span class="invalid-feedback" role="alert">
-									<strong>{{ $errors->first('pid_ios') }}</strong>
+									<strong>{{ $errors->first('question_card') }}</strong>
 								</span>
 								@endif
 							</div>
 						</div>
+
+					</div>
+
+					<div class="row">
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="description">Change Current Location <span class="red_lab"> *</span></label>
+								{{ Form::text('change_location',null,['class' => 'form-control', 'placeholder' => "Change Current Location"]) }}
+								@if ($errors->has('change_location'))
+								<span class="invalid-feedback" role="alert">
+									<strong>{{ $errors->first('change_location') }}</strong>
+								</span>
+								@endif
+							</div>
+						</div>
+
+						
 
 					</div>
 					
@@ -183,7 +200,7 @@
 				price:{
 					required: true,
 					number:true,					
-					range: ['0.1', 100000]
+					range: ['0', 100000]
 				},
 				validity:{
 					required: true,
@@ -198,29 +215,25 @@
 					minlength:2,
 					maxlength:100,
 				},
-				premium_feature_1:{
+				match_profile:{
 					required: true,
-					minlength:2,
+					minlength:1,
 					maxlength:100,
-					notNumber:true
 				},
-				premium_feature_2:{
+				unmatch_profile:{
 					required: true,
-					minlength:2,
+					minlength:1,
 					maxlength:100,
-					notNumber:true
 				},
-				premium_feature_3:{
+				remove_profile:{
 					required: true,
-					minlength:2,
+					minlength:1,
 					maxlength:100,
-					notNumber:true
 				},
-				premium_feature_4:{
+				date_arrange_at_a_time:{
 					required: true,
-					minlength:2,
+					minlength:1,
 					maxlength:100,
-					notNumber:true
 				},
 				
 			},

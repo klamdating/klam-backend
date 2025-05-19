@@ -5,7 +5,7 @@
 	    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta content="" name="description" />
 	    <meta content="webthemez" name="author" />
-	    <title>Agapi Mou</title>
+	    <title>{{ env('APP_NAME') }}</title>
 
 
         <link href={{ asset('public/images/favicon-32x32.png') }} rel=icon sizes=32x32 type=image/png>

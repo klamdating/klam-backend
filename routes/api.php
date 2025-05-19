@@ -44,17 +44,24 @@ Route::group(['middleware' => ['log']], function () {
 		//User Profile
 
 		Route::get('/coinListing', 'api\UserController@coinListing')->name('coinListing');
+		Route::post('/questionListing', 'api\UserController@questionListing')->name('questionListing');
 		Route::get('/receivedGiftListing', 'api\UserController@receivedGiftListing')->name('receivedGiftListing');
 		Route::get('/giftListing', 'api\UserController@giftListing')->name('giftListing');
 		Route::get('/getMe', 'api\UserController@getMe')->name('getMe');
         Route::get('/getIds', 'api\UserController@getIds')->name('getIds');
 		Route::post('/reactUser', 'api\UserController@reactUser')->name('reactUser');
+		Route::post('/sendMobileRequest', 'api\UserController@sendMobileRequest')->name('sendMobileRequest');
+		Route::post('/shareMobileRequest', 'api\UserController@shareMobileRequest')->name('shareMobileRequest');
+		Route::post('/shareFeedback', 'api\UserController@shareFeedback')->name('shareFeedback');
+		Route::post('/personalQuestion', 'api\UserController@personalQuestion')->name('personalQuestion');
+		Route::post('/verifyPhoto', 'api\UserController@verifyPhoto')->name('verifyPhoto');
 		Route::post('/reportUser', 'api\UserController@reportUser')->name('reportUser');
 		Route::post('/purchaseCoin', 'api\UserController@purchaseCoin')->name('purchaseCoin');
 
 		Route::post('/completeProfile', 'api\UserController@completeProfile')->name('completeProfile');
 
 		Route::post('/uploadPhoto', 'api\UserController@uploadPhoto')->name('uploadPhoto');
+		Route::post('/uploadAudio', 'api\UserController@uploadAudio')->name('uploadAudio');
 		Route::post('/photoDelete', 'api\UserController@photoDelete')->name('photoDelete');
 		Route::post('/makeProfilePic', 'api\UserController@makeProfilePic')->name('makeProfilePic');
 
@@ -64,6 +71,7 @@ Route::group(['middleware' => ['log']], function () {
 		//matches
 		Route::post('/explore', 'api\UserController@explore')->name('explore');
 		Route::post('/isBlock', 'api\UserController@isBlock')->name('isBlock');
+		Route::post('/getInvitationId', 'api\UserController@getInvitationId')->name('getInvitationId');
 
 		Route::post('/viewUserProfile', 'api\UserController@viewUserProfile')->name('viewUserProfile');
 
@@ -79,7 +87,8 @@ Route::group(['middleware' => ['log']], function () {
         Route::post('/collectStreakAward', 'api\UserController@collectStreakAward')->name('collectStreakAward');
         Route::get('/startNewStreak', 'api\UserController@startNewStreak')->name('startNewStreak');
         Route::get('/getRewards', 'api\UserController@getRewards')->name('getRewards');
-		Route::get('/getAllQuestionAnswer', 'api\UserController@getAllQuestionAnswer')->name('getAllQuestionAnswer');
+
+
 		Route::post('/sendGift', 'api\UserController@sendGift')->name('sendGift');
 		Route::post('/sendNotification', 'api\UserController@sendNotification')->name('sendNotification');
 		Route::post('/updateNotificationSetting', 'api\UserController@updateNotificationSetting')->name('updateNotificationSetting');

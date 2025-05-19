@@ -8,10 +8,20 @@ if (!function_exists('pr')) {
     }
 }
 
+
 if (!function_exists('getname')) {
     function getname($table, $id, $val = 'name')
     {
-        return DB::table($table)->where('id', $id)->value($val);
+        // If $id is a string with commas, convert it to an array
+        if (is_string($id) && str_contains($id, ',')) {
+            $ids = explode(',', $id);
+        } elseif (is_array($id)) {
+            $ids = $id;
+        } else {
+            $ids = [$id];
+        }
+        $names = DB::table($table)->whereIn('id', $ids)->pluck($val)->toArray();
+        return implode(', ', $names);
     }
 }
 
@@ -65,7 +75,6 @@ if (!function_exists('oneDecimal')) {
 if (!function_exists('newOtp')) {
     function newOtp($digits = 4)
     {
-        return "1234";
 
         $i = 0; //counter
         $pin = ""; //our default pin is blank.

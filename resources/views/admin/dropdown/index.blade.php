@@ -6,7 +6,7 @@
 	</h1>
 	<ol class="breadcrumb">
 		<li><a href="{{ Route('admin.dashboard') }}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
-		<li class="active">{{ ucwords(str_replace("_"," ",$type)) }}</li>
+		<li class="active">{{ ucwords(str_replace("_", " ", Str::singular($type))) }}</li>
 	</ol>
 </div>
 <section id="page-inner">
@@ -42,27 +42,51 @@
 					<div class="form-action_status">
 					@if($type == "body_types")
 					@can('BODY_TYPE_ADD')
-					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_"," ",$type)) }}</a>
+					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
 					@endcan
 					@endif
 
 					@if($type == "drinking")
 					@can('DRINKING_ADD')
-					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_"," ",$type)) }}</a>
+					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
+					@endcan
+					@endif
+
+					@if($type == "dietarys")
+					@can('DIETARY_ADD')
+					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
+					@endcan
+					@endif
+
+					@if($type == "questions")
+					@can('QUESTION_ADD')
+					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
+					@endcan
+					@endif
+
+
+					@if($type == "genders")
+					@can('GENDER_ADD')
+					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
+					@endcan
+					@endif
+					@if($type == "ethnicitys")
+					@can('ETHNICITY_ADD')
+					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
 					@endcan
 					@endif
 
 
 					@if($type == "lifestyle_choices")
 					@can('LIFESTYLE_CHOICES_ADD')
-					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_"," ",$type)) }}</a>
+					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
 					@endcan
 					@endif
 
 
 					@if($type == "looking_for")
 					@can('LOOKING_FOR_ADD')
-					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_"," ",$type)) }}</a>
+					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
 					@endcan
 					@endif
 
@@ -70,7 +94,7 @@
 
 					@if($type == "religions")
 					@can('RELIGION_ADD')
-					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_"," ",$type)) }}</a>
+					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
 					@endcan
 					@endif
 
@@ -79,7 +103,7 @@
 
 					@if($type == "workouts")
 					@can('WORKOUT_ADD')
-					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_"," ",$type)) }}</a>
+					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
 					@endcan
 					@endif
 
@@ -87,15 +111,19 @@
 
 					@if($type == "partner")
 					@can('PARTNER_ADD')
-					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_"," ",$type)) }}</a>
+					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
 					@endcan
 					@endif
 
-
+					@if($type == "languages")
+					@can('LANGUAGE_ADD')
+					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
+					@endcan
+					@endif
 
 					@if($type == "fantasy")
 					@can('3SOME_FANTASIES_ADD')
-					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_"," ",$type)) }}</a>
+					<a class="btn btn-success pull-right" href="{{ url('/admin/dropdown/add/'.$type) }}"> Add {{ ucwords(str_replace("_", " ", Str::singular($type))) }}</a>
 					@endcan
 					@endif
 					</div>
@@ -108,7 +136,7 @@
 			<div class="panel panel-default">
 				<div class="panel-heading">
 					<div class="card-title">
-						<div class="title">{{ ucwords(str_replace("_"," ",$type)) }} List</div>
+						<div class="title">{{ ucwords(str_replace("_", " ", $type === 'ethnicitys' ? 'ethnicities' : Str::plural($type))) }} List</div>
 					</div>
 				</div>
 				<div class="panel-body">
@@ -203,6 +231,18 @@
 									@endcan
 									@endif
 
+									@if($type == "dietarys")
+									@can('DIETARY_EDIT')
+									<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}" title="Edit" class="btn btn-primary"><i class="fa fa-edit "></i></a>
+									@endcan
+									@endif
+
+									@if($type == "questions")
+									@can('QUESTION_EDIT')
+									<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}" title="Edit" class="btn btn-primary"><i class="fa fa-edit "></i></a>
+									@endcan
+									@endif
+
 
 									@if($type == "lifestyle_choices")
 									@can('LIFESTYLE_CHOICES_EDIT')
@@ -238,11 +278,35 @@
 									@endif
 
 
-									@if($type == "fantasy")
-									@can('3SOME_FANTASIES_EDIT')
+									@if($type == "genders")
+									@can('GENDER_EDIT')
 									<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}" title="Edit" class="btn btn-primary"><i class="fa fa-edit "></i></a>
 									@endcan
 									@endif
+									@if($type == "languages")
+									@can('LANGUAGE_EDIT')
+									<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}" title="Edit" class="btn btn-primary"><i class="fa fa-edit "></i></a>
+									@endcan
+									@endif
+
+									@if($type == "ethnicitys")
+									@can('ETHNICITY_EDIT')
+									<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}" title="Edit" class="btn btn-primary"><i class="fa fa-edit "></i></a>
+									@endcan
+									@endif
+
+									@if($type == "languages")
+									@can('LANGUAGE_CHANGE_STATUS')
+
+									@if($value->status == 1)
+									<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}" class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
+									@else
+									<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}" class=" btn btn-warning btn-small status_any_item"><span class="fa fa-ban"></span></a>
+									@endif
+
+									@endcan
+									@endif
+
 
 
 
@@ -272,6 +336,32 @@
 
 									@endcan
 									@endif
+
+									@if($type == "dietarys")
+									@can('DIETARY_CHANGE_STATUS')
+
+									@if($value->status == 1)
+									<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}" class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
+									@else
+									<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}" class=" btn btn-warning btn-small status_any_item"><span class="fa fa-ban"></span></a>
+									@endif
+
+									@endcan
+									@endif
+
+
+									@if($type == "questions")
+									@can('QUESTION_CHANGE_STATUS')
+
+									@if($value->status == 1)
+									<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}" class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
+									@else
+									<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}" class=" btn btn-warning btn-small status_any_item"><span class="fa fa-ban"></span></a>
+									@endif
+
+									@endcan
+									@endif
+
 
 
 									@if($type == "lifestyle_choices")
@@ -342,8 +432,20 @@
 									@endif
 
 
-									@if($type == "fantasy")
-									@can('3SOME_FANTASIES_CHANGE_STATUS')
+									@if($type == "genders")
+									@can('GENDER_CHANGE_STATUS')
+
+									@if($value->status == 1)
+									<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}" class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
+									@else
+									<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}" class=" btn btn-warning btn-small status_any_item"><span class="fa fa-ban"></span></a>
+									@endif
+
+									@endcan
+									@endif
+
+									@if($type == "ethnicitys")
+									@can('ETHNICITY_CHANGE_STATUS')
 
 									@if($value->status == 1)
 									<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}" class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>

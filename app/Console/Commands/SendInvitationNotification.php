@@ -16,6 +16,29 @@ class SendInvitationNotification extends Command
 
     public function handle()
     {
+
+        // Remove Invitation 24 hours ago from the current time 
+
+        $cutoffTime = Carbon::now()->subHours(24);
+
+        DB::table('invitations')
+            ->where('status', 0)
+            ->whereNotNull('invitation_time')
+            ->where('created_at', '<=', $cutoffTime)
+            ->update(['status' => 1]);
+
+
+        // Invitation 24 hours ago from the current time
+
+       $now = Carbon::now();
+        DB::table('invitations')
+            ->where('status',0)
+            ->whereNull('last_message_from')
+            ->where('invitation_time', '<=', $now)
+            ->update(['status' => 1]);
+
+    //end expire time cde
+            
         $logFile = storage_path('logs/cronlog_' . Carbon::now()->format('Y-m-d') . '.log');
         // Define the target time
         $targetTime = Carbon::now()->addMinutes(15);

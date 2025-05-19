@@ -41,6 +41,8 @@
 		{{-- Total Number of Sub Admin  --}}
         <div class="col-md-4 col-sm-12 col-xs-12">
             <div class="board">
+            <a href="{{Route('admin.listSubadmin')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>&to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>">
+                   
                 <div class="panel panel-primary">
                     <div class="number">
                         <h3>
@@ -52,11 +54,14 @@
                         <i class="fa fa-users fa-5x fa-5x green"></i>
                     </div>
                 </div>
+            </a>
             </div>
         </div>
         {{-- Total Number of Users --}}
         <div class="col-md-4 col-sm-12 col-xs-12">
             <div class="board">
+            <a href="{{Route('admin.listUsers')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>&to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>">
+                  
                 <div class="panel panel-primary">
                     <div class="number">
                         <h3>
@@ -68,11 +73,14 @@
                         <i class="fa fa-user fa-5x blue"></i>
                     </div>
                 </div>
+            </a>
             </div>
         </div>
         {{-- Total Number of Paid user  --}}
         <div class="col-md-4 col-sm-12 col-xs-12">
             <div class="board">
+            <a href="{{Route('admin.listUsers')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>&to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>&subscription_type=1">
+             
                 <div class="panel panel-primary">
                     <div class="number">
                         <h3>
@@ -84,11 +92,13 @@
                         <i class="fa fa-user fa-5x fa-5x green"></i>
                     </div>
                 </div>
+            </a>
             </div>
         </div>
         {{-- Total Number of Un-Paid user  --}}
         <div class="col-md-4 col-sm-12 col-xs-12">
             <div class="board">
+            <a href="{{Route('admin.listUsers')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>&to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>&subscription_type=0">
                 <div class="panel panel-primary">
                     <div class="number">
                         <h3>
@@ -100,6 +110,7 @@
                         <i class="fa fa-user fa-5x fa-5x red"></i>
                     </div>
                 </div>
+            </a>
             </div>
         </div>
 
@@ -107,6 +118,8 @@
         {{-- Total Number of Active Users  --}}
         <div class="col-md-4 col-sm-12 col-xs-12">
             <div class="board">
+            <a href="{{Route('admin.listUsers')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>&to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>&status=1">
+                  
                 <div class="panel panel-primary">
                     <div class="number">
                         <h3>
@@ -118,11 +131,14 @@
                         <i class="fa fa-user fa-5x fa-5x green"></i>
                     </div>
                 </div>
+            </a>
             </div>
         </div>
         {{-- Total Number of Inactive Users --}}
         <div class="col-md-4 col-sm-12 col-xs-12">
             <div class="board">
+            <a href="{{Route('admin.listUsers')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>&to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>&status=0">
+                  
                 <div class="panel panel-primary">
                     <div class="number">
                         <h3>
@@ -134,6 +150,7 @@
                         <i class="fa fa-user fa-5x  red"></i>
                     </div>
                 </div>
+            </a>
             </div>
         </div>
 

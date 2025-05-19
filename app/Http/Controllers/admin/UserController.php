@@ -457,6 +457,9 @@ class UserController extends Controller
             ->select(
                 'users.id',
                 'full_name',
+                'first_name',
+                'last_name',
+                'nick_name',
                 'phone_number',
                 'dob',
                 'gender',
@@ -464,24 +467,18 @@ class UserController extends Controller
                 'image',
                 'about_me',
                 'email',
-                'some3',
                 'partner',
-                'sub_fantasy',
                 'country',
-                'nationality',
                 'height_type',
                 'height',
                 'body_types',
                 'interested_in',
-                'workouts_id',
                 'interests_id',
-                'standouts_id',
                 'nationality_with_interest',
                 'lifestyle_choices',
                 'religions',
                 'drinking',
                 'partner.name as partnerName',
-                'fantasy_sub.name as fantasy_sub_name',
                 'users.created_at',
                 'users.subscription_plan',
 				'users.is_verified',
@@ -489,12 +486,9 @@ class UserController extends Controller
 				'users.subscription_plan_desc',
 				'users.expire_date',
 				'users.notification_status',
-                //'subscription_plans.plan_name as subscription_plan_name',
-               // 'subscription_plans.validity as subscription_plan_validity',
             )
             ->selectRaw("TIMESTAMPDIFF(YEAR,dob,CURDATE()) AS age")
             ->leftJoin('partner', 'partner.id', '=', 'users.partner')
-            ->leftJoin('fantasy_sub', 'fantasy_sub.id', '=', 'users.sub_fantasy')
             //->leftJoin('subscription_plans', 'subscription_plans.id', '=', 'users.subscription_plan')
             ->first();
 

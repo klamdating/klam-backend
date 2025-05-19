@@ -37,7 +37,7 @@ class ResetPassword extends Mailable
         $replace_with = [$this->data['username'],$this->data['link']];
 
         $body = str_replace($constants, $replace_with, $template->email_body);     
-        echo $body;
+        
         return $this->view('email.template')->with(['body' => $body]);
     }
 }

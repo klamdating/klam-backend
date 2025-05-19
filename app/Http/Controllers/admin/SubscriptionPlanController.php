@@ -158,15 +158,16 @@ class SubscriptionPlanController extends BaseController
 			$request->all(),
 			array(
 				'plan_name' => 'required|max:30|min:2|unique:subscription_plans',
-				'price' => 'required|numeric|between:0.1,100000',
+				'price' => 'required|numeric|between:0,100000',
 				'validity' => 'required|numeric|digits_between:1,4',
 				'description' => 'required',
-				'premium_feature_1' => 'required|max:200|min:2',
-				'premium_feature_2' => 'required|max:200|min:2',
-				'premium_feature_3' => 'required|max:200|min:2',
-				'premium_feature_4' => 'required|max:200|min:2',
-				'pid_anrdoid' => 'required|unique:subscription_plans,pid_anrdoid',
-				'pid_ios' => 'required|unique:subscription_plans,pid_ios',
+				'match_profile' => 'required|max:200|min:1',
+				'unmatch_profile' => 'required|max:200|min:1',
+				'remove_profile' => 'required|max:200|min:1',
+				'date_arrange_at_a_time' => 'required|max:200|min:1',
+				'reschedule_date' => 'required|max:200|min:1',
+				'question_card' => 'required|max:200|min:1',
+				'change_location' => 'required|max:200|min:1',
 
 			)
 
@@ -184,12 +185,13 @@ class SubscriptionPlanController extends BaseController
 				'price'        => $request->price,
 				'validity'    => $request->validity,
 				'description'        => $request->description,
-				'premium_feature_1'        => $request->premium_feature_1,
-				'premium_feature_2'        => $request->premium_feature_2,
-				'premium_feature_3'        => $request->premium_feature_3,
-				'premium_feature_4'        => $request->premium_feature_4,
-				'pid_anrdoid'        => $request->pid_anrdoid,
-				'pid_ios'        => $request->pid_ios,
+				'match_profile' => $request->match_profile,
+				'unmatch_profile' => $request->unmatch_profile,
+				'remove_profile' => $request->remove_profile,
+				'date_arrange_at_a_time' => $request->date_arrange_at_a_time,
+				'reschedule_date'       => $request->reschedule_date,
+				'question_card'       => $request->question_card,	
+				'change_location'    => $request->change_location,	
 
 			]);
 			if (!$id) {
@@ -233,15 +235,18 @@ class SubscriptionPlanController extends BaseController
 			$request->all(),
 			array(
 				'plan_name' => 'required|max:30|min:2|unique:subscription_plans,plan_name,' . $id,
-				'price' => 'required|numeric|between:0.1,100000',
+				'price' => 'required|numeric|between:0,100000',
 				'validity' => 'required|numeric|digits_between:1,4',
 				'description' => 'required',
-				'premium_feature_1' => 'required|max:200|min:2',
-				'premium_feature_2' => 'required|max:200|min:2',
-				'premium_feature_3' => 'required|max:200|min:2',
-				'premium_feature_4' => 'required|max:200|min:2',
-				'pid_anrdoid' => 'required|unique:subscription_plans,pid_anrdoid,' . $id,
-				'pid_ios' => 'required|unique:subscription_plans,pid_ios,' . $id,
+				'match_profile' => 'required|max:200|min:1',
+				'unmatch_profile' => 'required|max:200|min:1',
+				'remove_profile' => 'required|max:200|min:1',
+				'date_arrange_at_a_time' => 'required|max:200|min:1',
+				'reschedule_date' => 'required|max:200|min:1',
+				'question_card' => 'required|max:200|min:1',
+				'change_location' => 'required|max:200|min:1',
+				// 'pid_anrdoid' => 'required|unique:subscription_plans,pid_anrdoid,' . $id,
+				// 'pid_ios' => 'required|unique:subscription_plans,pid_ios,' . $id,
 				
 
 			)
@@ -258,12 +263,13 @@ class SubscriptionPlanController extends BaseController
 			$data['price'] = $request->price;
 			$data['validity'] = $request->validity;
 			$data['description'] = $request->description;
-			$data['premium_feature_1'] = $request->premium_feature_1;
-			$data['premium_feature_2'] = $request->premium_feature_2;
-			$data['premium_feature_3'] = $request->premium_feature_3;
-			$data['premium_feature_4'] = $request->premium_feature_4;
-			$data['pid_anrdoid']       = $request->pid_anrdoid;
-			$data['pid_ios']       = $request->pid_ios;	
+			$data['match_profile'] = $request->match_profile;
+			$data['unmatch_profile'] = $request->unmatch_profile;
+			$data['remove_profile'] = $request->remove_profile;
+			$data['date_arrange_at_a_time'] = $request->date_arrange_at_a_time;
+			$data['reschedule_date']       = $request->reschedule_date;
+			$data['question_card']       = $request->question_card;	
+			$data['change_location']       = $request->change_location;	
 			$update = $DB->where('id', $id)->update($data);
 
 			if (!$update) {
