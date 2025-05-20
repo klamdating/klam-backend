@@ -314,16 +314,11 @@ class AuthController extends Controller
 					}
 					$DB->save();
                     Helper2::startStreak($DB->id);
-
-					$settings 					=   getSetting("Free Coins For New User");
-					if($settings->value > 0){
-						doWalletTransaction($DB->id,$settings->value,'CREDIT','JOININGBONUS',0);
-					}
         $userId=$DB->id;
         $planDetails           =     DB::table('subscription_plans')->where('id', 1)->first();
         $expire_date         =     date('Y-m-d', strtotime("+ " . $planDetails->validity . "days"));
 
-        DB::table('user_subscriptions')->insert(['user_id' => $userId,'plan_id' => $planDetails->plan_id, 'plan_name' => $planDetails->plan_name, 'price' => $planDetails->price, 'validity' => $planDetails->validity, 'transaction_id' => $request->transaction_id, 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s'), 'expiry' => $expire_date]);
+        DB::table('user_subscriptions')->insert(['user_id' => $userId,'plan_id' => $planDetails->id, 'plan_name' => $planDetails->plan_name, 'price' => $planDetails->price, 'validity' => $planDetails->validity, 'transaction_id' => $request->transaction_id, 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s'), 'expiry' => $expire_date]);
 
         User::where('id', $userId)->update(['is_verified' => 1, 'subscription_plan' => $planDetails->id, 'subscription_plan_name' => $planDetails->plan_name, 'subscription_plan_desc' => $planDetails->description, 'expire_date' => $expire_date, 'expiry_notification' => 0]);
 
@@ -419,6 +414,42 @@ class AuthController extends Controller
                         )
                         ->leftJoin('connect_countrys', 'connect_countrys.id', '=', 'users.country')
                         ->first();
+
+
+                $userId =  $user->id;
+                $existingSubscription = DB::table('user_subscriptions')
+                    ->where('user_id', $userId)
+                    ->first();
+
+                if (!$existingSubscription) {
+                    $planDetails = DB::table('subscription_plans')->where('id', 1)->first();
+
+                    if ($planDetails) {
+                        $expire_date = date('Y-m-d', strtotime("+{$planDetails->validity} days"));
+
+                        DB::table('user_subscriptions')->insert([
+                            'user_id'         => $userId,
+                            'plan_id'         => $planDetails->id,
+                            'plan_name'       => $planDetails->plan_name,
+                            'price'           => $planDetails->price,
+                            'validity'        => $planDetails->validity,
+                            'transaction_id'  => $request->transaction_id,
+                            'created_at'      => now(),
+                            'updated_at'      => now(),
+                            'expiry'          => $expire_date,
+                        ]);
+
+                        User::where('id', $userId)->update([
+                            'is_verified'             => 1,
+                            'subscription_plan'       => $planDetails->id,
+                            'subscription_plan_name'  => $planDetails->plan_name,
+                            'subscription_plan_desc'  => $planDetails->description,
+                            'expire_date'             => $expire_date,
+                            'expiry_notification'     => 0,
+                        ]);
+                    }
+                }
+
                         $user->image = $image;
                         $user->countryName           =     $value->countryName;
                         $user->countryFlag                = $this->countryFlagUrl . $value->countryFlag;
