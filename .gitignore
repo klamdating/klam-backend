@@ -16,6 +16,7 @@ yarn-error.log
 .env.domain1.com
 comments
 dbBackup
+public
 .env
 composer.lock
 fcm.json

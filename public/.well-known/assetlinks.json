@@ -1,9 +1,0 @@
-[{
-    "relation": ["delegate_permission/common.handle_all_urls"],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "com.agapimauapp",
-      "sha256_cert_fingerprints":
-      ["12:EB:26:F3:38:F0:D2:D8:D9:84:92:92:03:B0:C8:2E:66:27:5E:33","B8:7B:6F:C6:A4:F5:73:2C:A3:42:8A:99:5E:09:A9:85:53:50:4C:F2:13:3B:19:5A:7E:B9:4E:78:8D:AB:FE:BC","23:62:F2:84:06:03:38:BC:3F:94:90:0C:49:03:C5:06:61:C1:CD:6F","9A:AB:B6:62:33:8E:CA:B5:6D:B9:32:F2:9E:1F:C8:02:E1:10:14:FA:D8:C6:36:55:90:1D:82:8D:AC:D5:10:C6"]
-    }
-  }]
