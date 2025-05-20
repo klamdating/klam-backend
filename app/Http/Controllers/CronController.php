@@ -2,144 +2,142 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Models\Group;
-
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Config;
+use Exception;
 
-use Response,Hash,DB,App,Config,Validator,Session,Redirect,URL,Auth,File,stdClass;
+class CronController extends Controller
+{
+    protected $date;
 
-class CronController extends Controller {
-
-	public function __construct(Request $request)
+    public function __construct(Request $request)
     {
-		$this->date = date('Y-m-d');
-	}
+        $this->date = date('Y-m-d');
+    }
 
-	private function __sendPushNotification($fields) {
-        // Set POST variables
-        $url = 'https://fcm.googleapis.com/fcm/send';
-        $firebase_api_key= Config::get('constants.firebase_api_key');
-        $headers = array(
-            'Authorization: key='.$firebase_api_key,
+    private function sendPushNotification(array $fields): bool
+    {
+        $url = Config::get('constants.firebase_url', 'https://fcm.googleapis.com/fcm/send');
+        $firebaseApiKey = Config::get('constants.firebase_api_key');
+
+        $headers = [
+            'Authorization: key=' . $firebaseApiKey,
             'Content-Type: application/json'
-            );
-            // Open connection
+        ];
+
         $ch = curl_init();
+        curl_setopt_array($ch, [
+            CURLOPT_URL => $url,
+            CURLOPT_POST => true,
+            CURLOPT_HTTPHEADER => $headers,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_SSL_VERIFYPEER => false,
+            CURLOPT_POSTFIELDS => json_encode($fields),
+        ]);
 
-            // Set the url, number of POST vars, POST data
-        curl_setopt($ch, CURLOPT_URL, $url);
-
-        curl_setopt($ch, CURLOPT_POST, true);
-        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-
-            // Disabling SSL Certificate support temporarly
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-
-        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($fields));
-
-            // Execute post
         $result = curl_exec($ch);
-        if ($result === FALSE) {
-                die('Curl failed: ' . curl_error($ch));
+        if ($result === false) {
+            error_log('Curl failed: ' . curl_error($ch));
+            curl_close($ch);
+            return false;
         }
-        //  echo "<pre>";
-        // print_r($ch); 
-            // Close connection
+
         curl_close($ch);
         return true;
-            //return $result;
     }
 
-    private function __sendPushNotificationIos($ReceiverDeviceTokens,$title='Agapi Mou',$message=''){ 
-        if($ReceiverDeviceTokens==''){
-            return true;
-        }else{ 
-            $sound = 'default';
-            $ckpem=public_path().'/'.'pushcert.pem';//exit;
-            $ctx = stream_context_create();
-            stream_context_set_option($ctx, 'ssl', 'local_cert', $ckpem); 
-            stream_context_set_option($ctx, 'ssl', 'passphrase', '');  
-            
-            // $fp = stream_socket_client('ssl://gateway.sandbox.push.apple.com:2195', $err, $errstr, 60, STREAM_CLIENT_CONNECT | STREAM_CLIENT_PERSISTENT, $ctx);
-
-            $fp = stream_socket_client('ssl://gateway.sandbox.push.apple.com:2195', $err, $errstr, 60, STREAM_CLIENT_CONNECT | STREAM_CLIENT_PERSISTENT, $ctx);
-              
-            if (!$fp)
-                throw new Exception("Failed to connect: $err $errstr" . PHP_EOL);
-                $message       = '"'.$message.'"';
-                $message       = json_decode($message);
-                $data['title'] = $title;
-                $data['body']  = $message;
-                $alert         = $data;
-                $body['aps']   = array(
-                    'alert'             => $alert,
-                    'message'           => $message,
-                    'image'             => url('images/logo.png'),
-                    'sound'             => $sound,
-                    'badge'             => '1'
-                );
-                $payload = json_encode($body);
-                $msg = chr(0) . pack('n', 32) . pack('H*', $ReceiverDeviceTokens) . pack('n', strlen($payload)) . $payload;
-                
-                $result = fwrite($fp, $msg, strlen($msg));  
-                fclose($fp);
-                if (!$result){
-                    return false;
-                }
-                else{
-                    return true;
-                }
-                // echo "<pre>";
-                // print_r($result); 
-        }          
-    }
-
-	public function __membershipExpiry(){
-		$date = date('Y-m-d',strtotime('+ 2 days')); 
-		echo $date."<br>";
-
-		$data = User::where('subscription_plan','>',0)
-		->whereDate('expire_date',$date)
-		->select('id','full_name','device_type','device_token')
-		->get()->toArray();
-
-		if(count($data) > 0){
-			$message = "Your subscription plan expire in 2 day. Please buy new subscription plan.";
-			$array_chunk = array_chunk($data,50);
-
-			foreach($array_chunk as $val){
-				foreach($val as $temp){
-					if($temp['device_token']){
-						if($temp['device_token']=='iOS'){
-							$this->__sendPushNotificationIos($temp['device_token'],'Membership Expiry',$message);
-						}else{
-							$fields = array('to' => $temp['device_token'],'notification' => ['body'=>$message,'title'=>'Membership Expiry','image'=>url('images/logo.png')]);
-							$this->__sendPushNotification($fields);
-						}
-						
-					}
-					
-				}
-				
-			}
-		}	
-	}
-
-	public function everyDay(){
-		try{
-			$this->__membershipExpiry();
-		}catch (Exception $exception) {
-                echo $exception->getMessage();
+    private function sendPushNotificationIos(string $deviceToken, string $title = 'Agapi Mou', string $message = ''): bool
+    {
+        if (empty($deviceToken)) {
+            return false;
         }
-		
-		//Subscription plan expire
-		User::where('subscription_plan','>',0)->where('expire_date','<',$this->date)
-			->update(['subscription_plan'=>0,'expire_date'=>Null]);
 
-		die('Done');
-	}
+        $sound = 'default';
+        $certificatePath = public_path('pushcert.pem');
+        $passphrase = Config::get('constants.apns_passphrase', ''); // Secure this
 
+        $ctx = stream_context_create();
+        stream_context_set_option($ctx, 'ssl', 'local_cert', $certificatePath);
+        stream_context_set_option($ctx, 'ssl', 'passphrase', $passphrase);
+
+        $gateway = Config::get('constants.apns_gateway', 'ssl://gateway.sandbox.push.apple.com:2195');
+
+        $fp = stream_socket_client($gateway, $err, $errstr, 60, STREAM_CLIENT_CONNECT | STREAM_CLIENT_PERSISTENT, $ctx);
+
+        if (!$fp) {
+            error_log("APNS connection failed: $err $errstr");
+            return false;
+        }
+
+        $payload = json_encode([
+            'aps' => [
+                'alert' => ['title' => $title, 'body' => $message],
+                'sound' => $sound,
+                'badge' => 1,
+                'image' => url('images/logo.png'),
+            ]
+        ]);
+
+        $msg = chr(0) . pack('n', 32) . pack('H*', $deviceToken) . pack('n', strlen($payload)) . $payload;
+
+        $result = fwrite($fp, $msg, strlen($msg));
+        fclose($fp);
+
+        return $result !== false;
+    }
+
+    private function membershipExpiry(): void
+    {
+        $targetDate = date('Y-m-d', strtotime('+2 days'));
+
+        $users = User::where('subscription_plan', '>', 0)
+            ->whereDate('expire_date', $targetDate)
+            ->select('id', 'full_name', 'device_type', 'device_token')
+            ->get();
+
+        if ($users->isEmpty()) {
+            return;
+        }
+
+        $message = 'Your subscription plan expires in 2 days. Please renew your plan.';
+        $chunks = $users->chunk(50);
+
+        foreach ($chunks as $group) {
+            foreach ($group as $user) {
+                if (empty($user->device_token)) {
+                    continue;
+                }
+
+                if (strtolower($user->device_type) === 'ios') {
+                    $this->sendPushNotificationIos($user->device_token, 'Membership Expiry', $message);
+                } else {
+                    $fields = [
+                        'to' => $user->device_token,
+                        'notification' => [
+                            'body' => $message,
+                            'title' => 'Membership Expiry',
+                            'image' => url('images/logo.png'),
+                        ]
+                    ];
+                    $this->sendPushNotification($fields);
+                }
+            }
+        }
+    }
+
+    public function everyDay(): void
+    {
+        try {
+            $this->membershipExpiry();
+        } catch (Exception $e) {
+            error_log("Membership expiry error: " . $e->getMessage());
+        }
+
+        User::where('subscription_plan', '>', 0)
+            ->where('expire_date', '<', $this->date)
+            ->update(['subscription_plan' => 0, 'expire_date' => null]);
+
+        echo 'Done';
+    }
 }
