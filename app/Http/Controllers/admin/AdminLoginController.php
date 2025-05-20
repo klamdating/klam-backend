@@ -3,310 +3,194 @@
 namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
-use App\EmailType;
-use App\EmailTemplate;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
-use App\Mail\ResetPassword;
-
-use Response, Hash, DB, App, Config, Validator, Session, Redirect, URL, Auth;
-
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\Validator;
 use App\Models\User;
-use App\Rules\GoogleRecaptcha;
+use App\Mail\ResetPassword;
 
 class AdminLoginController extends Controller
 {
-	// use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
+    public function showLoginForm()
+    {
+        if (Auth::guard('admin')->check()) {
+            return redirect('admin/dashboard');
+        }
+        return view('admin.login.admin-login');
+    }
 
-	public function showLoginForm()
-	{
-
-		/*echo Hash::make("Octal@123");*/
-
-		if (Auth::guard('admin')->check()) {
-			return Redirect::to('admin/dashboard');
-		}
-		return view('admin.login.admin-login');
-	}
-
-	public function adminLoginfff(Request $request)
-{
-    $messages = [
-        'password.regex' => trans('Your password must be more than 8 characters long, should contain at least 1 Uppercase, 1 Lowercase, 1 Numeric, and 1 special character.'),
-    ];
-
-    $validator = Validator::make(
-        $request->all(),
-        [
-            'username' => 'required|email|max:50',
-            'password' => [
-                'required',
-                'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*(_|[^\w])).+$/',
-                'max:20',
-                'min:8'
+    public function adminLogin(Request $request)
+    {
+        $validator = Validator::make(
+            $request->all(),
+            [
+                'username' => 'required|email|max:50',
+                'password' => [
+                    'required',
+                    'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*(_|[^\w])).+$/',
+                    'min:8',
+                    'max:20',
+                ],
+                'captcha' => 'required'
             ],
-            'captcha' => 'required'
-        ],
-        $messages,
-        ['username' => 'Email']
-    );
+            [
+                'password.regex' => 'Your password must be more than 8 characters long, should contain at least 1 Uppercase, 1 Lowercase, 1 Numeric, and 1 special character.'
+            ]
+        );
 
-    if ($validator->fails()) {
-        return redirect()->route('login')->withErrors($validator)->withInput();
-    }
-    $captchaSession = Session::get('captcha');
-
-    if (!$captchaSession || now()->greaterThan($captchaSession['expires_at'])) {
-        return back()->withErrors(['captcha' => 'CAPTCHA expired. Please refresh and try again.'])->withInput();
-    }
-
-    if (strcasecmp($request->captcha, $captchaSession['code']) !== 0) {
-        // Increment CAPTCHA attempt count
-        $attempts = $captchaSession['attempts'] + 1;
-        Session::put('captcha.attempts', $attempts);
-
-        if ($attempts >= 5) {
-            Session::forget('captcha'); 
-            return back()->withErrors(['captcha' => 'Maximum CAPTCHA attempts reached, please try again later.'])->withInput();
+        if ($validator->fails()) {
+            return redirect()->route('login')->withErrors($validator)->withInput();
         }
 
-        return back()->withErrors(['captcha' => 'Invalid CAPTCHA code, please try again.'])->withInput();
-    }
-		Session::forget('captcha');
-		$userDetail = User::where('email', $request->username)->where('status', 0)->count();
-		$remember_me = $request->has('remember') ? true : false;
-		$roleIds = [2, 3];
-
-    if (
-        Auth::guard('admin')->attempt(['email' => $request->username, 'password' => $request->password, 'status' => 1], $remember_me) &&
-        in_array(Auth::guard('admin')->user()->role_id, $roleIds)
-    ) {
-        if ($remember_me) {
-			
-            setcookie("admin_email", $request->username, time() + (86400 * 30), "/");
-            setcookie("admin_password", $request->password, time() + (86400 * 30), "/");
-        } else {
-            setcookie("admin_email", "", time() - 3600, "/");
-            setcookie("admin_password", "", time() - 3600, "/");
+        $captchaSession = Session::get('captcha');
+        if (!$captchaSession || now()->greaterThan($captchaSession['expires_at'])) {
+            return back()->withErrors(['captcha' => 'CAPTCHA expired. Please refresh and try again.'])->withInput();
         }
 
-        return redirect()->to('admin/dashboard')->with('info', 'You are now logged in!');
-    } elseif ($userDetail) {
-        return back()->withErrors(['error' => 'Your account is deactivated by admin.'])->withInput();
-    } else {
+        if (strcasecmp($request->captcha, $captchaSession['code']) !== 0) {
+            $attempts = $captchaSession['attempts'] + 1;
+            Session::put('captcha.attempts', $attempts);
+
+            if ($attempts >= 5) {
+                Session::forget('captcha');
+                return back()->withErrors(['captcha' => 'Maximum CAPTCHA attempts reached, please try again later.'])->withInput();
+            }
+
+            return back()->withErrors(['captcha' => 'Invalid CAPTCHA code, please try again.'])->withInput();
+        }
+
+        Session::forget('captcha');
+
+        $rememberMe = $request->has('remember');
+        $user = User::where('email', $request->username)->first();
+
+        if ($user && $user->status == 0) {
+            return back()->withErrors(['error' => 'Your account is deactivated by admin.'])->withInput();
+        }
+
+        $credentials = [
+            'email' => $request->username,
+            'password' => $request->password,
+            'status' => 1
+        ];
+
+        $allowedRoles = [2, 3];
+
+        if (Auth::guard('admin')->attempt($credentials, $rememberMe) && in_array(Auth::guard('admin')->user()->role_id, $allowedRoles)) {
+            if ($rememberMe) {
+                setcookie("admin_email", $request->username, time() + (86400 * 30), "/");
+                setcookie("admin_password", $request->password, time() + (86400 * 30), "/");
+            } else {
+                setcookie("admin_email", "", time() - 3600, "/");
+                setcookie("admin_password", "", time() - 3600, "/");
+            }
+
+            return redirect('admin/dashboard')->with('info', 'You are now logged in!');
+        }
+
         return back()->withErrors(['error' => 'Wrong credentials.'])->withInput();
     }
+
+    public function forgetPassword()
+    {
+        return view('admin.login.forget_password');
+    }
+
+    public function sendPassword(Request $request)
+    {
+        $validator = Validator::make(
+            $request->all(),
+            ['email' => 'required|email']
+        );
+
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput();
+        }
+
+        $user = User::where('email', $request->email)->whereIn('role_id', [2, 3])->first();
+
+        if (!$user) {
+            return redirect()->route('forgotpassword')->with('error', 'Your email is not registered!');
+        }
+
+        if ($user->status != 1) {
+            return redirect()->route('forgotpassword')->with('error', 'Your account has been temporarily disabled. Please contact administrator to unlock.');
+        }
+
+        $validateString = base64_encode($user->email);
+        $link = URL::to('admin/reset-new-password/' . $validateString);
+
+        $data = [
+            'username' => $user->full_name,
+            'link' => $link
+        ];
+
+        try {
+            Mail::to($user->email)->send(new ResetPassword($data));
+        } catch (\Exception $e) {
+            return back()->with('error', 'Failed to send reset email. Please try again later.');
+        }
+
+        return redirect()->route('forgotpassword')->with('success', 'An email has been sent to your inbox. Please follow the instructions to reset your password.');
+    }
+
+    public function resetPassword($validateString = null)
+    {
+        if (!$validateString) {
+            return redirect('/')->with('error', 'Invalid reset password link.');
+        }
+
+        $email = base64_decode($validateString);
+        $user = User::where('email', $email)->where('status', 1)->whereIn('role_id', [2, 3])->first();
+
+        if (!$user) {
+            return redirect('/')->with('error', 'Invalid reset password link.');
+        }
+
+        return view('admin.login.reset_password', compact('validateString'));
+    }
+
+    public function saveResetPassword(Request $request)
+{
+    // Validate the request data
+    $request->validate([
+        'token' => 'required',
+        'email' => 'required|email',
+        'password' => 'required|min:8|confirmed',
+    ]);
+
+    // Attempt to find the password reset record
+    $reset = DB::table('password_resets')
+        ->where('email', $request->email)
+        ->where('token', $request->token)
+        ->first();
+
+    // If the token is invalid or expired
+    if (!$reset) {
+        return back()->withErrors(['email' => 'Invalid or expired password reset token.']);
+    }
+
+    // Find the user by email
+    $user = User::where('email', $request->email)->first();
+
+    if (!$user) {
+        return back()->withErrors(['email' => 'We can\'t find a user with that email address.']);
+    }
+
+    // Update the user's password
+    $user->password = Hash::make($request->password);
+    $user->save();
+
+    // Delete the used reset token
+    DB::table('password_resets')->where('email', $request->email)->delete();
+
+    // Redirect to login with success message
+    return redirect()->route('admin.login')->with('status', 'Your password has been reset successfully.');
 }
-
-
-
-	public function adminLogin(Request $request)
-	{
-		$messages = array(
-			'password.regex' 			=> trans('Your password must be more than 8 characters long, should contain at-least 1 Uppercase, 1 Lowercase, 1 Numeric and 1 special character.'),
-		);
-		$validator = Validator::make(
-			$request->all(),
-			array(
-				'username' 			=> 'required|email|max:50',
-				'password' 			=> ['required', 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*(_|[^\w])).+$/', 'max:20', 'min:8'],
-			),
-			$messages,
-			['username' => 'Email']
-		);
-
-		$captchaSession = Session::get('captcha');
-
-		if (!$captchaSession || now()->greaterThan($captchaSession['expires_at'])) {
-			return back()->withErrors(['captcha' => 'CAPTCHA expired. Please refresh and try again.'])->withInput();
-		}
-	
-		if (strcasecmp($request->captcha, $captchaSession['code']) !== 0) {
-			// Increment CAPTCHA attempt count
-			$attempts = $captchaSession['attempts'] + 1;
-			Session::put('captcha.attempts', $attempts);
-	
-			if ($attempts >= 5) {
-				Session::forget('captcha'); 
-				return back()->withErrors(['captcha' => 'Maximum CAPTCHA attempts reached, please try again later.'])->withInput();
-			}
-	
-			return back()->withErrors(['captcha' => 'Invalid CAPTCHA code, please try again.'])->withInput();
-		}
-			Session::forget('captcha');
-		if ($validator->fails()) {
-			return redirect()->route('login')->withErrors($validator)->withInput();
-		} else {
-			$userDetail	=	User::where('email',$request->username)->where('status',0)->count();
-			$remember_me  = !empty($request->has('remember')) ? true : false;
-			$roleIds = [2, 3]; // Allow Admin && Sub admin
-			if (
-				Auth::guard('admin')->attempt(['email' => $request->username, 'password' => $request->password,'status'=>1], $remember_me) &&
-				in_array(Auth::guard('admin')->user()->role_id, $roleIds)
-			) {
-				if ($remember_me == true) {
-					setcookie("admin_email", $request->username, time() + (86400 * 30));
-					setcookie("admin_password", $request->password, time() + (86400 * 30));
-				}else{
-
-					setcookie('admin_email', "",time() - 36000);
-					setcookie('admin_password',"", time() - 36000);
-					unset($_COOKIE["admin_email"]);
-					unset($_COOKIE["admin_password"]);
-				}
-				//Session::flash('info', 'You are now logged in!');
-				//return Redirect::intended('admin/dashboard')->with('info', 'You are now logged in!');
-				return Redirect::to('admin/dashboard')->with('info', 'You are now logged in!');
-			}elseif($userDetail){
-				Session::flash('error', 'Your account is deactivated by admin.');
-				return Redirect::back()->withInput();
-			} else {
-				Session::flash('error', 'Wrong credentials.');
-				return Redirect::back()->withInput();
-			}
-		}
-	} 
-
-	public function forgetPassword()
-	{
-		return View('admin.login.forget_password');
-	} // end forgetPassword()
-
-	/**
-	 * Function is used to send email for forgot password process
-	 *
-	 * @param null
-	 * @return url.
-	 */
-	public function sendPassword(Request $request)
-	{
-
-		$validator = Validator::make(
-			$request->all(),
-			array(
-				'email' 			=> ['required', 'email'],
-			)
-		);
-		if ($validator->fails()) {
-			return back()
-				->withErrors($validator)->withInput()->with(compact([]));
-		} else {
-			$email		=	$request->email;
-			$userDetail	=	User::where('email', $email)->whereIn('role_id', [2,3])->first();
-			// prd($userDetail);
-			if (!empty($userDetail)) {
-				if ($userDetail->status == 1) {
-					$forgot_password_validate_string	= 	base64_encode($userDetail->email);
-					// User::where('email',$email)->update(array('forgot_password_validate_string'=>$forgot_password_validate_string));
-					$email 				=  $userDetail->email;
-					$full_name			=  $userDetail->full_name;
-					$route_url      	=  URL::to('admin/reset-new-password/' . $forgot_password_validate_string);
-					//echo $route_url;die;
-					$data = ['username' => $full_name, 'link' => $route_url];
-					
-					try {
-						Mail::to($email)->send(new ResetPassword($data));
-					} catch (\Exception $e) { echo $e->getMessage();die;
-						//  Block of code to handle errors
-					}
-
-					return redirect()->route('forgotpassword')->with('success', 'An email has been sent to your inbox. To reset your password please follow the steps mentioned in the email.');
-				} else {
-					return redirect()->route('forgotpassword')->with('error', 'Your account has been temporarily disabled. Please contact administrator to unlock.');
-				}
-			} else {
-				return redirect()->route('forgotpassword')->with('error', 'Your email is not registered!');
-			}
-		}
-	} // sendPassword()
-
-	/**
-	 * Function is used for reset password
-	 *
-	 * @param $validate_string as validator string
-	 *
-	 * @return view page.
-	 */
-	public function resetPassword($validate_string = null)
-	{
-		if ($validate_string != "" && $validate_string != null) {
-			$userDetail	=	User::where('status', '1')
-				->where([
-					'email' 	=> base64_decode($validate_string),
-
-				])->whereIn('role_id',[2,3])
-				->first();
-			if (!empty($userDetail)) {
-				return view('admin.login.reset_password', compact('validate_string'));
-			} else {
-				return redirect('/')
-					->with('error', 'Sorry, you are using wrong link.');
-			}
-		} else {
-			return redirect('/')->with('error', 'Sorry, you are using wrong link.');
-		}
-	} // end resetPassword()
-
-
-	/**
-	 * Function is used for save reset password
-	 *
-	 * @param $validate_string as validator string
-	 *
-	 * @return view page.
-	 */
-	public function saveResetPassword(Request $request, $validate_string = null)
-	{
-		$thisData			=	$request->all();
-		$newPassword		=	$request->new_password;
-		$validate_string	=	$request->validate_string;
-
-		$messages = array(
-			'new_password.required' 				=> trans('The New Password field is required.'),
-			'new_password_confirmation.required' 	=> trans('The confirm password field is required.'),
-			'new_password.confirmed' 				=> trans('The confirm password must be match to new password.'),
-			'new_password.min' 						=> trans('The password must be at least 8 characters.'),
-			'new_password_confirmation.min' 		=> trans('The confirm password must be at least 8 characters.'),
-			'new_password_confirmation.same' 		=> trans('New password and confirm password doesn\'t match '),
-			"new_password.regex"					=>	"Your password must be more than 8 characters long, should contain at-least 1 Uppercase, 1 Lowercase, 1 Numeric and 1 special character.",
-			"new_password_confirmation.regex"					=>	"Your password must be more than 8 characters long, should contain at-least 1 Uppercase, 1 Lowercase, 1 Numeric and 1 special character.",
-		);
-
-		$validator = Validator::make(
-			$request->all(),
-			array(
-				'new_password'				=> ['required', 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*(_|[^\w])).+$/', 'max:20', 'min:8'],
-				'new_password_confirmation' => ['required', 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*(_|[^\w])).+$/', 'max:20', 'min:8', 'same:new_password'],
-
-			),
-			$messages
-		);
-		$user_data = User::where('email', base64_decode($validate_string))->first();
-
-		if (!empty($user_data)) {
-			// Check if the new password is the same as the old password
-			if (Hash::check($request->new_password, $user_data->password)) {
-				//return redirect()->back()	->withErrors(['new_password' => 'New password must be different from current password'])->withInput();
-				 $request->session()
-                        ->flash('error', 'New password must be different from current password.');
-                    return back()->withInput();
-			}
-		}
-
-
-		if ($validator->fails()) {
-			$data =  [];
-			return redirect('admin/reset-new-password/' . $validate_string)
-				->withErrors($validator)->withInput()->with(compact('data'));
-		} else {
-			//$userInfo = User::where('forgot_password_validate_string',$validate_string)->first();
-			User::where('email', base64_decode($validate_string))
-				->update(array(
-					'password' => Hash::make($newPassword),
-				));
-			return redirect()->route('login')->with('success', 'Thank you for resetting your password. Please login to access your account.')->withInput();
-		}
-	} // end saveResetPassword()
 
 }
