@@ -68,9 +68,9 @@ class SupportController extends Controller
             ->paginate($this->paginate)
             ->appends($request->all());
 
-        $query_string = http_build_query($request->except(['sortBy', 'order']));
+        $queryString = http_build_query($request->except(['sortBy', 'order']));
 
-        return view('admin.support.index', compact('result', 'searchVariable', 'sortBy', 'order', 'query_string'));
+        return view('admin.support.index', compact('result', 'searchVariable', 'sortBy', 'order', 'queryString'));
     }
 
     public function get($id)
@@ -103,11 +103,11 @@ class SupportController extends Controller
             Support::where('id', $id)->update(['status' => 2]);
 
             // Add comment
-            $comment = SupportComment::create([
-                'support_id' => $id,
-                'user_id' => Auth::id(),
-                'description' => $request->message,
-            ]);
+            SupportComment::create([
+                    'support_id' => $id,
+                    'user_id' => Auth::id(),
+                    'description' => $request->message,
+                ]);
 
             $support = Support::with('user')->findOrFail($id);
             $user = $support->user;

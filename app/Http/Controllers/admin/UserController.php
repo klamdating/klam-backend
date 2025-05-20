@@ -4,303 +4,247 @@ namespace App\Http\Controllers\admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Models\UserNotification;
-
-use App\Models\UserVerification;
-use Illuminate\Support\Facades\Request as Input;
-use Illuminate\Validation\Rule;
-
 use Illuminate\Http\Request;
-use  Hash, DB,  Config, Validator, Session, Redirect, Auth, File;
-use App\Helper2\Helper2;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
+    protected $paginate;
+
     public function __construct()
     {
-
         $this->middleware('auth:admin');
         $this->paginate = Config::get('constants.ADMIN_PAGINATION_LIMIT');
     }
 
     /**
-     * Function is used to logout admin user
-     *
-     * @param null
-     *
-     * @return view page.
+     * Logout the admin user
      */
     public function logout(Request $request)
     {
-        Auth('admin')->logout();
-        $url = url()->previous();
-        if ($request->session()->has('link')) {
-            $request->session()->forget('link');
-        }
-        return redirect($url)->with('success', 'You are now logged out.');;
-    } // end adminLogout()
-
-    public function showEditProfile()
-    {
-        $authId = Auth::user()->id;
-        $authDetail = User::WHERE('id', $authId)->first();
-        $phonecode = DB::table('connect_countrys')->select('dial_code', 'id', DB::raw("concat(name, ' (', dial_code,')') as full_name"))->orderBy('name')->pluck('full_name', 'dial_code');
-        return view('admin.user.editProfile', compact('authDetail','phonecode'));
+        Auth::guard('admin')->logout();
+        $request->session()->forget('link');
+        return redirect()->back()->with('success', 'You are now logged out.');
     }
 
-    public function UpdateProfile(Request $request)
+    /**
+     * Show edit profile form
+     */
+    public function showEditProfile()
     {
-        $authId = Auth::user()->id;
+        $authId = Auth::id();
+        $authDetail = User::findOrFail($authId);
+        $phonecode = DB::table('connect_countrys')
+            ->select('dial_code', 'id', DB::raw("CONCAT(name, ' (', dial_code, ')') as full_name"))
+            ->orderBy('name')
+            ->pluck('full_name', 'dial_code');
 
-		Validator::extend('phone_unick', function ($attribute, $value, $parameters) {
-            $temp = str_replace('+', '', $parameters[0]);
-            $usersData = DB::table('users')->where('id', '!=', $parameters[1])->where('phone_number', $temp)->first();
-            if (is_object($usersData)) {
-                return false;
-            } else {
-                return true;
-            }
+        return view('admin.user.editProfile', compact('authDetail', 'phonecode'));
+    }
+
+    /**
+     * Update admin profile
+     */
+    public function updateProfile(Request $request)
+    {
+        $authId = Auth::id();
+
+        // Custom validation for unique phone number
+        Validator::extend('phone_unique', function ($attribute, $value, $parameters) {
+            $fullPhone = str_replace('+', '', $parameters[0]);
+            return !DB::table('users')
+                ->where('id', '!=', $parameters[1])
+                ->where('phone_number', $fullPhone)
+                ->exists();
         });
 
+        $rules = [
+            'first_name'   => 'required|string|max:30|min:2',
+            'last_name'    => 'required|string|max:30|min:2',
+            'email'        => ['required', 'email', 'max:100', Rule::unique('users')->ignore($authId)],
+            'country_code' => 'required|string|max:5',
+            'phone_number' => ['required', 'numeric', 'digits_between:6,12', 'phone_unique:' . $request->country_code . '-' . $request->phone_number . ',' . $authId],
+            'image'        => 'nullable|image|max:2048'
+        ];
 
-        $rules = array(
-            'first_name'     => 'required|max:30|min:2',
-            'last_name'     => 'required|max:30|min:2',
-            'email'         => ['required','email','max:100','min:2',Rule::unique('users', 'email')->ignore($authId)],
-            'phone_number'     => 'required|numeric|digits_between:6,12|phone_unick:' . $request->contry_code . '-' . $request->phone_number . ',' . $authId,
-        );
-        $validator = Validator::make($request->all(), $rules,
-            array(
-                'phone_number.phone_unick' => 'Phone number already exists.'
-            ));
+        $messages = [
+            'phone_number.phone_unique' => 'Phone number already exists.'
+        ];
+
+        $validator = Validator::make($request->all(), $rules, $messages);
+
         if ($validator->fails()) {
-            $errors = $validator->messages();
             return redirect()->back()
                 ->withErrors($validator)
                 ->withInput();
-        } else {
-            $user               = 	User::find($authId);
-			$userOld            = 	clone $user;
+        }
 
+        $user = User::findOrFail($authId);
+        $userOldImage = $user->image;
+
+        if ($request->hasFile('image')) {
             $image = $request->file('image');
-            if (is_object($image)) {
-                $imagename = $authId . "_" . time() . '.' . $image->getClientOriginalExtension();
-                $path = public_path() . '/public/uploads/admin/';
-                File::makeDirectory($path, $mode = 0777, true, true);
+            $imageName = $authId . "_" . time() . '.' . $image->getClientOriginalExtension();
+            $imagePath = public_path('uploads/admin/');
 
-                $image->move("public/uploads/admin/", $imagename);
-                $user->image = "public/uploads/admin/" . $imagename;
-                if (!empty($userOld->image) ) {
-                    @unlink($userOld->image);
-
-                }
-                Auth::user()->image = $user->image;
-                // $imageName = $imagename;
+            if (!File::exists($imagePath)) {
+                File::makeDirectory($imagePath, 0777, true, true);
             }
 
-            $user->first_name    = $request->first_name;
-            $user->last_name    = $request->last_name;
-            $user->full_name    = $request->first_name . " " . $request->last_name;
-            $user->email           = $request->email;
-            $request->contry_code    =    str_replace('+', '', $request->contry_code);
-            $user->phone_number = $request->contry_code . '-' . $request->phone_number;
-            $user->save();
-            return redirect()->route('edit-profile')
-                ->with('success', 'Account info updated successfully.');
+            $image->move($imagePath, $imageName);
+            $user->image = 'public/uploads/admin/' . $imageName;
+
+            if (!empty($userOldImage) && File::exists(public_path($userOldImage))) {
+                File::delete(public_path($userOldImage));
+            }
         }
+
+        $user->first_name = $request->first_name;
+        $user->last_name = $request->last_name;
+        $user->full_name = $request->first_name . ' ' . $request->last_name;
+        $user->email = $request->email;
+        $user->phone_number = str_replace('+', '', $request->country_code) . '-' . $request->phone_number;
+        $user->save();
+
+        return redirect()->route('edit-profile')->with('success', 'Account info updated successfully.');
     }
 
-    public function ChangePassword()
+    /**
+     * Show change password form
+     */
+    public function changePassword()
     {
-
-        return view('admin.user.change-password', compact([]));
+        return view('admin.user.change-password');
     }
+
+
 
     public function updatePassword(Request $request)
     {
-        $authId = Auth::user()->id;
-        /* Validator::extend('custom_password', function($attribute, $value, $parameters) {
-            if (preg_match('#[0-9]#', $value) && preg_match('#[a-zA-Z]#', $value) && preg_match('#[\W]#', $value)) {
-                return true;
-            } else {
-                return false;
-            }
-        });
-        $validator = Validator::make($request->all(), [
-           	'current_password' 	=> 'required',
-			'new_password' 		=> 'required|min:6|same:confirm_password|custom_password',
-			'confirm_password' 	=> 'required|min:6',
-        ],
-        [
-            'new_password.custom_password'  => 'Password must have combination of numeric, alphabet and special characters.',
-        ]); */
+        $authUser = Auth::user();
 
-        $messages = array(
-            'new_password.required'                 => trans('The New Password field is required.'),
-            'new_password_confirmation.required'     => trans('The confirm password field is required.'),
-            'new_password.confirmed'                 => trans('The confirm password must be match to new password.'),
-            'new_password.min'                         => trans('The password must be at least 8 characters.'),
-            'new_password_confirmation.min'         => trans('The confirm password must be at least 8 characters.'),
-            "new_password.custom_password"            =>    "Password must have combination of numeric, alphabet and special characters.",
-            "current_password.regex"                =>    "Your password must be more than 8 characters long, should contain at-least 1 Uppercase, 1 Lowercase, 1 Numeric and 1 special character.",
-            "new_password.regex"                    =>    "Your password must be more than 8 characters long, should contain at-least 1 Uppercase, 1 Lowercase, 1 Numeric and 1 special character.",
-            "confirm_password.regex"                =>    "Your password must be more than 8 characters long, should contain at-least 1 Uppercase, 1 Lowercase, 1 Numeric and 1 special character.",
-        );
+        $messages = [
+            'current_password.required' => 'The current password field is required.',
+            'new_password.required' => 'The new password field is required.',
+            'new_password.min' => 'The new password must be at least 8 characters.',
+            'new_password.max' => 'The new password may not be greater than 30 characters.',
+            'new_password.regex' => 'Password must contain at least 1 uppercase letter, 1 lowercase letter, 1 digit, and 1 special character.',
+            'confirm_password.required' => 'The confirm password field is required.',
+            'confirm_password.same' => 'The confirm password must match the new password.',
+        ];
 
-        $validator = Validator::make(
-            $request->all(),
-            array(
-                'current_password'     => ['required', 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*(_|[^\w])).+$/', 'max:30', 'min:8'],
-                'new_password'        => ['required', 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*(_|[^\w])).+$/', 'max:30', 'min:8'],
-                'confirm_password'  => ['required', 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*(_|[^\w])).+$/', 'max:30', 'min:8', 'same:new_password'],
+        $rules = [
+            'current_password' => ['required'],
+            'new_password' => ['required', 'min:8', 'max:30', 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).+$/'],
+            'confirm_password' => ['required', 'same:new_password'],
+        ];
 
-            ),
-            $messages
-        );
-
-        // Check if the new password is the same as the old password
-        if (Hash::check($request->new_password, Auth::user()->password)) {
-           // return redirect()->back()->withErrors(['new_password' => 'New password must be different from  current password'])->withInput();
-		   $request->session()
-                        ->flash('error', 'New password must be different from current password.');
-                    return back()->withInput();
-        }
+        $validator = Validator::make($request->all(), $rules, $messages);
 
         if ($validator->fails()) {
-            return redirect()->back()
-                ->withErrors($validator)
-                ->withInput();
-        } else {
-            $profileDetails = User::where('id', $authId)->first();
-            if (!empty($profileDetails)) {
-                $old_password = $profileDetails->password;
-                if (Hash::check($request->current_password, $old_password)) {
-
-                    $data_array = ['password' => Hash::make($request->new_password)];
-
-                    User::WHERE('id', $authId)->update($data_array);
-
-                    $request->session()
-                        ->flash('success', 'Password has been updated successfully.');
-
-                    return back();
-                } else {
-                    $request->session()
-                        ->flash('error', 'Current password does not match');
-                    return back()->withInput();
-                }
-            }
+            return redirect()->back()->withErrors($validator)->withInput();
         }
+
+        if (!Hash::check($request->current_password, $authUser->password)) {
+            return back()->withErrors(['current_password' => 'Current password is incorrect.'])->withInput();
+        }
+
+        if (Hash::check($request->new_password, $authUser->password)) {
+            return back()->withErrors(['new_password' => 'New password must be different from current password.'])->withInput();
+        }
+
+        $authUser->password = Hash::make($request->new_password);
+        $authUser->save();
+
+        session()->flash('success', 'Password has been updated successfully.');
+        return back();
     }
+
 
     public function listUsers(Request $request)
     {
-        $DB                     =   User::query();
-        $searchVariable         =   array();
-        $inputGet               =   Input::all();
-        $sort_by_data           =   Input::get("sortBy");
-        /* seacrching on the basis of username and email */
-        if ((Input::all()) || isset($inputGet['display']) || isset($inputGet['page'])) {
+        $query = User::query()->where('role_id', 1)->where('is_deleted', 0);
+        $searchVariable = [];
 
-            $searchData         =   Input::all();
-
-            unset($searchData['display']);
-            unset($searchData['_token']);
-
-            if (isset($searchData['order'])) {
-                unset($searchData['order']);
-            }
-            if (isset($searchData['sortBy'])) {
-                unset($searchData['sortBy']);
-            }
-            if (isset($searchData['page'])) {
-                unset($searchData['page']);
-            }
-            unset($searchData['start_from']);
-            unset($searchData['start_to']);
-
-            foreach ($searchData as $fieldName => $fieldValue) {
-                // if (!empty($fieldValue)) {
-                //     $DB->where("users.$fieldName", 'like', '%' . $fieldValue . '%');
-                // }
-                $searchVariable =   array_merge($searchVariable, array($fieldName => $fieldValue));
-            }
-
-            if ($request->filled('full_name_mobile')) {
-                $full_name_mobile = $request->input('full_name_mobile');
-                $phone_number = $request->input('phone_number');
-                $DB->orWhere(function ($query) use ($full_name_mobile, $phone_number) {
-                    $query->where('full_name', 'like', '%' . $full_name_mobile . '%')
-                        ->orWhere('phone_number', 'like', '%' . $full_name_mobile . '%');
-                });
-            }
-
-            if ($request->filled('status')) {
-                $DB->where('status', $request->input('status'));
-            }
-
-            if ($request->filled('subscription_type')) {
-                $DB->where('is_verified', $request->input('subscription_type'));
-            }
-
-            if (isset($searchData['from']) && $searchData['from'] != '' && isset($searchData['to']) && $searchData['to'] != '') {
-                $DB->where("created_at", '>=', $searchData['from'] . " 00:00:00");
-                $DB->where("created_at", '<=', $searchData['to'] . " 23:59:00");
-                $searchVariable =   array_merge($searchVariable, array('from' => $searchData['from']));
-                $searchVariable =   array_merge($searchVariable, array('to' => $searchData['to']));
-            } else if (isset($searchData['from']) && $searchData['from'] != '') {
-                $DB->where("created_at", '>=', $searchData['from'] . " 00:00:00");
-                $searchVariable =   array_merge($searchVariable, array('from' => $searchData['from']));
-            } else if (isset($searchData['to']) && $searchData['to'] != '') {
-                $DB->where("created_at", '<=', $searchData['to'] . " 23:59:59");
-                $searchVariable =   array_merge($searchVariable, array('to' => $searchData['to']));
-            }
+        if ($request->filled('full_name_mobile')) {
+            $search = $request->input('full_name_mobile');
+            $query->where(function ($q) use ($search) {
+                $q->where('full_name', 'like', "%$search%")
+                ->orWhere('phone_number', 'like', "%$search%");
+            });
+            $searchVariable['full_name_mobile'] = $search;
         }
 
-        $sortBy                 =   (Input::get('sortBy')) ? Input::get('sortBy') : 'updated_at';
-        $order                  =   (Input::get('order')) ? Input::get('order')   : 'DESC';
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+            $searchVariable['status'] = $request->status;
+        }
 
-        $result =   $DB->select('users.*')
-            ->where('users.role_id', 1)
-            ->where('users.is_deleted', 0)
-            ->orderBy($sortBy, $order)
-            ->paginate($this->paginate);
+        if ($request->filled('subscription_type')) {
+            $query->where('is_verified', $request->subscription_type);
+            $searchVariable['subscription_type'] = $request->subscription_type;
+        }
 
-        $complete_string        =   Input::query();
-        unset($complete_string["sortBy"]);
-        unset($complete_string["order"]);
-        $query_string           =   http_build_query($complete_string);
-        $result->appends(Input::all())->render();
-        return  View('admin.user.listUser', compact('result', 'searchVariable', 'sortBy', 'order', 'query_string', 'sort_by_data'));
-    } // end listUsers
+        if ($request->filled('from')) {
+            $query->where('created_at', '>=', $request->from . " 00:00:00");
+            $searchVariable['from'] = $request->from;
+        }
+
+        if ($request->filled('to')) {
+            $query->where('created_at', '<=', $request->to . " 23:59:59");
+            $searchVariable['to'] = $request->to;
+        }
+
+        $sortBy = $request->get('sortBy', 'updated_at');
+        $order = $request->get('order', 'DESC');
+
+        $users = $query->orderBy($sortBy, $order)->paginate($this->paginate);
+
+        $queryString = $request->except(['sortBy', 'order']);
+
+        return view('admin.user.listUser', compact('users', 'searchVariable', 'sortBy', 'order', 'queryString'));
+    }
+
 
 
     public function keyword_search(Request $request)
     {
         try {
-            $keyword = $request['keyword'];
+            $keyword = trim($request->keyword);
             if (empty($keyword)) {
-                $suggestions = [];
-            } else {
-                $suggestions = User::where('full_name', 'like', '%' . $keyword . '%')->where('role_id', 1)->where('is_deleted',0)->orderBy('full_name')->take(10)->pluck('full_name')->all();
+                return response()->json([]);
             }
+
+            $suggestions = User::where('role_id', 1)
+                ->where('is_deleted', 0)
+                ->where('full_name', 'like', "%$keyword%")
+                ->orderBy('full_name')
+                ->limit(10)
+                ->pluck('full_name');
+
             return response()->json($suggestions);
         } catch (\Exception $e) {
-
-            return $e->getMessage();
+            return response()->json(['error' => 'Something went wrong.'], 500);
         }
     }
 
-
-    public function status($Id, $value)
+    public function status($id, $value)
     {
-        DB::table('users')->where('id', $Id)->update(['status' => $value, 'auth_token' => '','device_token'=>'']);
-        //return redirect()->route('admin.listUsers')->with('success', 'Status has been updated successfully.');
-        Session::flash('success', trans("Status has been updated successfully."));
-        return redirect()->back();
-		//return redirect()->route('admin.listUsers')->with('success', 'Status has been updated successfully.');
-    }
+        User::where('id', $id)->update([
+            'status' => $value,
+            'auth_token' => '',
+            'device_token' => ''
+        ]);
 
+        Session::flash('success', 'Status has been updated successfully.');
+        return redirect()->back();
+    }
+    
     public function delete($Id)
     {
         die;
