@@ -244,7 +244,7 @@ class UserController extends Controller
         Session::flash('success', 'Status has been updated successfully.');
         return redirect()->back();
     }
-    
+
     public function delete($Id)
     {
         die;
@@ -444,311 +444,174 @@ class UserController extends Controller
         $privatePhoto       = getUserPhoto($id, 1);
         return  View('admin.user.view', compact('data', 'religions', 'body_types', 'looking_for', 'drinking', 'photo', 'privatePhoto'));
     }
+protected int $paginate = 10;
 
     public function pushNotification()
     {
-        // $userType = array(1 => 'All', 2 => 'Paid', 3 => 'Free');
-        $userType = array(1 => 'All User', 2 => 'Any Particular User', 3 => 'All Sub-Admin');
-		$selected_user_type = (Session::has('selected_user_type'))?Session::get('selected_user_type'):'';
-		$selected_user_id = (Session::has('selected_user_id'))?Session::get('selected_user_id'):'';
-        return  View('admin.user.push_notification', compact('userType','selected_user_type','selected_user_id'));
+        $userType = [1 => 'All User', 2 => 'Any Particular User', 3 => 'All Sub-Admin'];
+        $selected_user_type = Session::get('selected_user_type', '');
+        $selected_user_id = Session::get('selected_user_id', '');
+
+        return view('admin.user.push_notification', compact('userType', 'selected_user_type', 'selected_user_id'));
     }
 
-    public function ListNotification()
+    public function listNotification(Request $request)
     {
-        //return  View('admin.user.list_notification');
-        $DB                     =   UserNotification::query(); //->with('user');
-        $searchVariable         =   array();
-        $inputGet               =   Input::all();
-        $sort_by_data           =   Input::get("sortBy");
-        /* seacrching on the basis of username and email */
-        if ((Input::all()) || isset($inputGet['display']) || isset($inputGet['page'])) {
+        $query = UserNotification::query();
+        $searchVariable = [];
+        $input = $request->all();
 
-            $searchData         =   Input::all();
-            //pr($searchData); die;
-            foreach ($searchData as $fieldName => $fieldValue) {
-                if (!empty($fieldValue)) {
-                    if ($fieldName == 'username') {
-                        $DB->whereHas('user', function ($q) use ($fieldValue) {
-                            $q->where('full_name', 'like', '%' . $fieldValue . '%');
-                        });
-                    }
-                    if ($fieldName == 'title') {
-                        $DB->where($fieldName, 'like', '%' . $fieldValue . '%');
-                    }
-                    if (isset($searchData['from']) && $searchData['from'] != '' && isset($searchData['to']) && $searchData['to'] != '') {
-                        $DB->where("created_at", '>=', $searchData['from'] . " 00:00:00");
-                        $DB->where("created_at", '<=', $searchData['to'] . " 23:59:00");
-                        $searchVariable =   array_merge($searchVariable, array('from' => $searchData['from']));
-                        $searchVariable =   array_merge($searchVariable, array('to' => $searchData['to']));
-                    } else if (isset($searchData['from']) && $searchData['from'] != '') {
-                        $DB->where("created_at", '>=', $searchData['from'] . " 00:00:00");
-                        $searchVariable =   array_merge($searchVariable, array('from' => $searchData['from']));
-                    } else if (isset($searchData['to']) && $searchData['to'] != '') {
-                        $DB->where("created_at", '<=', $searchData['to'] . " 23:59:59");
-                        $searchVariable =   array_merge($searchVariable, array('to' => $searchData['to']));
-                    }
-                    // $DB->whereHas('user', function($q)
-                    // {
-                    //     $q->where('full_name','like','%'.Input::get('title').'%');
-                    // });
-                    // $DB->Orwhere("$fieldName",'like','%'.$fieldValue.'%');
+        if (!empty($input)) {
+            foreach ($input as $field => $value) {
+                if (!empty($value)) {
+                    match ($field) {
+                        'username' => $query->whereHas('user', fn($q) => $q->where('full_name', 'like', "%$value%")),
+                        'title' => $query->where('title', 'like', "%$value%"),
+                        default => null,
+                    };
                 }
-                $searchVariable =   array_merge($searchVariable, array($fieldName => $fieldValue));
+                $searchVariable[$field] = $value;
+            }
+
+            if (!empty($input['from'])) {
+                $query->where('created_at', '>=', $input['from'] . ' 00:00:00');
+                $searchVariable['from'] = $input['from'];
+            }
+            if (!empty($input['to'])) {
+                $query->where('created_at', '<=', $input['to'] . ' 23:59:59');
+                $searchVariable['to'] = $input['to'];
             }
         }
 
-        $sortBy                 =   (Input::get('sortBy')) ? Input::get('sortBy') : 'updated_at';
-        $order                  =   (Input::get('order')) ? Input::get('order')   : 'desc';
-		if(Input::get('sortBy')){
-			$result =   $DB->select('user_notifications.*')
-            ->where('user_id', '=', Auth::user()->id)
+        $sortBy = $request->get('sortBy', 'updated_at');
+        $order = $request->get('order', 'desc');
+
+        $notifications = $query
+            ->select('user_notifications.*')
+            ->where('user_id', Auth::id())
             ->orderBy($sortBy, $order)
             ->paginate($this->paginate);
-		}else{
-			$result =   $DB->select('user_notifications.*')
-            ->where('user_id', '=', Auth::user()->id)
-            ->orderBy($sortBy, $order)
-            ->paginate($this->paginate);
-		}
 
+        $notificationIds = $notifications->pluck('id')->toArray();
 
-		$allIds			=	[];
-		if(!empty($result)){
-			foreach($result as $row){
-				$allIds[]  = $row->id;
-			}
-		}
+        DB::table('user_notifications')->whereIn('id', $notificationIds)->update(['status' => 1]);
 
+        $queryString = http_build_query(array_diff_key($input, ['sortBy' => '', 'order' => '']));
 
-
-
-
-
-        $complete_string        =   Input::query();
-        unset($complete_string["sortBy"]);
-        unset($complete_string["order"]);
-        $query_string           =   http_build_query($complete_string);
-        $result->appends(Input::all())->render();
-
-        DB::table('user_notifications')->whereIn('id',$allIds)->update(['status' => 1]);
-        return  View('admin.user.list_notification', compact('result', 'searchVariable', 'sortBy', 'order', 'query_string', 'sort_by_data'));
+        return view('admin.user.list_notification', compact('notifications', 'searchVariable', 'sortBy', 'order', 'queryString'));
     }
 
-    public function NotificationDelete($Id)
+    public function deleteNotification($id)
     {
+        $notification = UserNotification::find($id);
 
-        $DB = UserNotification::find($Id);
-        $DB->where('id', $Id)->delete();
-        return redirect()->route('admin.ListNotification')
-            ->with('success', 'Notification has been deleted successfully.');
+        if ($notification) {
+            $notification->delete();
+        }
+
+        return redirect()->route('admin.ListNotification')->with('success', 'Notification has been deleted successfully.');
     }
+
     public function sendNotification(Request $request)
     {
-        $validator          =  Validator::make(
-            $request->all(),
-            array(
-                'title' => 'required|max:100|min:2',
-                'user_type' => 'required',
-                //'user_type' => 'required',
-                'description'  => 'required|max:500|min:2'
-            )
-        );
+        $validator = Validator::make($request->all(), [
+            'title' => 'required|max:100|min:2',
+            'user_type' => 'required',
+            'description' => 'required|max:500|min:2',
+        ]);
+
         if ($validator->fails()) {
-			Session::put('selected_user_type',$request->user_type);
-			Session::put('selected_user_id',$request->user_id);
-            $errors = $validator->messages();
-            return redirect()->back()
-                ->withErrors($validator)
-                ->withInput();
-        } else {
-            $allUSer = User::select('id', 'device_token', 'device_type')->where('notification_status', 1)->where('status', 1);
-            if ($request->user_type == 1) {
-                $allUSer =  $allUSer->where('role_id', 1);
-            } else if ($request->user_type == 3) {
-                $allUSer =   $allUSer->where('role_id', 2);
-            } else {
-                $allUSer =  $allUSer->where('id', $request->user_id);
-            }
-            $allUSer =  $allUSer->get();
-            //echo count($allUSer); die;
-            //if (!$allUser->isEmpty()) {
-            if (count($allUSer) > 0) {
-                $temp = [];
-                foreach ($allUSer as $val) {
+            Session::put('selected_user_type', $request->user_type);
+            Session::put('selected_user_id', $request->user_id);
 
-                    $temp['user_id']        = $val->id;
-                    $temp['title']          = $request->title;
-                    $temp['description']    = $request->description;
-					$temp['type']    		= 'AdminNotification';
-
-                    $device_token = $request->device_token;
-                    try {
-                        Helper2::sendPushNotification($val,$temp);//die;
-                    } catch (Exception $exception) {
-                        //echo $exception->getMessage();
-                        file_put_contents('notificationLog.txt', 'Date & Time : ' . date('Y-m-d H:i:s') . "\n\nRequest : {" . print_r(json_encode($val), true) . "}\n\n\n", FILE_APPEND);
-                    }
-                }
-            }
-			Session::forget('selected_user_type');
-			Session::forget('selected_user_id');
-            Session::flash('success', trans("All notifications sent successfully."));
-            return Redirect::to('admin/push-notification');
+            return redirect()->back()->withErrors($validator)->withInput();
         }
+
+        $usersQuery = User::select('id', 'device_token', 'device_type')
+            ->where('notification_status', 1)
+            ->where('status', 1);
+
+        match ((int)$request->user_type) {
+            1 => $usersQuery->where('role_id', 1),
+            3 => $usersQuery->where('role_id', 2),
+            2 => $usersQuery->where('id', $request->user_id),
+        };
+
+        $users = $usersQuery->get();
+
+        foreach ($users as $user) {
+            $payload = [
+                'user_id' => $user->id,
+                'title' => $request->title,
+                'description' => $request->description,
+                'type' => 'AdminNotification',
+            ];
+
+            try {
+                Helper2::sendPushNotification($user, $payload);
+            } catch (Exception $e) {
+                file_put_contents('notificationLog.txt', "Date & Time: " . now() . "\nError: {$e->getMessage()}\nUser: " . json_encode($user) . "\n\n", FILE_APPEND);
+            }
+        }
+
+        Session::forget(['selected_user_type', 'selected_user_id']);
+        Session::flash('success', trans('All notifications sent successfully.'));
+
+        return redirect()->to('admin/push-notification');
     }
 
-
-    public function userVerificationList()
+    public function userVerificationList(Request $request)
     {
-        $DB                     =   UserVerification::query();
-        $searchVariable         =   array();
-        $inputGet               =   Input::all();
-        $sort_by_data           =   Input::get("sortBy");
-        /* seacrching on the basis of username and email */
-        if ((Input::all()) || isset($inputGet['display']) || isset($inputGet['page'])) {
-            $searchData         =   Input::all();
-            unset($searchData['display']);
-            unset($searchData['_token']);
+        $query = UserVerification::query();
 
-            if (isset($searchData['order'])) {
-                unset($searchData['order']);
-            }
-            if (isset($searchData['sortBy'])) {
-                unset($searchData['sortBy']);
-            }
+        $sortBy = $request->get('sortBy', 'updated_at');
+        $order = $request->get('order', 'DESC');
 
-            if (isset($searchData['page'])) {
-                unset($searchData['page']);
-            }
-            // dump($searchData); die;
-            /*foreach($searchData as $fieldName => $fieldValue){
-                if(!empty($fieldValue)){
-                    $DB->where("users.$fieldName",'like','%'.$fieldValue.'%');
-                    }
-                $searchVariable =   array_merge($searchVariable,array($fieldName => $fieldValue));
-                }*/
-        }
-        $sortBy =   (Input::get('sortBy')) ? Input::get('sortBy') : 'updated_at';
-        $order  =   (Input::get('order')) ? Input::get('order')   : 'DESC';
-
-        $result =   $DB->select('user_verification.*')
-            ->selectRaw("(SELECT full_name from users where id=user_id) as name")
+        $verifications = $query
+            ->select('user_verification.*')
+            ->selectRaw('(SELECT full_name FROM users WHERE id = user_id) AS name')
             ->where('is_accepted', 0)
-            // ->where('users.is_deleted',0)
             ->orderBy($sortBy, $order)
             ->paginate($this->paginate);
 
-        $complete_string        =   Input::query();
-        unset($complete_string["sortBy"]);
-        unset($complete_string["order"]);
-        $query_string           =   http_build_query($complete_string);
-        $result->appends(Input::all())->render();
-        return  View('admin.user.verificationList', compact('result', 'searchVariable', 'sortBy', 'order', 'query_string', 'sort_by_data'));
+        $queryString = http_build_query($request->except(['sortBy', 'order']));
+
+        return view('admin.user.verificationList', compact('verifications', 'sortBy', 'order', 'queryString'));
     }
+
     public function verificationStatus($id, $val)
     {
-        if ($val == 1) {
+        if ((int)$val === 1) {
             User::where('id', $id)->update(['is_verified' => 2]);
-            UserVerification::where('user_id', $id)->update(['is_accepted' => $val]);
-            $msg = 'Your picture request has been accepted!!';
+            UserVerification::where('user_id', $id)->update(['is_accepted' => 1]);
         } else {
             User::where('id', $id)->update(['is_verified' => 0]);
-            $msg = 'Your picture request has been declined!!';
             UserVerification::where('user_id', $id)->delete();
         }
-        return redirect::back()->with('success', 'Status has been updated successfully.');
+
+        return redirect()->back()->with('success', 'Status has been updated successfully.');
     }
 
-    /**
-     * Sub admin list
-     */
     public function listSubadmin(Request $request)
     {
-        $DB                     =   User::query();
-        $searchVariable         =   array();
-        $inputGet               =   Input::all();
-        $sort_by_data           =   Input::get("sortBy");
-        /* seacrching on the basis of username and email */
-        if ((Input::all()) || isset($inputGet['display']) || isset($inputGet['page'])) {
+        $query = User::query();
 
-            $searchData         =   Input::all();
+        $sortBy = $request->get('sortBy', 'updated_at');
+        $order = $request->get('order', 'DESC');
 
-            unset($searchData['display']);
-            unset($searchData['_token']);
+        $searchData = array_filter($request->except(['display', '_token', 'order', 'sortBy', 'page']));
 
-            if (isset($searchData['order'])) {
-                unset($searchData['order']);
-            }
-            if (isset($searchData['sortBy'])) {
-                unset($searchData['sortBy']);
-            }
-            if (isset($searchData['page'])) {
-                unset($searchData['page']);
-            }
-            unset($searchData['start_from']);
-            unset($searchData['start_to']);
-
-            foreach ($searchData as $fieldName => $fieldValue) {
-                // if (!empty($fieldValue)) {
-                //     $DB->where("users.$fieldName", 'like', '%' . $fieldValue . '%');
-                // }
-                $searchVariable =   array_merge($searchVariable, array($fieldName => $fieldValue));
-            }
-
-            if ($request->filled('full_name_mobile')) {
-                $full_name_mobile = $request->input('full_name_mobile');
-                $phone_number = $request->input('phone_number');
-                $DB->orWhere(function ($query) use ($full_name_mobile, $phone_number) {
-                    $query->orWhere('full_name', 'like', '%' . $full_name_mobile . '%')
-                        ->orWhere('phone_number', 'like', '%' . $full_name_mobile . '%')
-						->orWhere('email', 'like', '%' . $full_name_mobile . '%');
-                });
-            }
-
-            if ($request->filled('status')) {
-                $DB->where('status', $request->input('status'));
-            }
-
-            if ($request->filled('subscription_type')) {
-                if ($request->input('subscription_type') == 0) {
-                    $DB->where('subscription_plan', $request->input('subscription_type'));
-                }
-                if ($request->input('subscription_type') == 1) {
-                    $DB->where('subscription_plan', '>', $request->input('subscription_type'));
-                }
-            }
-
-            if (isset($searchData['from']) && $searchData['from'] != '' && isset($searchData['to']) && $searchData['to'] != '') {
-                $DB->where("created_at", '>=', $searchData['from'] . " 00:00:00");
-                $DB->where("created_at", '<=', $searchData['to'] . " 23:59:00");
-                $searchVariable =   array_merge($searchVariable, array('from' => $searchData['from']));
-                $searchVariable =   array_merge($searchVariable, array('to' => $searchData['to']));
-            } else if (isset($searchData['from']) && $searchData['from'] != '') {
-                $DB->where("created_at", '>=', $searchData['from'] . " 00:00:00");
-                $searchVariable =   array_merge($searchVariable, array('from' => $searchData['from']));
-            } else if (isset($searchData['to']) && $searchData['to'] != '') {
-                $DB->where("created_at", '<=', $searchData['to'] . " 23:59:59");
-                $searchVariable =   array_merge($searchVariable, array('to' => $searchData['to']));
+        foreach ($searchData as $key => $value) {
+            if (!empty($value)) {
+                $query->where($key, 'like', "%$value%");
             }
         }
 
-        $sortBy                 =   (Input::get('sortBy')) ? Input::get('sortBy') : 'updated_at';
-        $order                  =   (Input::get('order')) ? Input::get('order')   : 'DESC';
+        $users = $query->orderBy($sortBy, $order)->paginate($this->paginate);
 
-        $result =   $DB->select('users.*')->with('permissions')
-            ->where('users.role_id', 3)
-            ->where('users.is_deleted', 0)
-            ->where('id', '!=', Auth::user()->id)
-            ->orderBy($sortBy, $order)
-            ->paginate($this->paginate);
+        $queryString = http_build_query($searchData);
 
-        $complete_string        =   Input::query();
-        unset($complete_string["sortBy"]);
-        unset($complete_string["order"]);
-        $query_string           =   http_build_query($complete_string);
-        $result->appends(Input::all())->render();
-        return  View('admin.user.listSubadmin', compact('result', 'searchVariable', 'sortBy', 'order', 'query_string', 'sort_by_data'));
+        return view('admin.user.subadminList', compact('users', 'sortBy', 'order', 'queryString'));
     }
     /**
      * Add Sub admin
@@ -910,8 +773,6 @@ class UserController extends Controller
             $obj->country    = $request->contry_code;
             $request->contry_code    =    str_replace('+', '', $request->contry_code);
             $obj->phone_number = $request->contry_code . '-' . $request->phone_number;
-
-            //$obj->password      = Hash::make('octal@123');
             $obj->save();
             $userId             =   $obj->id;
 
