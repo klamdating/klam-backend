@@ -8,6 +8,7 @@ use Carbon\Carbon;
 use DB;
 use App\Helper2\Helper2;
 use Illuminate\Support\Facades\Log;
+use Exception;
 
 class SendInvitationNotification extends Command
 {
@@ -16,34 +17,42 @@ class SendInvitationNotification extends Command
 
     public function handle()
     {
+        try {
+            $this->expireOldInvitations();
+            $this->sendUpcomingInvitationNotifications();
+            $this->info('Invitation notifications sent successfully.');
+        } catch (Exception $e) {
+            Log::error('Error in SendInvitationNotification: ' . $e->getMessage(), ['exception' => $e]);
+            $this->error('An error occurred. Check logs for details.');
+        }
 
-        // Remove Invitation 24 hours ago from the current time 
+        return Command::SUCCESS;
+    }
 
+    private function expireOldInvitations(): void
+    {
         $cutoffTime = Carbon::now()->subHours(24);
 
+        // Expire invitations older than 24 hours
         DB::table('invitations')
             ->where('status', 0)
             ->whereNotNull('invitation_time')
             ->where('created_at', '<=', $cutoffTime)
             ->update(['status' => 1]);
 
-
-        // Invitation 24 hours ago from the current time
-
-       $now = Carbon::now();
+        // Expire invitations where time has passed and no messages were sent
         DB::table('invitations')
-            ->where('status',0)
+            ->where('status', 0)
             ->whereNull('last_message_from')
-            ->where('invitation_time', '<=', $now)
+            ->where('invitation_time', '<=', Carbon::now())
             ->update(['status' => 1]);
+    }
 
-    //end expire time cde
-            
-        $logFile = storage_path('logs/cronlog_' . Carbon::now()->format('Y-m-d') . '.log');
-        // Define the target time
+    private function sendUpcomingInvitationNotifications(): void
+    {
         $targetTime = Carbon::now()->addMinutes(15);
-        // echo $targetTime->copy()->subSeconds(30);
-        // Get invitations within the target time range
+        $logFile = storage_path('logs/cronlog_' . Carbon::now()->format('Y-m-d') . '.log');
+
         $invitations = DB::table('invitations')
             ->where('status', 2)
             ->whereBetween('invitation_time', [
@@ -52,59 +61,50 @@ class SendInvitationNotification extends Command
             ])
             ->whereNull('last_message_from')
             ->get();
-        // Create the custom log file path
-       
-        
-     
 
-        foreach ($invitations as $invitation) {
-
-            $logMessage = "Start sending invitation notifications: " . Carbon::now() . PHP_EOL;
-            file_put_contents($logFile, $logMessage, FILE_APPEND);
-
-            $invitationTime = Carbon::parse($invitation->invitation_time)->format('h:i A');
-            DB::table('invitations')->where(['id' => $invitation->id])->update(['last_message_from' => $invitation->from_id, 'last_message_to' => $invitation->to_id]);
-            $fromUser = User::find($invitation->from_id);
-            $toUser = User::find($invitation->to_id);
-
-            if ($fromUser) {
-                $notificationData = [
-                    "user_id"     => $fromUser->id,
-                    "type"        => "InvitationReminder",
-                    "title"       => "Upcoming Date Invitation",
-                    "description" => "Your meeting will start in 15 minutes.",
-                    "link_id"     => $invitation->id,
-                ];
-                Helper2::sendPushNotification($fromUser, $notificationData);
-
-                // Log the message for FromUser
-                $logMessage = "Notification sent to FromUser: {$fromUser->id} for Invitation: {$invitation->id}" . PHP_EOL;
-                file_put_contents($logFile, $logMessage, FILE_APPEND);
-            }
-
-            if ($toUser) {
-                $notificationData = [
-                    "user_id"     => $toUser->id,
-                    "type"        => "InvitationReminder",
-                    "title"       => "Upcoming Date Invitation",
-                    "description" => "Your meeting will start in 15 minutes.",
-                    "link_id"     => $invitation->id,
-                ];
-                Helper2::sendPushNotification($toUser, $notificationData);
-
-                // Log the message for ToUser
-                $logMessage = "Notification sent to ToUser: {$toUser->id} for Invitation: {$invitation->id}" . PHP_EOL;
-                file_put_contents($logFile, $logMessage, FILE_APPEND);
-            }
-             // Log the successful completion message
-                $logMessage = 'Invitation notifications sent successfully at: ' . Carbon::now() . PHP_EOL;
-                file_put_contents($logFile, $logMessage, FILE_APPEND);
-                
+        if ($invitations->isEmpty()) {
+            Log::info('No upcoming invitations found for notification.');
+            return;
         }
 
-       
+        foreach ($invitations as $invitation) {
+            DB::table('invitations')
+                ->where('id', $invitation->id)
+                ->update([
+                    'last_message_from' => $invitation->from_id,
+                    'last_message_to' => $invitation->to_id
+                ]);
 
-        $this->info('Invitation notifications sent successfully.');
-        return Command::SUCCESS;
+            $this->sendNotificationToUser($invitation->from_id, $invitation->id, 'FromUser', $logFile);
+            $this->sendNotificationToUser($invitation->to_id, $invitation->id, 'ToUser', $logFile);
+
+            $this->logMessage($logFile, 'Invitation notifications sent successfully at: ' . Carbon::now());
+        }
+    }
+
+    private function sendNotificationToUser($userId, $invitationId, $userType, $logFile): void
+    {
+        $user = User::find($userId);
+
+        if (!$user) {
+            $this->logMessage($logFile, "User not found: {$userType} ID {$userId}");
+            return;
+        }
+
+        $notificationData = [
+            'user_id'     => $user->id,
+            'type'        => 'InvitationReminder',
+            'title'       => 'Upcoming Date Invitation',
+            'description' => 'Your meeting will start in 15 minutes.',
+            'link_id'     => $invitationId,
+        ];
+
+        Helper2::sendPushNotification($user, $notificationData);
+        $this->logMessage($logFile, "Notification sent to {$userType}: {$user->id} for Invitation: {$invitationId}");
+    }
+
+    private function logMessage(string $logFile, string $message): void
+    {
+        file_put_contents($logFile, $message . PHP_EOL, FILE_APPEND);
     }
 }
