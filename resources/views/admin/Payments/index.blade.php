@@ -95,7 +95,7 @@ $subscription_plan_id = $searchVariable['subscription_plan_id'] ?? '';
                                             link_to_route(
                                                 'Payments.index',
                                                 __('Transaction Id'),
-                                                array_merge(['sortBy' => 'transaction_id'],
+                                                array_merge(['sortBy' => 'transaction_id'], 
                                                     ['order' => ($sortBy === 'transaction_id' && $order === 'desc') ? 'asc' : 'desc'],
                                                     $query_string
                                                 ),
