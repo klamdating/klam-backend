@@ -2,8 +2,8 @@
 @section('content')
 
 <?php
-
 use Carbon\Carbon;
+
 ?>
 
 <div class="header">
