@@ -156,8 +156,9 @@ old('reschedule_date'),
 
                     <div class="row">
                         <div class="col-md-6">
-                            <div class="form-group {{ $errors->has('change_location') ? 'has-error' : '' }}">
-                                <label for="change_location">Change Current Location <span class="text-danger">*</span></label>
+                <div class="form-group {{ $errors->has('change_location') ? 'has-error' : '' }}">
+<label for="change_location">Change Current Location
+<span class="text-danger">*</span></label>
 {{ Form::text('change_location', old('change_location'),
 ['class' => 'form-control','placeholder' => 'Change Current Location', 'required']) }}
                                 @error('change_location')
