@@ -29,7 +29,7 @@ use Carbon\Carbon;
 						<table class="table table-striped table-bordered table-hover">
 							<thead>
 								<tr style="background-color:#f5eceb; color:white;">
-									<th width="30%" height="50%" class="" colspan="2" style="color:white;font-size:14px;">Subscription Plan Information</th>
+<th class="" colspan="2" style="color:white;font-size:14px;">Subscription Plan Information</th>
 								</tr>
 							</thead>
 							<tbody>
@@ -68,7 +68,8 @@ use Carbon\Carbon;
 								</tr>
 								<tr>
 									<th>Status:</th>
-									<td>{!! $plans->status == 1 ? '<span class="label label-success">Active</span>' : '<span class="label label-danger">In active</span>' !!}</td>
+<td>{!! $plans->status == 1 ? '<span class="label label-success">Active</span>
+' : '<span class="label label-danger">In active</span>' !!}</td>
 								</tr>
 								<tr>
 									<th>Created Date:</th>
