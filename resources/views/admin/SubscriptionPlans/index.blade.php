@@ -148,21 +148,21 @@ array('class' => (($sortBy == 'validity' && $order == 'desc') ?
         }}
 </th>
 
-                                    <th >
-                                        {{
-                                        link_to_route(
-                                        "SubscriptionPlan.index",
-                                        trans("Created On"),
-                                        array(
-                                        'sortBy' => 'created_at',
-                                        'order' => ($sortBy == 'created_at' && $order == 'desc') ? 'asc' : 'desc',
-                                        $query_string
-                                        ),
-                                        array('class' => (($sortBy == 'created_at' && $order == 'desc') ?
-                                         'sorting desc' : (($sortBy == 'created_at' && $order == 'asc') ? 'sorting asc' : 'sorting')) )
-                                        )
-                                    }}
-                                    </th>
+<th >
+{{
+link_to_route(
+"SubscriptionPlan.index",
+trans("Created On"),
+array(
+'sortBy' => 'created_at',
+'order' => ($sortBy == 'created_at' && $order == 'desc') ? 'asc' : 'desc',
+$query_string
+),
+array('class' => (($sortBy == 'created_at' && $order == 'desc') ?
+'sorting desc' : (($sortBy == 'created_at' && $order == 'asc') ? 'sorting asc' : 'sorting')) )
+)
+}}
+</th>
 
                                    <th> {{ trans("Action") }}</th>
                                 </tr>
@@ -192,32 +192,32 @@ array('class' => (($sortBy == 'validity' && $order == 'desc') ?
      {{ isset($record->created_at) ?  date('Y-m-d h:i:s A',strtotime($record->created_at)) : ''}}
                                     </td>
                                      
-                                    <td>
-                                        @can('SUBSCRIPTION_MANAGEMENT_EDIT')
-                                        <a title="{{ trans('Edit') }}" href="{{URL::to('admin/subscription-plans/edit-subscription/'.$record->id)}}"
-                                        class="btn btn-primary">
-                                            <i class="fa fa-pencil"></i>
-                                        </a>
-                                        @endcan
+<td>
+@can('SUBSCRIPTION_MANAGEMENT_EDIT')
+<a title="{{ trans('Edit') }}" href="{{URL::to('admin/subscription-plans/edit-subscription/'.$record->id)}}"
+class="btn btn-primary">
+<i class="fa fa-pencil"></i>
+</a>
+@endcan
 
-                                        @can('SUBSCRIPTION_MANAGEMENT_VIEW')
-                                        <a href="{{URL::to('admin/subscription-plans/view/'.$record->id)}}" title="{{ trans('View') }}"
-                                         class="btn btn-info">
-                                            <i class="fa fa-eye"></i>
-                                        </a>
-                                        @endcan
+@can('SUBSCRIPTION_MANAGEMENT_VIEW')
+<a href="{{URL::to('admin/subscription-plans/view/'.$record->id)}}" title="{{ trans('View') }}"
+class="btn btn-info">
+<i class="fa fa-eye"></i>
+</a>
+@endcan
 
-                                        @can('SUBSCRIPTION_MANAGEMENT_CHANGE_STATUS')
-                                        @if($record->status == 1)
-                                        <a title="Click To Deactive" href="{{URL::to('admin/subscription-plans/update-status/'.$record->id.'/0')}}"
-                                        class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
-                                        @else
-                                        <a title="Click To Activate" href="{{URL::to('admin/subscription-plans/update-status/'.$record->id.'/1')}}"
-                                        class=" btn btn-warning btn-small status_any_item"><span class="fa fa-ban"></span></a>
-                                        @endif
-                                        @endcan
+@can('SUBSCRIPTION_MANAGEMENT_CHANGE_STATUS')
+@if($record->status == 1)
+<a title="Click To Deactive" href="{{URL::to('admin/subscription-plans/update-status/'.$record->id.'/0')}}"
+class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
+@else
+<a title="Click To Activate" href="{{URL::to('admin/subscription-plans/update-status/'.$record->id.'/1')}}"
+class=" btn btn-warning btn-small status_any_item"><span class="fa fa-ban"></span></a>
+@endif
+@endcan
 
-                                    </td>
+</td>
                                     
                                 </tr>
                                 @endforeach
@@ -245,9 +245,11 @@ array('class' => (($sortBy == 'validity' && $order == 'desc') ?
 
     </div>
 </div>
-<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js" integrity="sha256-lSjKY0/srUM9BE3dPm+c4fBo1dky2v27Gdjm2uoZaL0="
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"
+integrity="sha256-lSjKY0/srUM9BE3dPm+c4fBo1dky2v27Gdjm2uoZaL0="
 crossorigin="anonymous"></script>
-<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.24/themes/smoothness/jquery-ui.css" />
+<link rel="stylesheet"
+href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.24/themes/smoothness/jquery-ui.css" />
 <style type="text/css">
     .ui-sortable-helper {
 		display: table;
