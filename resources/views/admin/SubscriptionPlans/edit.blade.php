@@ -1,8 +1,6 @@
 @extends('admin.layouts.default_layout')
 @section('content')
 <div class="header">
-	<h1 class="page-header">
-	</h1>
 	<ol class="breadcrumb">
 		<li><a href="{{URL::to('admin/dashboard')}}">Home</a></li>
 		<li><a href="{{route('SubscriptionPlan.index')}}">Subscription</a></li>
@@ -23,12 +21,16 @@
 				</div>
 				<div class="panel-body">
 
-					{{ Form::model($data,['id'=>'subscriptionForm','role' =>'form','url'=>'admin/subscription-plans/update-subscription/'.$data->id,'enctype' => 'multipart/form-data']) }}
+{{ Form::model($data,['id'=>'subscriptionForm',
+'role' =>'form',
+'url'=>'admin/subscription-plans/update-subscription/'.$data->id,
+'enctype' => 'multipart/form-data']) }}
 					<div class="row">
 						<div class="col-md-6">
 							<div class="form-group clearValidation">
 								<label for="plan_name">Plan Name <span class="red_lab"> *</span></label>
-								{{ Form::text('plan_name',null,['class' => 'form-control ', 'placeholder' => "Name","required"=>"required"]) }}
+{{ Form::text('plan_name',null,['class' => 'form-control ',
+'placeholder' => "Name","required"=>"required"]) }}
 								@if ($errors->has('plan_name'))
 								<span class="invalid-feedback" role="alert">
 									<strong>{{ $errors->first('plan_name') }}</strong>
@@ -41,7 +43,8 @@
 						<div class="col-md-6">
 							<div class="form-group">
 								<label for="price">Amount <span class="red_lab"> *</span></label>
-								{{ Form::number('price',null,['class' => 'form-control','id' => 'price', 'placeholder' => "Amount","required"=>"required"]) }}
+{{ Form::number('price',null,['class' => 'form-control',
+'id' => 'price', 'placeholder' => "Amount","required"=>"required"]) }}
 								@if ($errors->has('price'))
 								<span class="invalid-feedback" role="alert">
 									<strong>{{ $errors->first('price') }}</strong>
@@ -53,8 +56,9 @@
 					<div class="row">
 						<div class="col-md-6">
 							<div class="form-group">
-								<label for="validity">Duration (In Days) <span class="red_lab"> *</span></label>
-								{{ Form::number('validity',null,['class' => 'form-control','id' => 'validity', 'placeholder' => "Duration (In Days)"]) }}
+<label for="validity">Duration (In Days) <span class="red_lab"> *</span></label>
+{{ Form::number('validity',null,['class' => 'form-control',
+'id' => 'validity', 'placeholder' => "Duration (In Days)"]) }}
 								@if ($errors->has('validity'))
 								<span class="invalid-feedback" role="alert">
 									<strong>{{ $errors->first('validity') }}</strong>
@@ -66,7 +70,7 @@
 						<div class="col-md-6">
 							<div class="form-group">
 								<label for="description">Description <span class="red_lab"> *</span></label>
-								{{ Form::text('description',null,['class' => 'form-control', 'placeholder' => "Description"]) }}
+{{ Form::text('description',null,['class' => 'form-control', 'placeholder' => "Description"]) }}
 								@if ($errors->has('description'))
 								<span class="invalid-feedback" role="alert">
 									<strong>{{ $errors->first('description') }}</strong>
@@ -79,7 +83,8 @@
 						<div class="col-md-6">
 							<div class="form-group">
 								<label for="description">Match Profile <span class="red_lab"> *</span></label>
-								{{ Form::text('match_profile',null,['class' => 'form-control', 'placeholder' => "Match Profile"]) }}
+{{ Form::text('match_profile',null,
+['class' => 'form-control', 'placeholder' => "Match Profile"]) }}
 								@if ($errors->has('match_profile'))
 								<span class="invalid-feedback" role="alert">
 									<strong>{{ $errors->first('match_profile') }}</strong>
@@ -91,7 +96,8 @@
 						<div class="col-md-6">
 							<div class="form-group">
 								<label for="description">Unmatch Profile  <span class="red_lab"> *</span></label>
-								{{ Form::text('unmatch_profile',null,['class' => 'form-control', 'placeholder' => "Unmatch Profile"]) }}
+{{ Form::text('unmatch_profile',
+null,['class' => 'form-control', 'placeholder' => "Unmatch Profile"]) }}
 								@if ($errors->has('unmatch_profile'))
 								<span class="invalid-feedback" role="alert">
 									<strong>{{ $errors->first('unmatch_profile') }}</strong>
@@ -104,7 +110,7 @@
 						<div class="col-md-6">
 							<div class="form-group">
 								<label for="description">Remove Profile <span class="red_lab"> *</span></label>
-								{{ Form::text('remove_profile',null,['class' => 'form-control', 'placeholder' => "Remove Profile"]) }}
+{{ Form::text('remove_profile',null,['class' => 'form-control', 'placeholder' => "Remove Profile"]) }}
 								@if ($errors->has('remove_profile'))
 								<span class="invalid-feedback" role="alert">
 									<strong>{{ $errors->first('remove_profile') }}</strong>
@@ -116,7 +122,8 @@
 						<div class="col-md-6">
 							<div class="form-group">
 								<label for="description">Dates Arranged at any one time<span class="red_lab"> *</span></label>
-								{{ Form::text('date_arrange_at_a_time',null,['class' => 'form-control', 'placeholder' => "Dates Arranged at any one time"]) }}
+{{ Form::text('date_arrange_at_a_time',null,
+['class' => 'form-control', 'placeholder' => "Dates Arranged at any one time"]) }}
 								@if ($errors->has('date_arrange_at_a_time'))
 								<span class="invalid-feedback" role="alert">
 									<strong>{{ $errors->first('date_arrange_at_a_time') }}</strong>
@@ -131,7 +138,8 @@
 						<div class="col-md-6">
 							<div class="form-group">
 								<label for="description">Reschedule Date <span class="red_lab"> *</span></label>
-								{{ Form::text('reschedule_date',null,['class' => 'form-control', 'placeholder' => "Reschedule Date"]) }}
+{{ Form::text('reschedule_date',null,
+['class' => 'form-control', 'placeholder' => "Reschedule Date"]) }}
 								@if ($errors->has('reschedule_date'))
 								<span class="invalid-feedback" role="alert">
 									<strong>{{ $errors->first('reschedule_date') }}</strong>
@@ -143,7 +151,7 @@
 						<div class="col-md-6">
 							<div class="form-group">
 								<label for="description">Question Cards <span class="red_lab"> *</span></label>
-								{{ Form::text('question_card',null,['class' => 'form-control', 'placeholder' => "Question Card"]) }}
+{{ Form::text('question_card',null,['class' => 'form-control', 'placeholder' => "Question Card"]) }}
 								@if ($errors->has('question_card'))
 								<span class="invalid-feedback" role="alert">
 									<strong>{{ $errors->first('question_card') }}</strong>
@@ -158,7 +166,8 @@
 						<div class="col-md-6">
 							<div class="form-group">
 								<label for="description">Change Current Location <span class="red_lab"> *</span></label>
-								{{ Form::text('change_location',null,['class' => 'form-control', 'placeholder' => "Change Current Location"]) }}
+{{ Form::text('change_location',null,['class' => 'form-control',
+'placeholder' => "Change Current Location"]) }}
 								@if ($errors->has('change_location'))
 								<span class="invalid-feedback" role="alert">
 									<strong>{{ $errors->first('change_location') }}</strong>
@@ -175,7 +184,8 @@
 						<div class="col-md-12">
 							<div class="form-group">
 								<button type="submit" class="btn btn-primary">Submit</button>
-								<a href="{{ route('SubscriptionPlan.index')}}" class="btn btn-default"><i class="icon-refresh"></i> {{ trans("Cancel") }}</a>
+<a href="{{ route('SubscriptionPlan.index')}}" class="btn btn-default">
+<i class="icon-refresh"></i> {{ trans("Cancel") }}</a>
 							</div>
 						</div>
 					</div>
@@ -185,9 +195,9 @@
 		</div>
 	</div>
 </div>
-<script>  
+<script>
 
-	$(function() {	
+	$(function() {
 		// Form Validation
 		window.formReference = $("#subscriptionForm").validate({			
 			rules:{
@@ -199,7 +209,7 @@
 				},
 				price:{
 					required: true,
-					number:true,					
+					number:true,
 					range: ['0', 100000]
 				},
 				validity:{
@@ -252,7 +262,7 @@
 			unhighlight: function(element, errorClass, validClass) {
 				$(element).parents('.form-group').removeClass('error');
 				$(element).parents('.form-group').addClass('success');
-			},		
+			},
 		});
 	});
 
