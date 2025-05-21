@@ -131,7 +131,7 @@ class UserController extends Controller
             'new_password.required'     => 'The new password field is required.',
             'new_password.min'          => 'The new password must be at least 8 characters.',
             'new_password.max'          => 'The new password may not be greater than 30 characters.',
-            'new_password.regex'        => 'Password must contain at least 1 uppercase letter, 1 lowercase letter, 1 digit, and 1 special character.',
+            'new_password.regex'        => 'Password must include a digit and a special character.',
             'confirm_password.required' => 'The confirm password field is required.',
             'confirm_password.same'     => 'The confirm password must match the new password.',
         ];
@@ -153,24 +153,28 @@ class UserController extends Controller
             return redirect()->back()->withErrors($validator)->withInput();
         }
 
+        $errorBag = [];
+
         if (!Hash::check($request->current_password, $authUser->password)) {
-            return redirect()->back()
-                ->withErrors(['current_password' => 'Current password is incorrect.'])
-                ->withInput();
+            $errorBag['current_password'] = 'Current password is incorrect.';
         }
 
         if (Hash::check($request->new_password, $authUser->password)) {
-            return redirect()->back()
-                ->withErrors(['new_password' => 'New password must be different from current password.'])
-                ->withInput();
+            $errorBag['new_password'] = 'New password must be different from current password.';
+        }
+
+        if (!empty($errorBag)) {
+            return redirect()->back()->withErrors($errorBag)->withInput();
         }
 
         $authUser->password = Hash::make($request->new_password);
         $authUser->save();
 
         session()->flash('success', 'Password has been updated successfully.');
+
         return redirect()->back();
     }
+
 
     public function listUsers(Request $request)
     {
