@@ -1,20 +1,15 @@
 @extends('admin.layouts.default_layout')
 @section('content')
+
 <div class="header">
-    <h1 class="page-header">
-        <!-- <small>Welcome John Doe</small> -->
-    </h1>
     <ol class="breadcrumb">
-        <li><a href="{{URL::to('admin/dashboard')}}">Home</a></li>
-        <li><a href="{{route('admin.Standoutlist')}}">Standout Feature</a></li>
-        <li class="active">{{ trans("Add") }}</li>
+        <li><a href="{{ url('admin/dashboard') }}">Home</a></li>
+        <li><a href="{{ route('admin.Standoutlist') }}">Standout Feature</a></li>
+        <li class="active">{{ __('Add') }}</li>
     </ol>
-
-
 </div>
+
 <div id="page-inner">
-
-
     <div class="row">
         <div class="col-xs-12">
             <div class="panel panel-default">
@@ -23,90 +18,104 @@
                         <div class="title">Add Standout Feature</div>
                     </div>
                 </div>
+
                 <div class="panel-body">
-                    {{ Form::open(['role' =>'form','route'=>'admin.standout.save','enctype' => 'multipart/form-data','id'=>'standoutForm']) }}
+                    {{ Form::open(['route' => 'admin.standout.save', 'enctype' => 'multipart/form-data', 'id' => 'standoutForm']) }}
+
                     <div class="row">
-                        <div class="col-md-6 offset-md-6">
-                            <div class="form-group clearValidation <?php echo ($errors->first('name')) ? 'has-error' : ''; ?>"">
-                            <label for=" full_name">Name <span class="red_lab"> *</span></label>
-                                {{ Form::text('name','',['class' => 'form-control ','maxlength'=>'150', 'placeholder' => "Name", 'required' => 'required']) }}
-                                @if ($errors->has('name'))
-                                <span class="invalid-feedback" role="alert">
-                                    <strong>{{ $errors->first('name') }}</strong>
-                                </span>
-                                @endif
+                        <div class="col-md-6">
+                            <div class="form-group clearValidation @error('name') has-error @enderror">
+                                <label for="name">Name <span class="text-danger">*</span></label>
+                                {{ Form::text('name', null, ['class' => 'form-control', 'maxlength' => 150, 'placeholder' => 'Name', 'required']) }}
+                                @error('name')
+                                    <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
+                                @enderror
                             </div>
                         </div>
-					</div>	
-					 <div class="row">	
+                    </div>
+
+                    <div class="row">
                         <div class="col-sm-4">
-                            <div class="form-group upload_img">
-                                <label for="exampleInputEmail1">Image <span class="red_lab"> *</span></label>
-                                <input data-preview="#preview" name="flag" type="file" id="imageInput" accept="image/*" required="required">
+                            <div class="form-group upload_img @error('flag') has-error @enderror">
+                                <label for="imageInput">Image <span class="text-danger">*</span></label>
+                                <input type="file" name="flag" id="imageInput" accept="image/*" required data-preview="#image-preview">
                                 <span id="file-size-error" class="text-danger"></span>
-                                @if ($errors->has('flag'))
-                                <span class="invalid-feedback error" role="alert">
-                                    <strong>{{ $errors->first('flag') }}</strong>
-                                </span>
-                                @endif
-                                <span class="red_lab" style="display: block">Note :- Best Image size 100x60</span>
+                                @error('flag')
+                                    <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
+                                @enderror
+                                <span class="text-danger d-block">Note: Best image size 100x60</span>
                             </div>
                         </div>
                         <div class="col-sm-2">
-							<label for="exampleInputEmail1" class='image-preview'>Image preview</label>
-							<img id="image-preview" class="image-preview" alt="Image Preview" class="img-fluid rounded-circle" width="150px" style="display: inline;">
-						</div>
-                    </div>
-                    
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                <button type="submit" class="btn btn-primary">Submit</button>
-                                <a href="{{ route('admin.Standoutlist')}}" class="btn btn-default"><i class="icon-refresh"></i> {{ trans("Cancel") }}</a>
-                            </div>
+                            <label>Image Preview</label>
+                            <img id="image-preview" class="img-fluid rounded" width="150px" alt="Image Preview" style="display: none;">
                         </div>
                     </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mt-3">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                            <a href="{{ route('admin.Standoutlist') }}" class="btn btn-default">
+                                <i class="icon-refresh"></i> {{ __('Cancel') }}
+                            </a>
+                        </div>
+                    </div>
+
                     {{ Form::close() }}
                 </div>
             </div>
         </div>
     </div>
 </div>
-<script>		
-	$(function() {	
-		// Form Validation
-		window.formReference =  $("#standoutForm").validate({			
-			rules:{
-				name:{
-					required: true,
-					minlength:2,
-					maxlength:30,
-					notNumber:true
-				},
-				'flag':{
-						 extension: "jpeg|png|jpg|gif|JPEG|PNG|JPG|GIF",	
-						 filesize: 1,
-				},
-			},
-			messages: {
-				name: {minlength:"Please enter name (minimum 2 characters and maximum 30 characters).",maxlength:"Please enter name (minimum 2 characters and maximum 30 characters)."},
-				},
-			errorClass: "help-inline",
-			errorElement: "span",
-			highlight:function(element, errorClass, validClass) {
-				$(element).parents('.form-group').addClass('error');
-				//$('.invalid-feedback').hide();
-			},
-			unhighlight: function(element, errorClass, validClass) {
-				$(element).parents('.form-group').removeClass('error');
-				$(element).parents('.form-group').addClass('success');
-			},		
-		});
-		checkImageAdd(false,'#standoutForm');
-	});
 
-	$("#imageInput").change(function(e) {		
-		checkImageAdd(true,'#standoutForm');
-	});
+@push('scripts')
+<script>
+    $(function () {
+        const form = $("#standoutForm");
+
+        form.validate({
+            rules: {
+                name: {
+                    required: true,
+                    minlength: 2,
+                    maxlength: 30,
+                    notNumber: true
+                },
+                flag: {
+                    extension: "jpeg|png|jpg|gif|JPEG|PNG|JPG|GIF",
+                    filesize: 1 // in MB
+                }
+            },
+            messages: {
+                name: {
+                    minlength: "Please enter name (minimum 2 characters and maximum 30 characters).",
+                    maxlength: "Please enter name (minimum 2 characters and maximum 30 characters)."
+                }
+            },
+            errorClass: "help-inline",
+            errorElement: "span",
+            highlight: function (element) {
+                $(element).closest('.form-group').addClass('error');
+            },
+            unhighlight: function (element) {
+                $(element).closest('.form-group').removeClass('error').addClass('success');
+            }
+        });
+
+        $('#imageInput').on('change', function () {
+            const input = this;
+            const preview = $('#image-preview');
+
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.attr('src', e.target.result).show();
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        });
+    });
 </script>
+@endpush
+
 @stop
