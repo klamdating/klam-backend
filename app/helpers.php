@@ -84,10 +84,9 @@ if (!function_exists('getAge')) {
     function getAge($dob)
     {
         $dob = date('Y-m-d', strtotime($dob));
-        if (class_exists('DateTime')) {
-            return (new DateTime($dob))->diff(new DateTime())->y;
-        }
-        return floor((time() - strtotime($dob)) / 31556926); // Approximate year in seconds
+        return class_exists('DateTime')
+            ? (new DateTime($dob))->diff(new DateTime())->y
+            : floor((time() - strtotime($dob)) / 31556926);
     }
 }
 
@@ -126,10 +125,8 @@ if (!function_exists('fileUpload')) {
         $name = $name ?: time();
         $filename = $name . '.' . $file->getClientOriginalExtension();
 
-        // Delete old file if exists
-        $oldPath = public_path($path . $oldFile);
-        if ($oldFile && File::exists($oldPath)) {
-            File::delete($oldPath);
+        if ($oldFile && File::exists(public_path($path . $oldFile))) {
+            File::delete(public_path($path . $oldFile));
         }
 
         $file->move(public_path($path), $filename);
@@ -154,7 +151,7 @@ if (!function_exists('doWalletTransaction')) {
         ]);
 
         $credit = DB::table('points')->where('user_id', $userId)->where('type', 'CREDIT')->sum('points');
-        $debit  = DB::table('points')->where('user_id', $userId)->where('type', 'DEBIT')->sum('points');
+        $debit = DB::table('points')->where('user_id', $userId)->where('type', 'DEBIT')->sum('points');
 
         DB::table('users')->where('id', $userId)->update(['points' => $credit - $debit]);
 
@@ -167,23 +164,25 @@ if (!function_exists('doWalletTransaction')) {
 | Image Resize Helper
 |--------------------------------------------------------------------------
 */
-if (!function_exists('resize_image')) {
-    function resize_image($filePath, $width, $height, $crop = false, $outputPath = null)
+class UnsupportedImageTypeException extends \Exception {}
+
+if (!function_exists('resizeImage')) {
+    function resizeImage($filePath, $width, $height, $crop = false, $outputPath = null)
     {
         $fullPath = public_path($filePath);
         [$originalWidth, $originalHeight] = getimagesize($fullPath);
         $ratio = $originalWidth / $originalHeight;
 
-        if ($crop) {
-            $newWidth  = $width;
-            $newHeight = $height;
-        } else {
+        $newWidth = $width;
+        $newHeight = $height;
+
+        if (!$crop) {
             if ($width / $height > $ratio) {
-                $newWidth  = $height * $ratio;
+                $newWidth = $height * $ratio;
                 $newHeight = $height;
             } else {
                 $newHeight = $width / $ratio;
-                $newWidth  = $width;
+                $newWidth = $width;
             }
         }
 
@@ -201,16 +200,25 @@ if (!function_exists('resize_image')) {
                 $src = imagecreatefromgif($fullPath);
                 break;
             default:
-                throw new Exception('Unsupported image type');
+                throw new UnsupportedImageTypeException('Unsupported image type: ' . $mime);
         }
 
         imagecopyresampled($dst, $src, 0, 0, 0, 0, $newWidth, $newHeight, $originalWidth, $originalHeight);
 
         if ($outputPath) {
             switch ($mime) {
-                case 'image/jpeg': imagejpeg($dst, $outputPath); break;
-                case 'image/png':  imagepng($dst, $outputPath);  break;
-                case 'image/gif':  imagegif($dst, $outputPath);  break;
+                case 'image/jpeg':
+                    imagejpeg($dst, $outputPath);
+                    break;
+                case 'image/png':
+                    imagepng($dst, $outputPath);
+                    break;
+                case 'image/gif':
+                    imagegif($dst, $outputPath);
+                    break;
+                default:
+                    // This default is precautionary and should not be reached
+                    throw new UnsupportedImageTypeException('Cannot save unsupported image type.');
             }
         }
 
@@ -226,8 +234,7 @@ if (!function_exists('resize_image')) {
 if (!function_exists('checkLocale')) {
     function checkLocale($lang = 'en')
     {
-        $lang = in_array($lang, ['en', 'fr']) ? $lang : 'en';
-        App::setLocale($lang);
+        App::setLocale(in_array($lang, ['en', 'fr']) ? $lang : 'en');
     }
 }
 
