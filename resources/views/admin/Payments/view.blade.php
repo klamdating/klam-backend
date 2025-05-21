@@ -20,7 +20,7 @@
                         <table class="table table-striped table-bordered table-hover">
                             <thead>
                                 <tr style="background-color:#f5eceb; color:white;">
-                                    <th colspan="2" style="font-size:14px; width:30%; height:50%;">Payment Information</th>
+                            <th colspan="2" style="font-size:14px; width:30%; height:50%;">Payment Information</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -42,7 +42,7 @@
                                 </tr>
                                 <tr>
                                     <th>Payment Date:</th>
-                                    <td>{{ isset($payments->created_at) ? date('Y-m-d h:i:s A', strtotime($payments->created_at)) : '' }}</td>
+<td>{{ isset($payments->created_at) ? date('Y-m-d h:i:s A', strtotime($payments->created_at)) : '' }}</td>
                                 </tr>
                             </tbody>
                         </table>
