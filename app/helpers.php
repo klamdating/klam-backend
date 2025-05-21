@@ -164,9 +164,7 @@ if (!function_exists('doWalletTransaction')) {
 | Image Resize Helper
 |--------------------------------------------------------------------------
 */
-class UnsupportedImageTypeException extends \Exception {
-    
-}
+
 
 if (!function_exists('resizeImage')) {
     function resizeImage($filePath, $width, $height, $crop = false, $outputPath = null)
