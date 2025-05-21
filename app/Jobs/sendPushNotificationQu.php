@@ -11,7 +11,7 @@ use DB;
 use Firebase\JWT\JWT;
 use Exception;
 
-class sendpushnotificationque implements ShouldQueue
+class SendPushNotificationQueue implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
