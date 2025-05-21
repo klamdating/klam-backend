@@ -61,36 +61,47 @@ class AuthController extends Controller
         ]);
 
         if ($validator->fails()) {
-            return $this->validationErrorResponse($validator->errors()->first());
+            $this->status = 201;
+            $this->msg = $validator->errors()->first();
+            return $this->formattedJsonResponse();
         }
 
         $phone = $request->country_code . "-" . $request->phone_number;
         $user = User::where('phone_number', $phone)->first();
 
         if (!$user) {
-            return response()->json(['status' => 201, 'msg' => __('Please register your account.'), 'data' => $this->data]);
+            $this->status = 201;
+            $this->msg = __('Please register your account.');
+        } elseif (in_array($user->status, [0, 3])) {
+            $this->status = 201;
+            $this->msg = __('messages.deactiveAccount');
+        } else {
+            $otp = 1234; // replace with newOtp() in production
+            $phoneNumberKey = $request->country_code . $request->phone_number;
+
+            UsersOtp::updateOrCreate(
+                ['phone_number' => $phoneNumberKey],
+                ['otp' => $otp, 'expired_at' => time() + 300]
+            );
+
+            $this->sendSms($phoneNumberKey, $otp);
+
+            $this->status = 200;
+            $this->msg = __('messages.otp_send');
+            $this->data->otp = $otp;
         }
 
-        if (in_array($user->status, [0, 3])) {
-            return response()->json(['status' => 201, 'msg' => __('messages.deactiveAccount'), 'data' => $this->data]);
-        }
-
-        $otp = 1234; // replace with newOtp(); in production
-        $phoneNumberKey = $request->country_code . $request->phone_number;
-
-        UsersOtp::updateOrCreate(
-            ['phone_number' => $phoneNumberKey],
-            ['otp' => $otp, 'expired_at' => time() + 300]
-        );
-
-        $this->sendSms($phoneNumberKey, $otp);
-
-        $this->status = 200;
-        $this->msg = __('messages.otp_send');
-        $this->data->otp = $otp;
-
-        return response()->json(['status' => $this->status, 'msg' => $this->msg, 'data' => $this->data]);
+        return $this->formattedJsonResponse();
     }
+    private function formattedJsonResponse()
+    {
+        return response()->json([
+            'status' => $this->status,
+            'msg' => $this->msg,
+            'data' => $this->data
+        ]);
+    }
+
 
     public function sendOtpForReg(Request $request)
     {
@@ -107,10 +118,14 @@ class AuthController extends Controller
         $user = User::where('phone_number', $phone)->first();
 
         if ($user) {
-            return response()->json(['status' => 201, 'msg' => __('Your Number is already registered.'), 'data' => $this->data]);
+            return response()->json([
+                'status' => 201,
+                'msg' => __('Your Number is already registered.'),
+                'data' => $this->data
+            ]);
         }
 
-        $otp = 1234; // replace with newOtp(); in production
+        $otp = 1234;
         $phoneNumberKey = $request->country_code . $request->phone_number;
 
         UsersOtp::updateOrCreate(
@@ -124,7 +139,11 @@ class AuthController extends Controller
         $this->msg = __('messages.otp_send');
         $this->data->otp = $otp;
 
-        return response()->json(['status' => $this->status, 'msg' => $this->msg, 'data' => $this->data]);
+        return response()->json([
+            'status' => $this->status,
+            'msg' => $this->msg,
+            'data' => $this->data
+        ]);
     }
 
     public function getAccessToken(Request $request)
@@ -158,9 +177,17 @@ class AuthController extends Controller
             $this->msg = 'success';
             $this->data = ['token' => $token];
 
-            return response()->json(['status' => $this->status, 'msg' => $this->msg, 'data' => $this->data]);
+            return response()->json([
+                'status' => $this->status,
+                'msg' => $this->msg,
+                'data' => $this->data
+            ]);
         } catch (\Throwable $e) {
-            return response()->json(['status' => 201, 'msg' => $e->getMessage(), 'data' => $this->data]);
+            return response()->json([
+                'status' => 201,
+                'msg' => $e->getMessage(),
+                'data' => $this->data
+            ]);
         }
     }
 
@@ -189,28 +216,24 @@ class AuthController extends Controller
             ->where('expired_at', '>=', time())
             ->first();
 
-        if (!$checkOtp) {
-            return response()->json([
-                'status' => 201,
-                'msg' => __('Invalid OTP. Please try again.'),
-                'data' => $this->data
-            ]);
-        }
-
         $user = User::where('phone_number', $request->country_code . '-' . $request->phone_number)->first();
 
-        if (!$user) {
-            return response()->json([
-                'status' => 201,
-                'msg' => __('User not found.'),
-                'data' => $this->data
-            ]);
+        $this->status = 201;
+
+        if (!$checkOtp) {
+            $this->msg = __('Invalid OTP. Please try again.');
+        } elseif (!$user) {
+            $this->msg = __('User not found.');
+        } else {
+            $this->status = 200;
+            $this->msg = __('Login successful');
+            $this->data = $user;
         }
 
         return response()->json([
-            'status' => 200,
-            'msg' => __('Login successful'),
-            'data' => $user
+            'status' => $this->status,
+            'msg' => $this->msg,
+            'data' => $this->data
         ]);
     }
 
