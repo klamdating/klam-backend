@@ -242,7 +242,6 @@ class=" btn btn-warning btn-small status_any_item"><span class="fa fa-ban"></spa
             </div>
             <!-- End  Kitchen Sink -->
         </div>
-
     </div>
 </div>
 <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"
