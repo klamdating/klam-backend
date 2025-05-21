@@ -4,6 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * Class EmailType
+ *
+ * Represents the email_types table.
+ */
 class EmailType extends Model
 {
     /**
@@ -12,11 +17,20 @@ class EmailType extends Model
      * @var string
      */
     protected $table = 'email_types';
-	
-	 /**
-     * The primary key associated with the table.
+
+    /**
+     * The attributes that are mass assignable.
      *
-     * @var string
+     * @var array
      */
-    protected $primaryKey = 'id';
+    protected $fillable = [
+        // Add fillable columns, e.g. 'name', 'description'
+    ];
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    // public $timestamps = false; // Uncomment if timestamps not used
 }
