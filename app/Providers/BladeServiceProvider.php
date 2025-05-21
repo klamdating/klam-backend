@@ -21,12 +21,12 @@ class BladeServiceProvider extends ServiceProvider
     public function boot()
     {
         Blade::directive('can', function ($expression) {
-            return "<?php if (auth()->check() && 
+            return "<?php if (auth()->check() &&
                 (auth()->user()->role_id == 2 || auth()->user()->hasPermission({$expression}))) : ?>";
         });
 
         Blade::directive('elsecan', function ($expression) {
-            return "<?php elseif (auth()->check() && 
+            return "<?php elseif (auth()->check() &&
                 (auth()->user()->role_id == 2 || auth()->user()->hasPermission({$expression}))) : ?>";
         });
 
