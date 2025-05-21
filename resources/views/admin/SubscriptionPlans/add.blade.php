@@ -103,7 +103,9 @@
                         <div class="col-md-6">
                             <div class="form-group {{ $errors->has('remove_profile') ? 'has-error' : '' }}">
                                 <label for="remove_profile">Remove Profile <span class="text-danger">*</span></label>
-                                {{ Form::text('remove_profile', old('remove_profile'), ['class' => 'form-control', 'maxlength' => 150, 'placeholder' => 'Remove Profile', 'required']) }}
+{{ Form::text('remove_profile',
+old('remove_profile'), ['class' => 'form-control',
+'maxlength' => 150, 'placeholder' => 'Remove Profile', 'required']) }}
                                 @error('remove_profile')
                                     <span class="help-block">{{ $message }}</span>
                                 @enderror
@@ -112,8 +114,12 @@
 
                         <div class="col-md-6">
                             <div class="form-group {{ $errors->has('date_arrange_at_a_time') ? 'has-error' : '' }}">
-                                <label for="date_arrange_at_a_time">Dates Arranged at any one time <span class="text-danger">*</span></label>
-                                {{ Form::text('date_arrange_at_a_time', old('date_arrange_at_a_time'), ['class' => 'form-control', 'placeholder' => 'Dates Arranged at any one time', 'required']) }}
+                                <label for="date_arrange_at_a_time">
+								Dates Arranged at any one time <span class="text-danger">*</span></label>
+{{ Form::text('date_arrange_at_a_time',
+	old('date_arrange_at_a_time'),
+['class' => 'form-control',
+'placeholder' => 'Dates Arranged at any one time', 'required']) }}
                                 @error('date_arrange_at_a_time')
                                     <span class="help-block">{{ $message }}</span>
                                 @enderror
@@ -125,7 +131,10 @@
                         <div class="col-md-6">
                             <div class="form-group {{ $errors->has('reschedule_date') ? 'has-error' : '' }}">
                                 <label for="reschedule_date">Reschedule Date <span class="text-danger">*</span></label>
-                                {{ Form::text('reschedule_date', old('reschedule_date'), ['class' => 'form-control', 'placeholder' => 'Reschedule Date', 'required']) }}
+{{ Form::text('reschedule_date',
+old('reschedule_date'),
+['class' => 'form-control',
+'placeholder' => 'Reschedule Date', 'required']) }}
                                 @error('reschedule_date')
                                     <span class="help-block">{{ $message }}</span>
                                 @enderror
@@ -135,7 +144,9 @@
                         <div class="col-md-6">
                             <div class="form-group {{ $errors->has('question_card') ? 'has-error' : '' }}">
                                 <label for="question_card">Question Cards <span class="text-danger">*</span></label>
-                                {{ Form::text('question_card', old('question_card'), ['class' => 'form-control', 'maxlength' => 150, 'placeholder' => 'Question Cards', 'required']) }}
+ {{ Form::text('question_card', old('question_card'),
+['class' => 'form-control', 'maxlength' => 150,
+'placeholder' => 'Question Cards', 'required']) }}
                                 @error('question_card')
                                     <span class="help-block">{{ $message }}</span>
                                 @enderror
@@ -147,7 +158,8 @@
                         <div class="col-md-6">
                             <div class="form-group {{ $errors->has('change_location') ? 'has-error' : '' }}">
                                 <label for="change_location">Change Current Location <span class="text-danger">*</span></label>
-                                {{ Form::text('change_location', old('change_location'), ['class' => 'form-control', 'placeholder' => 'Change Current Location', 'required']) }}
+{{ Form::text('change_location', old('change_location'),
+['class' => 'form-control','placeholder' => 'Change Current Location', 'required']) }}
                                 @error('change_location')
                                     <span class="help-block">{{ $message }}</span>
                                 @enderror
