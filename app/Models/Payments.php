@@ -60,7 +60,7 @@ class Payments extends Model implements FromCollection, WithHeadings, ShouldAuto
 
         $payments = $query->orderBy($sortBy, $order)->get();
 
-        $data = $payments->map(function ($payment) {
+         return $payments->map(function ($payment) {
             return [
                 'User Name'          => $payment->user->full_name ?? '',
                 'Transaction Id'     => $payment->transaction_id,
@@ -70,7 +70,7 @@ class Payments extends Model implements FromCollection, WithHeadings, ShouldAuto
             ];
         });
 
-        return $data;
+       
     }
 
     /**

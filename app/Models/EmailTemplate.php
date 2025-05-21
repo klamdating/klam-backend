@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * Class EmailTemplate
- * 
+ *
  * Represents an email template record in the email_templates table.
  */
 class EmailTemplate extends Model

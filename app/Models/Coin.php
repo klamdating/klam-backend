@@ -4,11 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-/**
- * Class Coin
- * 
- * Represents a coin entity stored in the 'coins' table.
- */
 class Coin extends Model
 {
     /**
