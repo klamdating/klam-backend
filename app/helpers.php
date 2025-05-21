@@ -26,7 +26,13 @@ if (!function_exists('pr')) {
 if (!function_exists('getname')) {
     function getname($table, $id, $column = 'name')
     {
-        $ids = is_array($id) ? $id : (str_contains($id, ',') ? explode(',', $id) : [$id]);
+        if (is_array($id)) {
+            $ids = $id;
+        } elseif (str_contains($id, ',')) {
+            $ids = explode(',', $id);
+        } else {
+            $ids = [$id];
+        }
         $names = DB::table($table)->whereIn('id', $ids)->pluck($column)->toArray();
         return implode(', ', $names);
     }
