@@ -45,7 +45,7 @@ class ApiDataLogger
         $logPath = storage_path('logs' . DIRECTORY_SEPARATOR . $filename);
 
         $data = sprintf(
-            "Time: %s\nDuration: %s seconds\nIP Address: %s\nURL: %s\nMethod: %s\nBearer Token: %s\nInput: %s\nAttachment: %s\nOutput: %s\n%s\n\n",
+            "Time: %s\nDuration: %s seconds\nIP: %s\nOutput: %s\n%s\n\n",
             gmdate("F j, Y, g:i a"),
             $duration,
             $request->ip(),
