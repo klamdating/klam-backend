@@ -74,7 +74,7 @@ class="btn btn-success btn-small  pull-right" style="margin:0;">{{ trans("Add Ne
                 </div>
                 <div class="panel-body">
                     <div class="table-responsive">
-                <table class="table table-striped table-bordered table-hover" id="tblLocations">
+<table aria-describedby="mydesc" class="table table-striped table-bordered table-hover" id="tblLocations">
                             <tbody>
                                 <tr >
                                     <th>
