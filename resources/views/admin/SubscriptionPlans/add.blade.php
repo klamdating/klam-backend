@@ -17,13 +17,17 @@
                     <h3 class="panel-title">Add Subscription Plan</h3>
                 </div>
                 <div class="panel-body">
-                    {{ Form::open(['id' => 'subscriptionForm', 'role' => 'form', 'route' => 'admin.SubscriptionPlan.save', 'enctype' => 'multipart/form-data']) }}
+{{ Form::open(['id' => 'subscriptionForm',
+'role' => 'form', 'route' => 'admin.SubscriptionPlan.save',
+ 'enctype' => 'multipart/form-data']) }}
 
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group {{ $errors->has('plan_name') ? 'has-error' : '' }}">
                                 <label for="plan_name">Plan Name <span class="text-danger">*</span></label>
-                                {{ Form::text('plan_name', old('plan_name'), ['class' => 'form-control', 'maxlength' => 150, 'placeholder' => 'Subscription Name', 'required']) }}
+{{ Form::text('plan_name', old('plan_name'),
+['class' => 'form-control', 'maxlength' => 150,
+ 'placeholder' => 'Subscription Name', 'required']) }}
                                 @error('plan_name')
                                     <span class="help-block">{{ $message }}</span>
                                 @enderror
@@ -33,7 +37,9 @@
                         <div class="col-md-6">
                             <div class="form-group {{ $errors->has('price') ? 'has-error' : '' }}">
                                 <label for="price">Amount <span class="text-danger">*</span></label>
-                                {{ Form::number('price', old('price'), ['class' => 'form-control', 'maxlength' => 150, 'placeholder' => 'Amount', 'required', 'step' => '0.01', 'min' => 0]) }}
+{{ Form::number('price', old('price'),
+['class' => 'form-control', 'maxlength' => 150,
+ 'placeholder' => 'Amount', 'required', 'step' => '0.01', 'min' => 0]) }}
                                 @error('price')
                                     <span class="help-block">{{ $message }}</span>
                                 @enderror
@@ -45,7 +51,9 @@
                         <div class="col-md-6">
                             <div class="form-group {{ $errors->has('validity') ? 'has-error' : '' }}">
                                 <label for="validity">Duration (In Days) <span class="text-danger">*</span></label>
-                                {{ Form::number('validity', old('validity'), ['class' => 'form-control', 'maxlength' => 4, 'placeholder' => 'Duration (In Days)', 'required', 'min' => 1]) }}
+{{ Form::number('validity', old('validity'),
+['class' => 'form-control', 'maxlength' => 4,
+'placeholder' => 'Duration (In Days)', 'required', 'min' => 1]) }}
                                 @error('validity')
                                     <span class="help-block">{{ $message }}</span>
                                 @enderror
@@ -55,7 +63,9 @@
                         <div class="col-md-6">
                             <div class="form-group {{ $errors->has('description') ? 'has-error' : '' }}">
                                 <label for="description">Description <span class="text-danger">*</span></label>
-                                {{ Form::text('description', old('description'), ['class' => 'form-control', 'maxlength' => 150, 'placeholder' => 'Description', 'required']) }}
+{{ Form::text('description', old('description'),
+['class' => 'form-control', 'maxlength' => 150, 
+'placeholder' => 'Description', 'required']) }}
                                 @error('description')
                                     <span class="help-block">{{ $message }}</span>
                                 @enderror
@@ -67,7 +77,9 @@
                         <div class="col-md-6">
                             <div class="form-group {{ $errors->has('match_profile') ? 'has-error' : '' }}">
                                 <label for="match_profile">Match Profile <span class="text-danger">*</span></label>
-                                {{ Form::text('match_profile', old('match_profile'), ['class' => 'form-control', 'maxlength' => 150, 'placeholder' => 'Match Profile', 'required']) }}
+{{ Form::text('match_profile', old('match_profile'),
+['class' => 'form-control', 'maxlength' => 150,
+'placeholder' => 'Match Profile', 'required']) }}
                                 @error('match_profile')
                                     <span class="help-block">{{ $message }}</span>
                                 @enderror
@@ -77,7 +89,9 @@
                         <div class="col-md-6">
                             <div class="form-group {{ $errors->has('unmatch_profile') ? 'has-error' : '' }}">
                                 <label for="unmatch_profile">Unmatch Profile <span class="text-danger">*</span></label>
-                                {{ Form::text('unmatch_profile', old('unmatch_profile'), ['class' => 'form-control', 'maxlength' => 150, 'placeholder' => 'Unmatch Profile', 'required']) }}
+{{ Form::text('unmatch_profile', old('unmatch_profile'),
+['class' => 'form-control',
+'maxlength' => 150, 'placeholder' => 'Unmatch Profile', 'required']) }}
                                 @error('unmatch_profile')
                                     <span class="help-block">{{ $message }}</span>
                                 @enderror
