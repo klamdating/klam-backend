@@ -6,7 +6,9 @@ return [
     'GOOGLE_RECAPTCHA_KEY' => '6LdunggrAAAAAMvmWG5jvoEqVrKMMAoXMij9kwdm',
     'GOOGLE_RECAPTCHA_SECRET' => '6LdunggrAAAAAO1JIYXNLfXZ-cLszwJCRl5RG1Hc',
 
-    'firebase_api_key' => 'AAAAy53dffg:APA91bEpgxQFwPtGzrpeu6sUTGr43e1LO-rtNhQjqsOACkkyxTaEAxiKdMKHno8nx3knpnWjK31GlYldyw4oDNd5aqhyCQZnqc532xme0KcpUDJ5lxG7aDPCwpPJvC6a4Yq5cGYanYEh',
+    'firebase_api_key' => 'AAAAy53dffg:APA91bEpgxQFwPtGzrpeu6sUTGr43e1LO
+    -rtNhQjqsOACkkyxTaEAxiKdMKHno8nx
+    3knpnWjK31GlYldyw4oDNd5aqhyCQZnqc532xme0KcpUDJ5lxG7aDPCwpPJvC6a4Yq5cGYanYEh',
 
     'IOS_NOTIFICATION_URL' => 'ssl://gateway.sandbox.push.apple.com:2195',
 
