@@ -19,45 +19,48 @@ class JwtMiddleware extends BaseMiddleware
      * @return \Illuminate\Http\JsonResponse|\Illuminate\Http\Response
      */
     public function handle($request, Closure $next)
-    {
-        try {
-            $user = JWTAuth::parseToken()->authenticate();
+{
+    $response = null;
 
-            if (empty($user->auth_token)) {
-                return response()->json([
-                    'status' => 401,
-                    'msg' => 'Authorization Token not found'
-                ], 401);
-            }
+    try {
+        $user = JWTAuth::parseToken()->authenticate();
 
-            $currentToken = JWTAuth::getToken();
-
-            if ($user->auth_token !== $currentToken) {
-                return response()->json([
-                    'status' => 403,
-                    'msg' => 'Token is Expired'
-                ], 403);
-            }
-
-        } catch (TokenInvalidException $e) {
-            return response()->json([
-                'status' => 402,
-                'msg' => 'Token is Invalid'
-            ], 402);
-
-        } catch (TokenExpiredException $e) {
-            return response()->json([
-                'status' => 403,
-                'msg' => 'Token is Expired'
-            ], 403);
-
-        } catch (Exception $e) {
-            return response()->json([
+        if (empty($user->auth_token)) {
+            $response = [
                 'status' => 401,
                 'msg' => 'Authorization Token not found'
-            ], 401);
+            ];
+        } else {
+            $currentToken = JWTAuth::getToken();
+            if ($user->auth_token !== $currentToken) {
+                $response = [
+                    'status' => 403,
+                    'msg' => 'Token is Expired'
+                ];
+            }
         }
-
-        return $next($request);
+    } catch (TokenInvalidException $e) {
+        $response = [
+            'status' => 402,
+            'msg' => 'Token is Invalid'
+        ];
+    } catch (TokenExpiredException $e) {
+        $response = [
+            'status' => 403,
+            'msg' => 'Token is Expired'
+        ];
+    } catch (Exception $e) {
+        $response = [
+            'status' => 401,
+            'msg' => 'Authorization Token not found'
+        ];
     }
+
+    if ($response !== null) {
+        return response()->json($response, $response['status']);
+    }
+
+    return $next($request);
+}
+
 }
