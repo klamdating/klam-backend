@@ -21,7 +21,7 @@ $subscription_plan_id = $searchVariable['subscription_plan_id'] ?? '';
         <div class="col-xs-12">
             <div class="panel panel-default">
                 <div class="panel-body">
-                    {{ Form::open(['role' => 'form', 'route' => 'Payments.index', 'class' => 'form-inline', 'method' => 'get']) }}
+{{ Form::open(['role' => 'form', 'route' => 'Payments.index', 'class' => 'form-inline', 'method' => 'get']) }}
                     {{ Form::hidden('display') }}
 
                     <div class="form_row">
@@ -97,10 +97,10 @@ $subscription_plan_id = $searchVariable['subscription_plan_id'] ?? '';
                             <thead>
                                 <tr>
                                     <th>{{ __('User Name') }}</th>
-                                    <th>{{ sortLink('transaction_id', 'Transaction Id', $sortBy, $order, $query_string) }}</th>
-                                    <th>{{ sortLink('subscription_plan_id', 'Subscription Plans', $sortBy, $order, $query_string) }}</th>
-                                    <th>{{ sortLink('amount', 'Amount', $sortBy, $order, $query_string) }}</th>
-                                    <th>{{ sortLink('created_at', 'Payment Date', $sortBy, $order, $query_string) }}</th>
+<th>{{ sortLink('transaction_id', 'Transaction Id', $sortBy, $order, $query_string) }}</th>
+<th>{{ sortLink('subscription_plan_id', 'Subscription Plans', $sortBy, $order, $query_string) }}</th>
+<th>{{ sortLink('amount', 'Amount', $sortBy, $order, $query_string) }}</th>
+<th>{{ sortLink('created_at', 'Payment Date', $sortBy, $order, $query_string) }}</th>
                                     <th>{{ __('Action') }}</th>
                                 </tr>
                             </thead>
