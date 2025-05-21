@@ -19,14 +19,23 @@
                     </div>
                 </div>
 
-                <div class="panel-body">
-                    {{ Form::open(['route' => 'admin.standout.save', 'enctype' => 'multipart/form-data', 'id' => 'standoutForm']) }}
+              <div class="panel-body">
+                    {{ Form::open([
+                        'route' => 'admin.standout.save',
+                        'enctype' => 'multipart/form-data',
+                        'id' => 'standoutForm'
+                    ]) }}
 
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group clearValidation @error('name') has-error @enderror">
                                 <label for="name">Name <span class="text-danger">*</span></label>
-                                {{ Form::text('name', null, ['class' => 'form-control', 'maxlength' => 150, 'placeholder' => 'Name', 'required']) }}
+                                {{ Form::text('name', null, [
+                                    'class' => 'form-control',
+                                    'maxlength' => 150,
+                                    'placeholder' => 'Name',
+                                    'required'
+                                ]) }}
                                 @error('name')
                                     <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
                                 @enderror
@@ -38,7 +47,14 @@
                         <div class="col-sm-4">
                             <div class="form-group upload_img @error('flag') has-error @enderror">
                                 <label for="imageInput">Image <span class="text-danger">*</span></label>
-                                <input type="file" name="flag" id="imageInput" accept="image/*" required data-preview="#image-preview">
+                                <input
+                                    type="file"
+                                    name="flag"
+                                    id="imageInput"
+                                    accept="image/*"
+                                    required
+                                    data-preview="#image-preview"
+                                >
                                 <span id="file-size-error" class="text-danger"></span>
                                 @error('flag')
                                     <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
@@ -47,10 +63,16 @@
                             </div>
                         </div>
                         <div class="col-sm-2">
-                            <label>Image Preview</label>
-                            <img id="image-preview" class="img-fluid rounded" width="150px" alt="Image Preview" style="display: none;">
+                            <img id="image-preview"
+                                class="img-fluid rounded"
+                                width="150px"
+                                alt="Imae Preview"
+                                style="display: none;"
+                            />
                         </div>
                     </div>
+                </div>
+
 
                     <div class="row">
                         <div class="col-md-12 mt-3">
