@@ -8,12 +8,9 @@ use App\Models\UsersOtp;
 use Illuminate\Http\Request;
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use stdClass;
 use Twilio\Rest\Client;
-use App\Helper2\Helper2;
 
 class AuthController extends Controller
 {
@@ -23,18 +20,20 @@ class AuthController extends Controller
     protected $currentDatetime;
     protected $countryFlagUrl;
 
-    public function __construct(Request $request)
+    private const NUMERIC_VALIDATION = 'required|numeric';
+
+    public function __construct()
     {
-        $this->data            = new stdClass();
-        $this->msg             = __("messages.errorRequest");
-        $this->status          = 405;
+        $this->data = new stdClass();
+        $this->msg = __("messages.errorRequest");
+        $this->status = 405;
         $this->currentDatetime = now();
-        $this->countryFlagUrl  = "https://country-code-au6g.vercel.app/";
+        $this->countryFlagUrl = "https://country-code-au6g.vercel.app/";
     }
 
     private function sendSms(string $phoneNumber, string $otp): bool
     {
-        $sms = $otp . " is your Secret One Time Password (OTP). Do not share it with anyone.";
+        $sms = "$otp is your Secret One Time Password (OTP). Do not share it with anyone.";
         $to = "+" . preg_replace('/[^0-9+]/', '', $phoneNumber);
         $client = new Client(env('TWILIO_SID'), env('TWILIO_AUTH_TOKEN'));
 
@@ -57,14 +56,12 @@ class AuthController extends Controller
     public function sendOtpForLogin(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'phone_number' => 'required|numeric',
+            'phone_number' => self::NUMERIC_VALIDATION,
             'country_code' => 'required'
         ]);
 
         if ($validator->fails()) {
-            $this->msg = $validator->errors()->first();
-            $this->status = 201;
-            return response()->json(['status' => $this->status, 'msg' => $this->msg, 'data' => $this->data]);
+            return $this->validationErrorResponse($validator->errors()->first());
         }
 
         $phone = $request->country_code . "-" . $request->phone_number;
@@ -79,9 +76,9 @@ class AuthController extends Controller
         }
 
         $otp = 1234; // replace with newOtp(); in production
-
         $phoneNumberKey = $request->country_code . $request->phone_number;
-        $otpRecord = UsersOtp::updateOrCreate(
+
+        UsersOtp::updateOrCreate(
             ['phone_number' => $phoneNumberKey],
             ['otp' => $otp, 'expired_at' => time() + 300]
         );
@@ -98,14 +95,12 @@ class AuthController extends Controller
     public function sendOtpForReg(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'phone_number' => 'required|numeric',
+            'phone_number' => self::NUMERIC_VALIDATION,
             'country_code' => 'required'
         ]);
 
         if ($validator->fails()) {
-            $this->msg = $validator->errors()->first();
-            $this->status = 201;
-            return response()->json(['status' => $this->status, 'msg' => $this->msg, 'data' => $this->data]);
+            return $this->validationErrorResponse($validator->errors()->first());
         }
 
         $phone = $request->country_code . "-" . $request->phone_number;
@@ -116,9 +111,9 @@ class AuthController extends Controller
         }
 
         $otp = 1234; // replace with newOtp(); in production
-
         $phoneNumberKey = $request->country_code . $request->phone_number;
-        $otpRecord = UsersOtp::updateOrCreate(
+
+        UsersOtp::updateOrCreate(
             ['phone_number' => $phoneNumberKey],
             ['otp' => $otp, 'expired_at' => time() + 300]
         );
@@ -134,17 +129,15 @@ class AuthController extends Controller
 
     public function getAccessToken(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'token' => 'required'
+        ]);
+
+        if ($validator->fails()) {
+            return $this->validationErrorResponse($validator->errors()->first());
+        }
+
         try {
-            $validator = Validator::make($request->all(), [
-                'token' => 'required'
-            ]);
-
-            if ($validator->fails()) {
-                $this->msg = $validator->errors()->first();
-                $this->status = 201;
-                return response()->json(['status' => $this->status, 'msg' => $this->msg, 'data' => $this->data]);
-            }
-
             $key = env("JWT_SECRET");
             $decoded = JWT::decode($request->token, new Key($key, 'HS256'));
 
@@ -159,7 +152,6 @@ class AuthController extends Controller
             ];
 
             $token = JWT::encode($payload, $key, 'HS256');
-
             User::where('id', $decoded->sub)->update(['auth_token' => $token]);
 
             $this->status = 200;
@@ -177,8 +169,8 @@ class AuthController extends Controller
         checkLocale($request->lang ?? 'en');
 
         $validator = Validator::make($request->all(), [
-            'otp'          => 'required|digits:4',
-            'phone_number' => 'required|numeric',
+            'otp' => 'required|digits:4',
+            'phone_number' => self::NUMERIC_VALIDATION,
             'country_code' => 'required'
         ], [
             'phone_number.required' => __('messages.mobileRequired'),
@@ -187,33 +179,47 @@ class AuthController extends Controller
         ]);
 
         if ($validator->fails()) {
-            $this->msg = $validator->errors()->first();
-            $this->status = 201;
-            return response()->json(['status' => $this->status, 'msg' => $this->msg, 'data' => $this->data]);
+            return $this->validationErrorResponse($validator->errors()->first());
         }
 
         $phoneNumberKey = $request->country_code . $request->phone_number;
+
         $checkOtp = UsersOtp::where('phone_number', $phoneNumberKey)
             ->where('otp', $request->otp)
             ->where('expired_at', '>=', time())
             ->first();
 
-        if ($checkOtp) {
-            $user = User::where('phone_number', $request->country_code . '-' . $request->phone_number)->first();
-
-            if (!$user) {
-                $this->msg = __('User not found.');
-                $this->status = 201;
-            } else {
-                $this->status = 200;
-                $this->msg = __('Login successful');
-                $this->data = $user;
-            }
-        } else {
-            $this->status = 201;
-            $this->msg = __('Invalid OTP. Please try again.');
+        if (!$checkOtp) {
+            return response()->json([
+                'status' => 201,
+                'msg' => __('Invalid OTP. Please try again.'),
+                'data' => $this->data
+            ]);
         }
 
-        return response()->json(['status' => $this->status, 'msg' => $this->msg, 'data' => $this->data]);
+        $user = User::where('phone_number', $request->country_code . '-' . $request->phone_number)->first();
+
+        if (!$user) {
+            return response()->json([
+                'status' => 201,
+                'msg' => __('User not found.'),
+                'data' => $this->data
+            ]);
+        }
+
+        return response()->json([
+            'status' => 200,
+            'msg' => __('Login successful'),
+            'data' => $user
+        ]);
+    }
+
+    private function validationErrorResponse($message)
+    {
+        return response()->json([
+            'status' => 201,
+            'msg' => $message,
+            'data' => $this->data
+        ]);
     }
 }
