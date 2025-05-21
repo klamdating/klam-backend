@@ -21,12 +21,7 @@ $subscription_plan_id = $searchVariable['subscription_plan_id'] ?? '';
         <div class="col-xs-12">
             <div class="panel panel-default">
                 <div class="panel-body">
-                    {{ Form::open([
-                        'role' => 'form',
-                        'route' => 'Payments.index',
-                        'class' => 'form-inline',
-                        'method' => 'get'
-                    ]) }}
+                    {{ Form::open(['role' => 'form', 'route' => 'Payments.index', 'class' => 'form-inline', 'method' => 'get']) }}
                     {{ Form::hidden('display') }}
 
                     <div class="form_row">
@@ -40,8 +35,7 @@ $subscription_plan_id = $searchVariable['subscription_plan_id'] ?? '';
                             </div>
 
                             <div class="form-group">
-                                {{ Form::select(
-                                    'subscription_plan_id',
+                                {{ Form::select('subscription_plan_id',
                                     [null => __('Please select subscription plan')] + $subscriptionPlans,
                                     $subscription_plan_id,
                                     ['class' => 'form-control']
@@ -77,94 +71,36 @@ $subscription_plan_id = $searchVariable['subscription_plan_id'] ?? '';
         </div>
     </div>
 
+    @php
+        function sortLink($field, $label, $sortBy, $order, $query_string) {
+            $newOrder = ($sortBy === $field && $order === 'desc') ? 'asc' : 'desc';
+            $class = ($sortBy === $field)
+                ? 'sorting ' . $order
+                : 'sorting';
+
+            return link_to_route(
+                'Payments.index',
+                __($label),
+                array_merge(['sortBy' => $field, 'order' => $newOrder], $query_string),
+                ['class' => $class]
+            );
+        }
+    @endphp
+
     <div class="row">
         <div class="col-md-12">
-            <!-- Kitchen Sink -->
             <div class="panel panel-default">
                 <div class="panel-heading">Payments</div>
-
                 <div class="panel-body">
                     <div class="table-responsive">
                         <table class="table table-striped table-bordered table-hover" aria-describedby="mydesc">
                             <thead>
                                 <tr>
                                     <th>{{ __('User Name') }}</th>
-                                    <th>
-                                        {{
-                                            link_to_route(
-                                                'Payments.index',
-                                                __('Transaction Id'),
-                                                array_merge(['sortBy' => 'transaction_id'],
-                                                    ['order' => ($sortBy === 'transaction_id' && $order === 'desc') ? 'asc' : 'desc'],
-                                                    $query_string
-                                                ),
-                                                [
-                                                    'class' => ($sortBy === 'transaction_id' && $order === 'desc')
-                                                        ? 'sorting desc'
-                                                        : (($sortBy === 'transaction_id' && $order === 'asc')
-                                                            ? 'sorting asc'
-                                                            : 'sorting')
-                                                ]
-                                            )
-                                        }}
-                                    </th>
-                                    <th>
-                                        {{
-                                            link_to_route(
-                                                'Payments.index',
-                                                __('Subscription Plans'),
-                                                array_merge(['sortBy' => 'subscription_plan_id'],
-                                                    ['order' => ($sortBy === 'subscription_plan_id' && $order === 'desc') ? 'asc' : 'desc'],
-                                                    $query_string
-                                                ),
-                                                [
-                                                    'class' => ($sortBy === 'subscription_plan_id' && $order === 'desc')
-                                                        ? 'sorting desc'
-                                                        : (($sortBy === 'subscription_plan_id' && $order === 'asc')
-                                                            ? 'sorting asc'
-                                                            : 'sorting')
-                                                ]
-                                            )
-                                        }}
-                                    </th>
-                                    <th>
-                                        {{
-                                            link_to_route(
-                                                'Payments.index',
-                                                __('Amount'),
-                                                array_merge(['sortBy' => 'amount'],
-                                                    ['order' => ($sortBy === 'amount' && $order === 'desc') ? 'asc' : 'desc'],
-                                                    $query_string
-                                                ),
-                                                [
-                                                    'class' => ($sortBy === 'amount' && $order === 'desc')
-                                                        ? 'sorting desc'
-                                                        : (($sortBy === 'amount' && $order === 'asc')
-                                                            ? 'sorting asc'
-                                                            : 'sorting')
-                                                ]
-                                            )
-                                        }}
-                                    </th>
-                                    <th>
-                                        {{
-                                            link_to_route(
-                                                'Payments.index',
-                                                __('Payment Date'),
-                                                array_merge(['sortBy' => 'created_at'],
-                                                    ['order' => ($sortBy === 'created_at' && $order === 'desc') ? 'asc' : 'desc'],
-                                                    $query_string
-                                                ),
-                                                [
-                                                    'class' => ($sortBy === 'created_at' && $order === 'desc')
-                                                        ? 'sorting desc'
-                                                        : (($sortBy === 'created_at' && $order === 'asc')
-                                                            ? 'sorting asc'
-                                                            : 'sorting')
-                                                ]
-                                            )
-                                        }}
-                                    </th>
+                                    <th>{{ sortLink('transaction_id', 'Transaction Id', $sortBy, $order, $query_string) }}</th>
+                                    <th>{{ sortLink('subscription_plan_id', 'Subscription Plans', $sortBy, $order, $query_string) }}</th>
+                                    <th>{{ sortLink('amount', 'Amount', $sortBy, $order, $query_string) }}</th>
+                                    <th>{{ sortLink('created_at', 'Payment Date', $sortBy, $order, $query_string) }}</th>
                                     <th>{{ __('Action') }}</th>
                                 </tr>
                             </thead>
@@ -176,14 +112,14 @@ $subscription_plan_id = $searchVariable['subscription_plan_id'] ?? '';
                                     <td>{{ $record->transaction_id }}</td>
                                     <td>{{ $record->subscriptionPlans->plan_name ?? '' }}</td>
                                     <td>{{ '$' . $record->amount }}</td>
-                                    <td>{{ $record->created_at ? $record->created_at->format('Y-m-d h:i:s A') : '' }}</td>
+                                    <td>
+                                        {{ $record->created_at ? $record->created_at->format('Y-m-d h:i:s A') : '' }}
+                                    </td>
                                     <td>
                                         @can('PAYMENT_MANAGEMENT_VIEW')
-                                        <a
-                                            title="View"
-                                            href="{{ url('admin/payments/view/' . $record->id) }}"
-                                            class="btn btn-primary"
-                                        >
+                                        <a title="View"
+                                           href="{{ url('admin/payments/view/' . $record->id) }}"
+                                           class="btn btn-primary">
                                             <span class="fa fa-eye"></span>
                                         </a>
                                         @endcan
@@ -199,16 +135,14 @@ $subscription_plan_id = $searchVariable['subscription_plan_id'] ?? '';
                             </tbody>
                         </table>
 
-                        <!-- pagination start -->
                         <div class="box-footer clearfix">
                             @include('pagination.default', ['paginator' => $result])
                         </div>
-                        <!-- pagination end -->
                     </div>
                 </div>
             </div>
-            <!-- End Kitchen Sink -->
         </div>
     </div>
 </div>
+
 @stop
