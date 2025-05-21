@@ -1,70 +1,95 @@
 <?php
 
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\App;
+
+/*
+|--------------------------------------------------------------------------
+| Debug Helper
+|--------------------------------------------------------------------------
+*/
 if (!function_exists('pr')) {
     function pr($array)
     {
         echo "<pre>";
         print_r($array);
+        echo "</pre>";
     }
 }
 
-
+/*
+|--------------------------------------------------------------------------
+| General Database Helpers
+|--------------------------------------------------------------------------
+*/
 if (!function_exists('getname')) {
-    function getname($table, $id, $val = 'name')
+    function getname($table, $id, $column = 'name')
     {
-        // If $id is a string with commas, convert it to an array
-        if (is_string($id) && str_contains($id, ',')) {
-            $ids = explode(',', $id);
-        } elseif (is_array($id)) {
-            $ids = $id;
-        } else {
-            $ids = [$id];
-        }
-        $names = DB::table($table)->whereIn('id', $ids)->pluck($val)->toArray();
+        $ids = is_array($id) ? $id : (str_contains($id, ',') ? explode(',', $id) : [$id]);
+        $names = DB::table($table)->whereIn('id', $ids)->pluck($column)->toArray();
         return implode(', ', $names);
     }
 }
 
-if (!function_exists('getUserPhoto')) {
-    function getUserPhoto($userId, $photoType = 0, $is_primary = 0)
+if (!function_exists('getSetting')) {
+    function getSetting($key)
     {
-        $data = array();
-        $photo = DB::table('user_photos')->where(['user_id' => $userId, 'photo_type' => $photoType, 'is_primary' => $is_primary])->select('id', 'image', 'thumb')->get()->toArray();
-        if (count($photo)) {
-            foreach ($photo as $val) {
-				if(File::exists(public_path("uploads".DIRECTORY_SEPARATOR."users".DIRECTORY_SEPARATOR.$userId.DIRECTORY_SEPARATOR.$val->thumb))){ //echo 15;die;
-					$val->image = url('public/uploads/users/' . $userId . "/" . $val->image);
-					$val->thumb = url('public/uploads/users/' . $userId . "/" . $val->thumb);
-					$data[] = $val;
-				}
+        return DB::table('settings')->where('name', $key)->first();
+    }
+}
 
+/*
+|--------------------------------------------------------------------------
+| User Photo Helpers
+|--------------------------------------------------------------------------
+*/
+if (!function_exists('getUserPhoto')) {
+    function getUserPhoto($userId, $photoType = 0, $isPrimary = 0)
+    {
+        $photos = DB::table('user_photos')
+            ->where([
+                'user_id' => $userId,
+                'photo_type' => $photoType,
+                'is_primary' => $isPrimary
+            ])
+            ->get(['id', 'image', 'thumb']);
+
+        $data = [];
+        foreach ($photos as $photo) {
+            $thumbPath = public_path("uploads/users/{$userId}/{$photo->thumb}");
+            if (File::exists($thumbPath)) {
+                $photo->image = url("public/uploads/users/{$userId}/{$photo->image}");
+                $photo->thumb = url("public/uploads/users/{$userId}/{$photo->thumb}");
+                $data[] = $photo;
             }
         }
+
         return $data;
     }
 }
 
+/*
+|--------------------------------------------------------------------------
+| Age Helper
+|--------------------------------------------------------------------------
+*/
 if (!function_exists('getAge')) {
-    function getAge($date)
+    function getAge($dob)
     {
-        $date = date('Y-m-d', strtotime($date));
-        if (version_compare(PHP_VERSION, '5.3.0') >= 0) {
-            $dob = new DateTime($date);
-            $now = new DateTime();
-            return $now->diff($dob)->y;
+        $dob = date('Y-m-d', strtotime($dob));
+        if (class_exists('DateTime')) {
+            return (new DateTime($dob))->diff(new DateTime())->y;
         }
-        $difference = time() - strtotime($date);
-        return floor($difference / 31556926);
-    }
-}
-if (!function_exists('getSetting')) {
-    function getSetting($type=null)
-    {
-        $row = DB::table('settings')->where(['name' => $type])->first();
-		return $row;
+        return floor((time() - strtotime($dob)) / 31556926); // Approximate year in seconds
     }
 }
 
+/*
+|--------------------------------------------------------------------------
+| Number Format Helper
+|--------------------------------------------------------------------------
+*/
 if (!function_exists('oneDecimal')) {
     function oneDecimal($value)
     {
@@ -72,296 +97,195 @@ if (!function_exists('oneDecimal')) {
     }
 }
 
+/*
+|--------------------------------------------------------------------------
+| OTP Generator
+|--------------------------------------------------------------------------
+*/
 if (!function_exists('newOtp')) {
     function newOtp($digits = 4)
     {
-
-        $i = 0; //counter
-        $pin = ""; //our default pin is blank.
-        while ($i < $digits) {
-            //generate a random number between 0 and 9.
-            $pin .= mt_rand(0, 9);
-            $i++;
-        }
-        return $pin;
+        return str_pad(mt_rand(0, pow(10, $digits) - 1), $digits, '0', STR_PAD_LEFT);
     }
 }
 
+/*
+|--------------------------------------------------------------------------
+| File Upload Helper
+|--------------------------------------------------------------------------
+*/
 if (!function_exists('fileUpload')) {
-    function fileUpload($file, $oldfile, $path, $name = '')
+    function fileUpload($file, $oldFile = null, $path = 'uploads/', $name = '')
     {
-        $name = ($name == '') ? time() : $name;
-        $extension = $file->getClientOriginalExtension();
-        $image = $name . '.' . $extension;
-        if ($oldfile != "" && file_exists(public_path() . $path . $oldfile)) {
-            unlink(public_path() . $path . $oldfile);
-        }
-        $file->move(public_path() . $path, $image);
+        $name = $name ?: time();
+        $filename = $name . '.' . $file->getClientOriginalExtension();
 
-        return $image;
+        // Delete old file if exists
+        $oldPath = public_path($path . $oldFile);
+        if ($oldFile && File::exists($oldPath)) {
+            File::delete($oldPath);
+        }
+
+        $file->move(public_path($path), $filename);
+        return $filename;
     }
 }
 
+/*
+|--------------------------------------------------------------------------
+| Wallet Transaction Helper
+|--------------------------------------------------------------------------
+*/
 if (!function_exists('doWalletTransaction')) {
-    function doWalletTransaction($user_id, $points, $type, $action ,$transaction_id = null)
+    function doWalletTransaction($userId, $points, $type, $action, $transactionId = null)
     {
-		$id = DB::table('points')->insertGetId(['user_id'=>$user_id,'points'=>$points,'type'=>$type,'action'=>$action,'transaction_id'=>$transaction_id]);
-		$credit		=	DB::table('points')->where('user_id', $user_id)->where('type','CREDIT')->sum('points');
-		$debit		=	DB::table('points')->where('user_id', $user_id)->where('type','DEBIT')->sum('points');
-		$balance	=	$credit - $debit;
-		DB::table('users')->where(['id'=>$user_id])->update(['points' => $balance]);
+        $id = DB::table('points')->insertGetId([
+            'user_id'        => $userId,
+            'points'         => $points,
+            'type'           => strtoupper($type),
+            'action'         => $action,
+            'transaction_id' => $transactionId,
+        ]);
+
+        $credit = DB::table('points')->where('user_id', $userId)->where('type', 'CREDIT')->sum('points');
+        $debit  = DB::table('points')->where('user_id', $userId)->where('type', 'DEBIT')->sum('points');
+
+        DB::table('users')->where('id', $userId)->update(['points' => $credit - $debit]);
+
         return $id;
     }
 }
 
+/*
+|--------------------------------------------------------------------------
+| Image Resize Helper
+|--------------------------------------------------------------------------
+*/
 if (!function_exists('resize_image')) {
-    function resize_image($file, $w, $h, $crop = FALSE, $path_arr = null)
+    function resize_image($filePath, $width, $height, $crop = false, $outputPath = null)
     {
-        $file = public_path() . $file;
-        list($width, $height) = getimagesize($file);
-        $r = $width / $height;
+        $fullPath = public_path($filePath);
+        [$originalWidth, $originalHeight] = getimagesize($fullPath);
+        $ratio = $originalWidth / $originalHeight;
+
         if ($crop) {
-            if ($width > $height) {
-                $width = ceil($width - ($width * abs($r - $w / $h)));
-            } else {
-                $height = ceil($height - ($height * abs($r - $w / $h)));
-            }
-            $newwidth = $w;
-            $newheight = $h;
+            $newWidth  = $width;
+            $newHeight = $height;
         } else {
-            if ($w / $h > $r) {
-                $newwidth = $h * $r;
-                $newheight = $h;
+            if ($width / $height > $ratio) {
+                $newWidth  = $height * $ratio;
+                $newHeight = $height;
             } else {
-                $newheight = $w / $r;
-                $newwidth = $w;
+                $newHeight = $width / $ratio;
+                $newWidth  = $width;
             }
         }
 
-        $size = getimagesize($file);
-        $ext = $size['mime'];
-        switch ($ext) {
-                // Image is a JPG
-            case 'image/jpg':
+        $dst = imagecreatetruecolor($newWidth, $newHeight);
+        $mime = getimagesize($fullPath)['mime'];
+
+        switch ($mime) {
             case 'image/jpeg':
-                // create a jpeg extension
-                $src = imagecreatefromjpeg($file);
-                $dst = imagecreatetruecolor($newwidth, $newheight);
-                imagecopyresampled($dst, $src, 0, 0, 0, 0, $newwidth, $newheight, $width, $height);
-                imagejpeg($dst, $path_arr['folder'] . $path_arr['type'] . $path_arr['file']);
-
-
+                $src = imagecreatefromjpeg($fullPath);
                 break;
-                // Image is a GIF
-            case 'image/gif':
-                $src = @imagecreatefromgif($file);
-                $dst = imagecreatetruecolor($newwidth, $newheight);
-                imagecopyresampled($dst, $src, 0, 0, 0, 0, $newwidth, $newheight, $width, $height);
-                imagegif($dst,  $path_arr['folder'] . $path_arr['type'] . $path_arr['file']);
-
-
-                break;
-                // Image is a PNG
             case 'image/png':
-                $src = @imagecreatefrompng($file);
-                $dst = imagecreatetruecolor($newwidth, $newheight);
-                imagecopyresampled($dst, $src, 0, 0, 0, 0, $newwidth, $newheight, $width, $height);
-                imagepng($dst,  $path_arr['folder'] . $path_arr['type'] . $path_arr['file']);
-
-
+                $src = imagecreatefrompng($fullPath);
                 break;
-                // Mime type not found
+            case 'image/gif':
+                $src = imagecreatefromgif($fullPath);
+                break;
             default:
-                throw new Exception("File is not an image, please use another file type.", 1);
+                throw new Exception('Unsupported image type');
         }
 
-        return;
+        imagecopyresampled($dst, $src, 0, 0, 0, 0, $newWidth, $newHeight, $originalWidth, $originalHeight);
+
+        if ($outputPath) {
+            switch ($mime) {
+                case 'image/jpeg': imagejpeg($dst, $outputPath); break;
+                case 'image/png':  imagepng($dst, $outputPath);  break;
+                case 'image/gif':  imagegif($dst, $outputPath);  break;
+            }
+        }
+
+        return true;
     }
 }
 
-function checkLocale($lang = 'en')
-{
-    if (!in_array($lang, ['en', 'fr'])) {
-        App::setLocale('en');
-    } else {
+/*
+|--------------------------------------------------------------------------
+| Locale Helper
+|--------------------------------------------------------------------------
+*/
+if (!function_exists('checkLocale')) {
+    function checkLocale($lang = 'en')
+    {
+        $lang = in_array($lang, ['en', 'fr']) ? $lang : 'en';
         App::setLocale($lang);
     }
 }
 
+/*
+|--------------------------------------------------------------------------
+| External API Call Helper
+|--------------------------------------------------------------------------
+*/
 if (!function_exists('callAPI')) {
-    function callAPI($method, $url, $data, $jwtToken = "")
+    function callAPI($method, $url, $data = [], $jwtToken = '')
     {
         $curl = curl_init();
-        switch ($method) {
-            case "POST":
-                curl_setopt($curl, CURLOPT_POST, 1);
-                if ($data)
-                    curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query($data));
-                break;
-            default:
-                if ($data)
-                    $url = sprintf("%s?%s", $url, http_build_query($data));
+
+        if (strtoupper($method) === 'POST') {
+            curl_setopt($curl, CURLOPT_POST, true);
+            curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query($data));
+        } else {
+            if (!empty($data)) {
+                $url .= '?' . http_build_query($data);
+            }
         }
 
-        curl_setopt($curl, CURLOPT_URL, $url);
+        curl_setopt_array($curl, [
+            CURLOPT_URL            => $url,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_HTTPHEADER     => ['Authorization: Bearer ' . $jwtToken],
+            CURLOPT_HTTPAUTH       => CURLAUTH_BASIC
+        ]);
 
-        curl_setopt($curl, CURLOPT_HTTPHEADER, array(
-            'Authorization: Bearer ' . $jwtToken
-        ));
-
-        curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($curl, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
         $result = curl_exec($curl);
-        if (!$result) {
-            die("Connection Failure");
-        }
         curl_close($curl);
-        return json_decode($result);
+
+        return $result ? json_decode($result) : null;
     }
 }
 
+/*
+|--------------------------------------------------------------------------
+| User Preferences Helpers
+|--------------------------------------------------------------------------
+*/
 if (!function_exists('userWorkouts')) {
-    function userWorkouts($workouts_id)
+    function userWorkouts($ids)
     {
-        $data = '';
-        // $workout_ids = DB::table('user_workouts')->where('user_id', $userId)->selectRaw('GROUP_CONCAT(workout_id) as workout_ids')->value('workout_ids');
-        $workout_ids = explode(',', $workouts_id);
-        //pr($workout_ids); die;
-        $interests = DB::table('workouts')->whereIn('id', $workout_ids)->select('id', 'name')->get()->toArray();
-        if (count($interests)) {
-            foreach ($interests as $val) {
-                $data .= $val->name . ', ';
-            }
-        }
-        return rtrim($data, ', ');
+        $ids = explode(',', $ids);
+        $names = DB::table('workouts')->whereIn('id', $ids)->pluck('name')->toArray();
+        return implode(', ', $names);
     }
 }
 
 if (!function_exists('userStandouts')) {
-    function userStandouts($standouts_id)
+    function userStandouts($ids)
     {
-        $data = '';
-        //$interest_ids = DB::table('user_standouts')->where('user_id', $userId)->selectRaw('GROUP_CONCAT(standout_id) as interest_ids')->value('interest_ids');
-        $interest_ids = explode(',', $standouts_id);
-        $interests = DB::table('standouts')->whereIn('id', $interest_ids)->select('id', 'name', 'flag')->get()->toArray();
-        if (count($interests)) {
-            foreach ($interests as $val) {
-                // $val->image = url('public/uploads/interests/' . $val->flag);
-                // $val->thumb = url('public/uploads/interests/' . $val->flag);
-                $data  .= $val->name . ', ';
-            }
-        }
-        return rtrim($data, ', ');
+        $ids = explode(',', $ids);
+        $names = DB::table('standouts')->whereIn('id', $ids)->pluck('name')->toArray();
+        return implode(', ', $names);
     }
 }
 
 if (!function_exists('userInterests')) {
-    function userInterests($interests_id)
+    function userInterests($ids)
     {
-        $data = '';
-        //$interest_ids = DB::table('user_interests')->where('user_id', $userId)->selectRaw('GROUP_CONCAT(interest_id) as interest_ids')->value('interest_ids');
-        $interest_ids = explode(',', $interests_id);
-        $interests = DB::table('interests')->whereIn('id', $interest_ids)->select('id', 'name', 'image', 'thumb')->get()->toArray();
-        if (count($interests)) {
-            foreach ($interests as $val) {
-                // $val->image = url('public/uploads/interests/' . $val->image);
-                // $val->thumb = url('public/uploads/interests/' . $val->thumb);
-                $data .= $val->name . ', ';
-            }
-        }
-        return rtrim($data, ', ');
+        $ids = explode(',', $ids);
+        $names = DB::table('interests')->whereIn('id', $ids)->pluck('name')->toArray();
+        return implode(', ', $names);
     }
 }
-
-if (!function_exists('userNationality_with_interest')) {
-    function userNationality_with_interest($nationality_with_interest)
-    {
-        $data = '';
-        //$nationality_ids = DB::table('user_nationality_interested')->where('user_id', $userId)->selectRaw('GROUP_CONCAT(nationality_id) as nationality_ids')->value('nationality_ids');
-        $nationality_ids = explode(',', $nationality_with_interest);
-        $interests = DB::table('nationalities')->whereIn('id', $nationality_ids)->select('id', 'name')->get()->toArray();
-        if (count($interests)) {
-            foreach ($interests as $val) {
-                //$val->image = url('public/uploads/interests/'.$val->flag);
-                //$val->thumb = url('public/uploads/interests/'.$val->flag);
-                $data .= $val->name . ', ';
-            }
-        }
-        return rtrim($data, ', ');
-    }
-}
-
-/**
- * Function is used to Active user role type 1 (User)
- *
- */
-if (!function_exists('user_list')) {
-    function user_list($type=null)
-    {
-        $data = DB::table('users')
-        ->where('notification_status', 1)
-        ->where('status', 1)
-        ->where('role_id', 1)
-		->where('full_name', "!=", '')
-		->selectRaw('CONCAT(UPPER(SUBSTRING(full_name,1,1)),UPPER(SUBSTRING(full_name,2))) as full_name,id')
-		->orderBy('full_name','asc')
-        //->select('id', 'full_name')
-        ->pluck('full_name', 'id')->toArray();
-        //->get();
-        return $data;
-
-    }
-}
-
-
-if (!function_exists('permissions_list')) {
-    function permissions_list($type=null)
-    {
-        $res = [];
-        $data = DB::table('permissions')
-                 ->select('group_name', DB::raw('count(*) as total'))
-                 ->groupBy('group_name')
-                 ->get();
-        foreach($data as $value){
-            if($value->total > 1){
-                $data1 = DB::table('permissions')
-                ->where('group_name',$value->group_name)
-                ->pluck('name', 'id')->toArray();
-                $val = $data1;
-            }else{
-                $data1 = DB::table('permissions')
-                ->where('group_name',$value->group_name)
-                ->pluck('name', 'id')->toArray();
-                $val = $data1;
-            }
-            $res[$value->group_name] = $val;
-        }
-        return $res;
-
-    }
-}
-
-
-
-if (!function_exists('get_notification_count')) {
-    function get_notification_count($userId=0)
-    {
-        $res = [];
-        $data = DB::table('user_notifications')
-                 ->select(DB::raw('count(*) as total'))
-				 ->where('status',0)
-				 ->where('user_id',$userId)
-                 ->groupBy('user_id')
-                 ->first();
-       if(isset($data->total)){
-		   return $data->total;
-	   }else{
-		   return 0;
-	   }
-
-
-    }
-}
-
-
-
