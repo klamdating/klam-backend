@@ -1,50 +1,56 @@
-<?php 
-namespace App\Models; 
+<?php
+
+namespace App\Models;
+
 use Eloquent;
+use Illuminate\Support\Facades\Session;
 
 /**
  * Cms Model
  */
-class Cms extends Eloquent   {
-	
-	/**
-	 * The database table used by the model.
-	 *
-	 * @var string
-	 */
-	 
-	protected $table = 'cms_pages';
+class Cms extends Eloquent
+{
+    /**
+     * The database table used by the model.
+     *
+     * @var string
+     */
+    protected $table = 'cms_pages';
 
-	/**
-	* hasMany  function for bind CmsDescription and get result acoording language
-	*
-	* @param null
-	* 
-	* @return query
-	*/
-	
-	public function accordingLanguage() {
-		$currentLanguageId	=	Session::get('currentLanguageId');
-        return $this->hasOne('CmsDescription','foreign_key')->select('source_col_description','foreign_key')->where('language_id' , $currentLanguageId)->where('source_col_name','body');
-		
+    /**
+     * hasOne function for binding CmsDescription and get result according to language
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function accordingLanguage()
+    {
+        $currentLanguageId = Session::get('currentLanguageId');
+
+        return $this->hasOne('CmsDescription', 'foreign_key')
+            ->select('source_col_description', 'foreign_key')
+            ->where('language_id', $currentLanguageId)
+            ->where('source_col_name', 'body');
     }
-	
-	/**
-	 * function for find result from database 
-	 *
-	 * @param $slug
-	 * @param $fields as fields which need to select
-	 * 
-	 * @return array
-	 */	
-	public static function getResult($slug='',$fields = array()){		
-		$result		=	 Cms::with('accordingLanguage')
-							->select($fields)
-							->where('slug',$slug)
-							->get()->first()
-							->toArray();
-		
-		return $result;
-	}
-	
+
+    /**
+     * Function to find result from database
+     *
+     * @param string $slug
+     * @param array  $fields Fields which need to select
+     *
+     * @return array|null
+     */
+    public static function getResult($slug = '', $fields = [])
+    {
+        $result = Cms::with('accordingLanguage')
+            ->select($fields)
+            ->where('slug', $slug)
+            ->first();
+
+        if ($result) {
+            return $result->toArray();
+        }
+
+        return null;
+    }
 }
