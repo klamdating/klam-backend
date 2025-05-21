@@ -64,7 +64,7 @@
                             <div class="form-group {{ $errors->has('description') ? 'has-error' : '' }}">
                                 <label for="description">Description <span class="text-danger">*</span></label>
 {{ Form::text('description', old('description'),
-['class' => 'form-control', 'maxlength' => 150, 
+['class' => 'form-control', 'maxlength' => 150,
 'placeholder' => 'Description', 'required']) }}
                                 @error('description')
                                     <span class="help-block">{{ $message }}</span>
