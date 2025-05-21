@@ -64,8 +64,7 @@ $subscription_plan_id = $searchVariable['subscription_plan_id'] ?? '';
                                     'sortBy' => $sortBy,
                                     'order' => $order
                                 ]) }}"
-                                class="btn btn-primary"
-                            >
+                                class="btn btn-primary">
                                 Download CSV
                             </a>
                             @endcan
