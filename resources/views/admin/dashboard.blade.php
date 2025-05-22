@@ -1,9 +1,6 @@
 @extends('admin.layouts.default_layout')
 @section('content')
 <div class="header">
-    <h1 class="page-header">
-
-    </h1>
     <ol class="breadcrumb">
         <li class="active">Dashboard</li>
     </ol>
@@ -15,19 +12,23 @@
         <div class="col-xs-12">
             <div class="panel panel-default">
                 <div class="panel-body">
-                    {{ Form::open(['role' => 'form', 'route' => 'admin.dashboard', 'class' => 'form-inline', 'method' => 'get','onSubmit'=>'return checkDate();']) }}
+   {{ Form::open(['role' => 'form', 'route' => 'admin.dashboard',
+'class' => 'form-inline', 'method' => 'get','onSubmit'=>'return checkDate();']) }}
                     {{ Form::hidden('display') }}
                     <div class="form-group">
-                        {{ Form::text('from', isset($searchData['from']) ? $searchData['from'] : '', ['id' => 'from', 'class' => 'form-control datepicker', 'placeholder' => 'From Date']) }}
+{{ Form::text('from', isset($searchData['from']) ? $searchData['from'] : '',
+['id' => 'from', 'class' => 'form-control datepicker', 'placeholder' => 'From Date']) }}
                     </div>
                     <div class="form-group">
-                        {{ Form::text('to', isset($searchData['to']) ? $searchData['to'] : '', ['id' => 'to', 'class' => 'form-control datepicker', 'placeholder' => 'To Date']) }}
+{{ Form::text('to', isset($searchData['to']) ? $searchData['to'] : '',
+['id' => 'to', 'class' => 'form-control datepicker', 'placeholder' => 'To Date']) }}
                     </div>
                     @error('to')
                         <div class="text-danger">{{ $message }}</div>
                     @enderror
                     <button type="submit" class="btn btn-primary">{{ trans('Search') }}</button>
-                    <a href="{{ Route('admin.dashboard') }}" class="btn btn-primary" style="margin:0;"><i class='fa fa-refresh '></i> {{ trans('Reset') }}</a>
+    <a href="{{ Route('admin.dashboard') }}" class="btn btn-primary" style="margin:0;">
+        <i class='fa fa-refresh '></i> {{ trans('Reset') }}</a>
                     {{ Form::close() }}
 
                 </div>
@@ -41,7 +42,8 @@
 		{{-- Total Number of Sub Admin  --}}
         <div class="col-md-4 col-sm-12 col-xs-12">
             <div class="board">
-            <a href="{{Route('admin.listSubadmin')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>&to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>">
+<a href="{{Route('admin.listSubadmin')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>
+    &to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>">
                    
                 <div class="panel panel-primary">
                     <div class="number">
@@ -60,7 +62,8 @@
         {{-- Total Number of Users --}}
         <div class="col-md-4 col-sm-12 col-xs-12">
             <div class="board">
-            <a href="{{Route('admin.listUsers')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>&to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>">
+    <a href="{{Route('admin.listUsers')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>
+&to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>">
                   
                 <div class="panel panel-primary">
                     <div class="number">
@@ -79,7 +82,8 @@
         {{-- Total Number of Paid user  --}}
         <div class="col-md-4 col-sm-12 col-xs-12">
             <div class="board">
-            <a href="{{Route('admin.listUsers')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>&to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>&subscription_type=1">
+    <a href="{{Route('admin.listUsers')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>
+&to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>&subscription_type=1">
              
                 <div class="panel panel-primary">
                     <div class="number">
@@ -98,7 +102,8 @@
         {{-- Total Number of Un-Paid user  --}}
         <div class="col-md-4 col-sm-12 col-xs-12">
             <div class="board">
-            <a href="{{Route('admin.listUsers')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>&to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>&subscription_type=0">
+     <a href="{{Route('admin.listUsers')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>
+    &to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>&subscription_type=0">
                 <div class="panel panel-primary">
                     <div class="number">
                         <h3>
@@ -118,7 +123,8 @@
         {{-- Total Number of Active Users  --}}
         <div class="col-md-4 col-sm-12 col-xs-12">
             <div class="board">
-            <a href="{{Route('admin.listUsers')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>&to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>&status=1">
+ <a href="{{Route('admin.listUsers')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>
+    &to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>&status=1">
                   
                 <div class="panel panel-primary">
                     <div class="number">
@@ -137,7 +143,8 @@
         {{-- Total Number of Inactive Users --}}
         <div class="col-md-4 col-sm-12 col-xs-12">
             <div class="board">
-            <a href="{{Route('admin.listUsers')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>&to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>&status=0">
+    <a href="{{Route('admin.listUsers')}}?from=<?php if(isset($_GET['from'])) echo $_GET['from']; ?>
+    &to=<?php if(isset($_GET['to'])) echo $_GET['to']; ?>&status=0">
                   
                 <div class="panel panel-primary">
                     <div class="number">

@@ -2,9 +2,6 @@
 @section('content')
 <script type="text/javascript" src="https://cdn.ckeditor.com/4.4.7/full/ckeditor.js"></script>
 <div class="header">
-    <h1 class="page-header">
-
-    </h1>
     <ol class="breadcrumb">
         <li><a href="{{ Route('admin.dashboard') }}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
         <li class="active">Edit CMS </li>
@@ -27,7 +24,7 @@
                         <div class="col-md-6">
                             <div class="form-group  <?php echo ($errors->first('name')) ? 'has-error' : ''; ?>">
                                 <label for="name">Page Name <span class="red_lab">*</span></label>
-                                {{ Form::text('name',null,['class' => 'form-control', 'placeholder' => "Page Name",'required' => "required",'readonly'=>true]) }}
+{{ Form::text('name',null,['class' => 'form-control', 'placeholder' => "Page Name",'required' => "required",'readonly'=>true]) }}
                                 <div class="error-message help-inline text-danger">
                                     <?php echo $errors->first('name'); ?>
                                 </div>
@@ -36,7 +33,8 @@
                         <div class="col-md-6">
                             <div class="form-group  <?php echo ($errors->first('title')) ? 'has-error' : ''; ?>">
                                 <label for="title">Page title <span class="red_lab">*</span></label>
-                                {{ Form::text('title',null,['class' => 'form-control', 'placeholder' => "Page title",'required' => "required"]) }}
+{{ Form::text('title',null,['class' => 'form-control',
+'placeholder' => "Page title",'required' => "required"]) }}
                                 <div class="error-message help-inline  text-danger">
                                     <?php echo $errors->first('title'); ?>
                                 </div>
@@ -48,7 +46,8 @@
                         <div class="col-md-6">
                             <div class="form-group  <?php echo ($errors->first('meta_title')) ? 'has-error' : ''; ?>">
                                 <label for="meta_title">Meta title <span class="red_lab">*</span></label>
-                                {{ Form::text('meta_title',null,['class' => 'form-control', 'placeholder' => "Meta title",'required' => "required"]) }}
+{{ Form::text('meta_title',null,['class' => 'form-control',
+'placeholder' => "Meta title",'required' => "required"]) }}
                                 <div class="error-message help-inline text-danger">
                                     <?php echo $errors->first('meta_title'); ?>
                                 </div>
@@ -57,7 +56,8 @@
                         <div class="col-md-6">
                             <div class="form-group  <?php echo ($errors->first('meta_description')) ? 'has-error' : ''; ?>">
                                 <label for="meta_description">Meta Description <span class="red_lab">*</span></label>
-                                {{ Form::text('meta_description',null,['class' => 'form-control', 'placeholder' => "Meta Description",'required' => "required"]) }}
+ {{ Form::text('meta_description',null,['class' => 'form-control',
+'placeholder' => "Meta Description",'required' => "required"]) }}
                                 <div class="error-message help-inline text-danger">
                                     <?php echo $errors->first('meta_description'); ?>
                                 </div>
@@ -69,7 +69,8 @@
                         <div class="col-md-6">
                             <div class="form-group  <?php echo ($errors->first('meta_keywords')) ? 'has-error' : ''; ?>">
                                 <label for="meta_keywords">Meta Keywords <span class="red_lab">*</span></label>
-                                {{ Form::text('meta_keywords',null,['class' => 'form-control', 'placeholder' => "Meta Keywords",'required' => "required"]) }}
+{{ Form::text('meta_keywords',null,['class' => 'form-control',
+'placeholder' => "Meta Keywords",'required' => "required"]) }}
                                 <div class="error-message help-inline text-danger">
                                     <?php echo $errors->first('meta_keywords'); ?>
                                 </div>
@@ -81,12 +82,8 @@
                         <div class="col-sm-12">
                             <div class="form-group <?php echo ($errors->first('body')) ? 'has-error' : ''; ?>">
                                 <label for="body">CMS Body <span class="red_lab"> *</span></label>
-                                {{ Form::textarea("body",null, ['class' => 'form-control','id' => 'body','required' => "required"]) }}
-                                <!-- @if ($errors->has('body'))
-                                <span class="invalid-feedback" role="alert">
-                                    <strong>{{ $errors->first('body') }}</strong>
-                                </span>
-                                @endif -->
+{{ Form::textarea("body",null, ['class' => 'form-control','id' => 'body','required' => "required"]) }}
+                               
                                 <div class="error-message help-inline text-danger">
                                     <?php echo $errors->first('body'); ?>
                                 </div>
@@ -201,7 +198,6 @@
             constant();
         });
     });
-    /* this function used for  insert contant, when we click on  insert variable button */
     function InsertHTML() {
         var strUser = $("#constants").val();
         console.log(strUser);
