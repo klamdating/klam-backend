@@ -5,7 +5,8 @@
   <ol class="breadcrumb">
   	<li><a href="{{ Route('admin.dashboard') }}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
       <li class="active"><a href="{{ route('dropdown_index',['name'=>$type]) }}" >
-		{{ ucwords(str_replace("_"," ",$type)) }} </a></li>
+		{{ ucwords(str_replace("_"," ",$type)) }} </a>
+	</li>
       <li class="active">{{ trans("Edit") }}</li>
     </ol>
 </div>
