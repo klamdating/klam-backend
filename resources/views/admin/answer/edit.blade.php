@@ -37,7 +37,7 @@
                                 <select name="vibe_question_id" class="form-control">
                                     <option value="">Select Question</option>
                                     @foreach ($questions as $question)
-<option value="{{$question->id}}" 
+<option value="{{$question->id}}"
 {{ old('vibe_question_id', $data->vibe_question_id ?? '') == $question->id ? 'selected' : '' }}>
 {{ \Illuminate\Support\Str::limit($question->question_text ?? '', 50, '...') }}</option>
                                     @endforeach
