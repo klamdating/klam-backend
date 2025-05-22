@@ -1,9 +1,6 @@
 @extends('admin.layouts.default_layout')
 @section('content')
 <div class="header">
-    <h1 class="page-header">
-
-    </h1>
     <ol class="breadcrumb">
         <li><a href="{{ Route('admin.dashboard') }}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
         <li class="active">Answer</li>
@@ -62,7 +59,7 @@
                 </div>
                 <div class="panel-body">
                     <div class="table-responsive">
-                        <table class="table table-striped table-bordered table-hover">
+                        <table class="table table-striped table-bordered table-hover" aria-describedby="mydesc">
                             <tbody>
                                 <tr>
                                     <th>
@@ -166,12 +163,14 @@
 
 <td>
     @can('ANSWER_EDIT')
-    <a title="{{ trans('Edit') }}" href="{{ URL::to('admin/answer-list/edit/' . $record->id) }}" class="btn btn-primary">
+    <a title="{{ trans('Edit') }}" href="{{ URL::to('admin/answer-list/edit/' . $record->id) }}" 
+    class="btn btn-primary">
         <i class="fa fa-pencil"></i>
     </a>
     @endcan
     @can('ANSWER_LIST')
-    <a title="{{ trans('View') }}" href="{{ URL::to('admin/answer-list/view/' . $record->id) }}" class="btn btn-primary">
+    <a title="{{ trans('View') }}" href="{{ URL::to('admin/answer-list/view/' . $record->id) }}"
+     class="btn btn-primary">
         <i class="fa fa-eye"></i>
     </a>
     @endcan
