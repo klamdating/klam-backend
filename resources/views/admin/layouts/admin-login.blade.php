@@ -27,20 +27,11 @@
 	    <!-- FontAwesome Styles-->
 
 	    <link href="{{ asset('public/assets/css/font-awesome.css') }}" rel="stylesheet" />
-
-	    <!-- Morris Chart Styles-->
-
-	    <!--<link href="{{ asset('assets/js/morris/morris-0.4.3.min.css') }}" rel="stylesheet" />-->
-
-	    <!-- Custom Styles-->
-
 	    <link href="{{ asset('public/assets/css/custom-styles.css') }}" rel="stylesheet" />
 
 	    <!-- Google Fonts-->
 
 	    <link href='https://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css' />
-
-	    <!--<link rel="stylesheet" href="{{ asset('assets/js/Lightweight-Chart/cssCharts.css') }}">-->
 
 
 

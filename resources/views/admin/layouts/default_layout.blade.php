@@ -57,9 +57,6 @@
 
     <!-- Metis Menu Js -->
     <script src="{{ asset('public/assets/js/jquery.metisMenu.js') }}"></script>
-    <!-- Morris Chart Js -->
-    <!-- <script src="{{ asset('public/assets/js/morris/raphael-2.1.0.min.js') }}"></script>
-    <script src="{{ asset('public/assets/js/morris/morris.js') }}"></script> -->
 
 
 	<script src="{{ asset('public/assets/js/easypiechart.js') }}"></script>
@@ -69,13 +66,6 @@
 
     <!-- Custom Js -->
     <script src="{{ asset('public/assets/js/custom-scripts.js') }}"></script>
-
-
-    <!-- Chart Js -->
-    <!--
-    <script type="text/javascript" src="{{ asset('public/assets/js/chart.min.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('public/assets/js/chartjs.js') }}"></script>
-    -->
 
 <script src="{{ asset ('public/assets/js/bootstrap-datepicker.js') }}"></script>
 	<link href="{{ asset('public/assets/css/bootstrap-datepicker.css') }}" rel="stylesheet">
