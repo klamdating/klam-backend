@@ -1,13 +1,6 @@
 @extends('admin.layouts.default_layout')
 @section('content')
-
-
-
-
 <div class="header">
-    <h1 class="page-header">
-
-    </h1>
     <ol class="breadcrumb">
         <li><a href="{{URL::to('admin/dashboard')}}">Home</a></li>
         <li><a href="{{route('admin.listSubadmin')}}">Sub-Admin</a></li>
@@ -28,13 +21,15 @@
                     </div>
                 </div>
                 <div class="panel-body">
-                    {{ Form::model($data,['role' =>'form','url'=>'admin/sub-admin/updateUser/'.$data->id,'enctype' => 'multipart/form-data', 'id'=>'subAdminForm']) }}
+                    {{ Form::model($data,['role' =>'form','url'=>'admin/sub-admin/updateUser/'.$data->id,
+                        'enctype' => 'multipart/form-data', 'id'=>'subAdminForm']) }}
 
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="first_name">First Name <span class="red_lab"> *</span></label>
-                                {{ Form::text('first_name',$data->first_name,['class' => 'form-control', 'placeholder' => "First Name",'required'=>'required']) }}
+                                {{ Form::text('first_name',$data->first_name,['class' => 'form-control',
+                                     'placeholder' => "First Name",'required'=>'required']) }}
                                 @if ($errors->has('first_name'))
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $errors->first('first_name') }}</strong>
@@ -45,7 +40,8 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="last_name">Last Name <span class="red_lab"> *</span></label>
-                                {{ Form::text('last_name',$data->last_name,['class' => 'form-control', 'placeholder' => "Last Name",'required'=>'required']) }}
+                                {{ Form::text('last_name',$data->last_name,['class' => 'form-control',
+                                     'placeholder' => "Last Name",'required'=>'required']) }}
                                 @if ($errors->has('last_name'))
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $errors->first('last_name') }}</strong>
@@ -58,7 +54,8 @@
                         <div class="col-md-6">
                             <div class="form-group clearValidation">
                                 <label for="email">Email <span class="red_lab"> *</span></label>
-                                {{ Form::email('email',$data->email,['class' => 'form-control ', 'placeholder' => "Enter email Id",'required'=>'required']) }}
+                                {{ Form::email('email',$data->email,['class' => 'form-control ',
+                                     'placeholder' => "Enter email Id",'required'=>'required']) }}
                                 @if ($errors->has('email'))
                                 <span class="invalid-feedback" role="alert">
                                     <strong>{{ $errors->first('email') }}</strong>
@@ -78,7 +75,8 @@
                                     </div>
                                    
                                     <div class="col-xs-5">
-                                        {{ Form::text('phone_number',@$temp[1],['class' => 'form-control clearValidation', 'placeholder' => "Phone Number",'required'=>'required']) }}
+                                        {{ Form::text('phone_number',@$temp[1],['class' => 'form-control clearValidation',
+                                             'placeholder' => "Phone Number",'required'=>'required']) }}
                                     </div>
                                 </div>
                                 @if ($errors->has('phone_number'))
@@ -93,7 +91,8 @@
 						<div class="row">
 							<div class="col-md-6">
 								<div class="form-group third_party_select">
-									<label for="phone">Permissions list <span style="color:#5f8bc2;font-weight:bold;">(Click on module name to select entire module) </span> </label>
+									<label for="phone">Permissions list <span style="color:#5f8bc2;font-weight:bold;">
+                                        (Click on module name to select entire module) </span> </label>
 									@php $permissions_list = permissions_list();
 									@endphp
 
@@ -114,7 +113,8 @@
                             <div class="form-group">
 
                                 <button type="submit" class="btn btn-primary">Submit</button>
-                                <a href="{{route('admin.listSubadmin')}}" class="btn btn-default"><i class="icon-refresh"></i> {{ trans("Cancel") }}</a>
+                                <a href="{{route('admin.listSubadmin')}}" class="btn btn-default">
+                                    <i class="icon-refresh"></i> {{ trans("Cancel") }}</a>
                             </div>
                         </div>
                     </div>
@@ -125,7 +125,8 @@
     </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/js/bootstrap-multiselect.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/css/bootstrap-multiselect.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/0.9.13/css/bootstrap-multiselect.css">
 <script type="text/javascript">
     $(document).ready(function() {
    
@@ -138,27 +139,12 @@
  
     });
 
-    // $('optgroup').each(function() {
-    //   var label = $(this).attr('label');
-    //   var checkbox = $('<input type="checkbox" class="selectAll" value="" data-label="' + label + '"> Select All');
-    //   $(this).before(checkbox);
-
-    //   checkbox.on('change', function() {
-    //     var isChecked = $(this).prop('checked');
-    //     $(this).siblings('select').find('option').prop('selected', isChecked).trigger('change');
-    //   });
-    // });
-    // Add "Select All" checkboxes for each optgroup label
-  
-
-   
-       // $('#mySelect').multiselect();
     });
 </script>
 <script>
-	$(function() {	
+	$(function() {
 			// Form Validation
-			$("#subAdminForm").validate({		
+			$("#subAdminForm").validate({
 				rules:{
 					first_name:{
 						required: true,
@@ -186,10 +172,13 @@
 					},
 				},
 				messages: {
-					first_name: {minlength:"Please enter first name (minimum 2 characters and maximum 30 characters).",maxlength:"Please enter first name (minimum 2 characters and maximum 30 characters)."},
-					last_name: {minlength:"Please enter first name (minimum 2 characters and maximum 30 characters).",maxlength:"Please enter first name (minimum 2 characters and maximum 30 characters)."},
+					first_name: {minlength:"Please enter first name (minimum 2 characters and maximum 30 characters).",
+                        maxlength:"Please enter first name (minimum 2 characters and maximum 30 characters)."},
+					last_name: {minlength:"Please enter first name (minimum 2 characters and maximum 30 characters).",
+                        maxlength:"Please enter first name (minimum 2 characters and maximum 30 characters)."},
 					//email: "Please enter a valid email.",
-					phone_number:{minlength: "Please enter phone number (minimum 6 digits and maximum 12 digits).",maxlength: "Please enter phone number (minimum 6 digits and maximum 12 digits)."},
+					phone_number:{minlength: "Please enter phone number (minimum 6 digits and maximum 12 digits).",
+                        maxlength: "Please enter phone number (minimum 6 digits and maximum 12 digits)."},
 					},
 				errorClass: "help-inline",
 				errorElement: "span",
@@ -200,11 +189,7 @@
 				unhighlight: function(element, errorClass, validClass) {
 					$(element).parents('.form-group').removeClass('error');
 					$(element).parents('.form-group').addClass('success');
-				},		
-				// Make sure the form is submitted to the destination defined
-				// in the "action" attribute of the form when valid
-				/*submitHandler: function(form) {
-				}*/
+				},
 				
 			});
 	});
