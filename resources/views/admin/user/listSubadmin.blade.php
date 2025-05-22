@@ -69,6 +69,7 @@ isset($searchVariable['status']) ? $searchVariable['status'] : '',
 <div class="panel-heading">
 Sub-Admin List
 </div>
+
 <div class="panel-body">
 <div class="table-responsive">
 <table class="table table-striped table-bordered table-hover" aria-describedby="mydesc">
