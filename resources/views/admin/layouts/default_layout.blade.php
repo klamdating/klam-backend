@@ -88,12 +88,15 @@
         }).on('changeDate', function(selected){
             $('#from').datepicker('setEndDate', selected.date);
         });
-        <?php if(isset($_GET['from']) && $_GET['from'] !=''){ ?>
+        <?php if(isset($_GET['from']) && $_GET['from'] !=''){
+             ?>
             $('#to').datepicker('setStartDate', <?php echo "'".$_GET['from']."'"; ?>);
-        <?php } ?>
+        <?php }
+        ?>
         <?php if(isset($_GET['to']) && $_GET['to'] !=''){ ?>
             $('#from').datepicker('setEndDate', <?php echo "'".$_GET['to']."'"; ?>);
-        <?php } ?>
+        <?php
+    } ?>
         checkDate();
     });
 
