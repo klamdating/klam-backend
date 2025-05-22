@@ -3,12 +3,10 @@
 <?php
 
 use Carbon\Carbon;
+
 ?>
 
 <div class="header">
-	<h1 class="page-header">
-
-	</h1>
 	<ol class="breadcrumb">
 		<li><a href="{{URL::to('admin/dashboard')}}">Home</a></li>
 		<li><a href="{{URL::to('admin/subscription-plans/')}}">Subscription Plans</a></li>
