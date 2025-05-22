@@ -207,8 +207,8 @@
 			'order' => ($sortBy == 'created_at' && $order == 'desc') ? 'asc' : 'desc',
 			$query_string
 			),
-			array('class' => (($sortBy == 'created_at' && $order == 'desc') 
-			? 'sorting desc' : (($sortBy == 'created_at' && $order == 'asc') 
+			array('class' => (($sortBy == 'created_at' && $order == 'desc')
+			? 'sorting desc' : (($sortBy == 'created_at' && $order == 'asc')
 			? 'sorting asc' : 'sorting')) )
 			)
 		}}
@@ -251,7 +251,7 @@ $i++;
 
 	@if($type == "drinking")
 	@can('DRINKING_EDIT')
-	<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}" 
+	<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}"
 	title="Edit" class="btn btn-primary"><i class="fa fa-edit "></i></a>
 	@endcan
 	@endif
@@ -296,7 +296,7 @@ $i++;
 
 	@if($type == "workouts")
 	@can('WORKOUT_EDIT')
-	<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}" 
+	<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}"
 	title="Edit" class="btn btn-primary"><i class="fa fa-edit "></i></a>
 	@endcan
 	@endif
@@ -304,7 +304,7 @@ $i++;
 
 	@if($type == "partner")
 	@can('PARTNER_EDIT')
-	<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}" 
+	<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}"
 	title="Edit" class="btn btn-primary"><i class="fa fa-edit "></i></a>
 	@endcan
 	@endif
@@ -318,14 +318,14 @@ $i++;
 	@endif
 	@if($type == "languages")
 	@can('LANGUAGE_EDIT')
-	<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}" 
+	<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}"
 	title="Edit" class="btn btn-primary"><i class="fa fa-edit "></i></a>
 	@endcan
 	@endif
 
 	@if($type == "ethnicitys")
 	@can('ETHNICITY_EDIT')
-	<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}" 
+	<a href="{{ url('admin/dropdown/edit/'.$value->id.'/'.$type)}}"
 	title="Edit" class="btn btn-primary"><i class="fa fa-edit "></i></a>
 	@endcan
 	@endif
@@ -351,7 +351,7 @@ $i++;
 	<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}"
 		class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
 	@else
-	<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}" 
+	<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}"
 	class=" btn btn-warning btn-small status_any_item"><span class="fa fa-ban"></span></a>
 	@endif
 
@@ -363,10 +363,10 @@ $i++;
 				@can('DRINKING_CHANGE_STATUS')
 
 				@if($value->status == 1)
-				<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}" 
+				<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}"
 				class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
 				@else
-				<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}" 
+				<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}"
 				class=" btn btn-warning btn-small status_any_item"><span class="fa fa-ban"></span></a>
 				@endif
 
@@ -392,10 +392,10 @@ $i++;
 			@can('QUESTION_CHANGE_STATUS')
 
 			@if($value->status == 1)
-			<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}" 
+			<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}"
 			class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
 			@else
-			<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}" 
+			<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}"
 			class=" btn btn-warning btn-small status_any_item"><span class="fa fa-ban"></span></a>
 			@endif
 
@@ -429,7 +429,7 @@ $i++;
 			<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}"
 				class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
 			@else
-			<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}" 
+			<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}"
 			class=" btn btn-warning btn-small status_any_item"><span class="fa fa-ban"></span></a>
 			@endif
 
@@ -459,7 +459,7 @@ $i++;
 	<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}"
 		class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
 	@else
-	<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}" 
+	<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}"
 	class=" btn btn-warning btn-small status_any_item"><span class="fa fa-ban"></span></a>
 	@endif
 
@@ -474,7 +474,7 @@ $i++;
 	<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}"
 		class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
 	@else
-	<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}" 
+	<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}"
 	class=" btn btn-warning btn-small status_any_item"><span class="fa fa-ban"></span></a>
 	@endif
 
@@ -486,7 +486,7 @@ $i++;
 	@can('GENDER_CHANGE_STATUS')
 
 	@if($value->status == 1)
-	<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}" 
+	<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}"
 	class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
 	@else
 	<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}"
@@ -500,7 +500,7 @@ $i++;
 	@can('ETHNICITY_CHANGE_STATUS')
 
 	@if($value->status == 1)
-	<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}" 
+	<a title="Click To Deactive Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/2')}}"
 	class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
 	@else
 	<a title="Click To Active Status" href="{{url('admin/dropdown/status/'.$value->id.'/'.$type.'/1')}}"
@@ -523,7 +523,7 @@ $i++;
 						</table>
 						<div class="box-footer clearfix">
                                     @include('pagination.default', ['paginator' => $result])
-                        </div> 
+                        </div>
 					</div>
 				</div><!-- /.panel-body -->
 			</div><!-- /.panel panel-default -->
