@@ -132,27 +132,28 @@ padding-right: 40px !important;
 </tr>
 <tr>
 <th>Verified / Subscription Status</th>
-<td><?php  if($data->is_verified)
+<td><?php  if ($data->is_verified)
+
 { echo "Verified/Subscribed"; } else { echo "Not Verified /Un-Subscribed"; } ?></td>
 </tr>
 <tr>
 <th>Subscription Plan</th>
-<td><?php  if($data->is_verified)
+<td><?php  if ($data->is_verified)
 { echo $data->subscription_plan_name; } else { echo "N/A"; } ?></td>
 </tr>
 <tr>
 <th>Subscription Plan Expiry Date</th>
-<td><?php  if($data->is_verified)
+<td><?php  if ($data->is_verified)
 { echo date("Y-m-d",strtotime($data->expire_date)); } else { echo "N/A"; } ?></td>
 </tr>
 <tr>
 <th>Subscription Description</th>
-<td><?php  if($data->is_verified)
+<td><?php  if ($data->is_verified)
 { echo $data->subscription_plan_desc; } else { echo "N/A"; } ?></td>
 </tr>
 <tr>
 <th>Notification Receiving</th>
-<td><?php  if($data->notification_status) { echo "Yes"; } else { echo "No"; } ?></td>
+<td><?php  if ($data->notification_status) { echo "Yes"; } else { echo "No"; } ?></td>
 </tr>
 <tr>
 <th>Profile Image</th>
