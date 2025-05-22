@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-    <html>
+    <html lang="en">
     <head>
 	    <meta charset="utf-8" />
 	    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,7 +23,6 @@
 	    <link href="{{ asset('public/assets/css/custom-styles.css') }}?id=<?php echo rand();  ?>" rel="stylesheet" />
 	    <!-- Google Fonts-->
 	    <link href='http://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css' />
-	    <!--<link rel="stylesheet" href="{{ asset('public/assets/js/Lightweight-Chart/cssCharts.css') }}"> -->
 
 		<script src="{{ asset('public/assets/js/jquery-3.7.1.min.js') }}"></script>
 		<script src="{{ asset('public/assets/js/jquery-migrate.min.js') }}"></script>

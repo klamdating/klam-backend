@@ -84,7 +84,7 @@
                 </div>
                 <div class="panel-body">
                     <div class="table-responsive">
-                        <table class="table table-striped table-bordered table-hover">
+                        <table class="table table-striped table-bordered table-hover" aria-describedby="mydesc">
                             <tr>
                                 <th>S.No.</th>
                                 <th>

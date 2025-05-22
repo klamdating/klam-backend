@@ -24,7 +24,7 @@ use Carbon\Carbon;
 
 				<div class="panel-body">
 					<div class="table-responsive">
-						<table class="table table-striped table-bordered table-hover">
+						<table class="table table-striped table-bordered table-hover" aria-describedby="mydesc">
 							<thead>
 								<tr style="background-color:#f5eceb; color:white;">
 <th class="" colspan="2" style="color:white;font-size:14px;">Subscription Plan Information</th>
