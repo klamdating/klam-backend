@@ -166,7 +166,7 @@ $searchVariable['from'] : ''), ['id' => 'from', 'class' => 'form-control datepic
 									<a title="Click To Deactive Status" href="{{url('admin/dropdown/interestStatus/'.$value->id.'/2')}}"
 									 class=" btn btn-success btn-small status_any_item"><span class="fa fa-check"></span> </a>
 									@else
-<a title="Click To Active Status" href="{{url('admin/dropdown/interestStatus/'.$value->id.'/1')}}" 
+<a title="Click To Active Status" href="{{url('admin/dropdown/interestStatus/'.$value->id.'/1')}}"
 class=" btn btn-warning btn-small status_any_item"><span class="fa fa-ban"></span></a>
 									@endif
 									@endcan
