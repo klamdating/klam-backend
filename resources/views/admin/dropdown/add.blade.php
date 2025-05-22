@@ -36,7 +36,7 @@
 
 					<div class="box-footer">
 						<button type="submit" class="btn btn-primary">Submit</button>
-						<a href="{{ url('/admin/dropdown/index/'.$type) }}" 
+						<a href="{{ url('/admin/dropdown/index/'.$type) }}"
 						class="btn btn-default">{{ trans("Cancel") }}</a>
 					</div>
 				</div>
@@ -47,10 +47,10 @@
 </section>
 <?php $constant = ''; ?>
 
-<script>		
-	$(function() {	
+<script>
+	$(function() {
 		// Form Validation
-		window.formReference = $("#dropDownForm").validate({			
+		window.formReference = $("#dropDownForm").validate({
 			rules:{
 				name:{
 					required: true,
@@ -71,7 +71,7 @@
 			unhighlight: function(element, errorClass, validClass) {
 				$(element).parents('.form-group').removeClass('error');
 				$(element).parents('.form-group').addClass('success');
-			},		
+			},
 		});
 	});
 </script>
