@@ -19,12 +19,14 @@
 
 
                 <div class="panel-body">
-                    {!! Form::model($result,['role' => 'form','url' => 'admin/cms-manager/edit-cms/'.$result->id,'id'=>'cmsForm']) !!}
+{!! Form::model($result,['role' => 'form',
+    'url' => 'admin/cms-manager/edit-cms/'.$result->id,'id'=>'cmsForm']) !!}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group  <?php echo ($errors->first('name')) ? 'has-error' : ''; ?>">
                                 <label for="name">Page Name <span class="red_lab">*</span></label>
-{{ Form::text('name',null,['class' => 'form-control', 'placeholder' => "Page Name",'required' => "required",'readonly'=>true]) }}
+{{ Form::text('name',null,['class' => 'form-control',
+     'placeholder' => "Page Name",'required' => "required",'readonly'=>true]) }}
                                 <div class="error-message help-inline text-danger">
                                     <?php echo $errors->first('name'); ?>
                                 </div>
@@ -44,8 +46,8 @@
 
                     <div class="row">
                         <div class="col-md-6">
-                            <div class="form-group  <?php echo ($errors->first('meta_title')) ? 'has-error' : ''; ?>">
-                                <label for="meta_title">Meta title <span class="red_lab">*</span></label>
+     <div class="form-group  <?php echo ($errors->first('meta_title')) ? 'has-error' : ''; ?>">
+    <label for="meta_title">Meta title <span class="red_lab">*</span></label>
 {{ Form::text('meta_title',null,['class' => 'form-control',
 'placeholder' => "Meta title",'required' => "required"]) }}
                                 <div class="error-message help-inline text-danger">
@@ -54,7 +56,7 @@
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div class="form-group  <?php echo ($errors->first('meta_description')) ? 'has-error' : ''; ?>">
+ <div class="form-group  <?php echo ($errors->first('meta_description')) ? 'has-error' : ''; ?>">
                                 <label for="meta_description">Meta Description <span class="red_lab">*</span></label>
  {{ Form::text('meta_description',null,['class' => 'form-control',
 'placeholder' => "Meta Description",'required' => "required"]) }}
@@ -67,7 +69,7 @@
 
                     <div class="row">
                         <div class="col-md-6">
-                            <div class="form-group  <?php echo ($errors->first('meta_keywords')) ? 'has-error' : ''; ?>">
+        <div class="form-group  <?php echo ($errors->first('meta_keywords')) ? 'has-error' : ''; ?>">
                                 <label for="meta_keywords">Meta Keywords <span class="red_lab">*</span></label>
 {{ Form::text('meta_keywords',null,['class' => 'form-control',
 'placeholder' => "Meta Keywords",'required' => "required"]) }}
