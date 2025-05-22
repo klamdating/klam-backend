@@ -249,7 +249,7 @@ href="{{Route('admin.PushNotification')}}"><i class="fa fa-bell"></i>Notificatio
         <ul class="nav nav-second-level collapse" id="notification_ul">
           @can('NOTIFICATION_SEND')
           <li>
-            <a href="{{Route('admin.PushNotification')}}" 
+            <a href="{{Route('admin.PushNotification')}}"
             class="{{ ($segment2=='push-notification') ? 'active-menu' : '' }}">
               Send Notification
             </a>
