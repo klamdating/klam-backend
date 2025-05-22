@@ -1,9 +1,6 @@
 @extends('admin.layouts.default_layout')
 @section('content')
 <div class="header">
-<h1 class="page-header">
-<!-- <small>Welcome John Doe</small> -->
-</h1>
 <ol class="breadcrumb">
 <li><a href="{{URL::to('admin/dashboard')}}">Home</a></li>
 <li><a href="{{route('admin.Nationalitylist')}}">Nationality List</a></li>
@@ -24,7 +21,8 @@
 </div>
 </div>
 <div class="panel-body">
-{{ Form::model($data,['role' =>'form','url'=>'admin/nationality-list/update/'.$data->id,'enctype' => 'multipart/form-data','id'=>'nationalityForm']) }}
+{{ Form::model($data,['role' =>'form','url'=>'admin/nationality-list/update/'.$data->id,
+    'enctype' => 'multipart/form-data','id'=>'nationalityForm']) }}
 <div class="row">
 <div class="col-md-6 offset-md-6">
 <div class="form-group clearValidation">
@@ -74,7 +72,8 @@
 <div class="col-md-12">
 <div class="form-group">
 <button type="submit" class="btn btn-primary">Submit</button>
-<a href="{{ route('admin.Nationalitylist')}}" class="btn btn-default"><i class="icon-refresh"></i> {{ trans("Cancel") }}</a>
+<a href="{{ route('admin.Nationalitylist')}}" class="btn btn-default">
+    <i class="icon-refresh"></i> {{ trans("Cancel") }}</a>
 </div>
 </div>
 </div>
