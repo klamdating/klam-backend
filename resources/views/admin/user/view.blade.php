@@ -139,20 +139,20 @@ padding-right: 40px !important;
 <tr>
 <th>Subscription Plan</th>
 <td><?php  if ($data->is_verified) {
-     echo $data->subscription_plan_name; 
-     } else { echo "N/A"; } ?></td>
+     echo $data->subscription_plan_name;
+     } else { echo "N/A";  } ?></td>
 </tr>
 <tr>
 <th>Subscription Plan Expiry Date</th>
 <td><?php  if ($data->is_verified) {
-     echo date("Y-m-d",strtotime($data->expire_date)); 
-     } else { echo "N/A"; } ?></td>
+     echo date("Y-m-d",strtotime($data->expire_date));
+     } else { echo "N/A";  } ?></td>
 </tr>
 <tr>
 <th>Subscription Description</th>
 <td><?php  if ($data->is_verified) {
-     echo $data->subscription_plan_desc; 
-     } else { echo "N/A"; } ?></td>
+     echo $data->subscription_plan_desc;
+     } else { echo "N/A";  } ?></td>
 </tr>
 <tr>
 <th>Notification Receiving</th>
