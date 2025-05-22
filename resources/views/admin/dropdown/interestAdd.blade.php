@@ -16,7 +16,8 @@
 						<div class="title"> Add {{ ucwords('interest') }}</div>
 					</div>
 				</div>
-{!! Form::open(['role' => 'form','class' => 'form-horizontal','enctype' => 'multipart/form-data', 'id'=>'interestForm']) !!}
+{!! Form::open(['role' => 'form','class' => 'form-horizontal',
+	'enctype' => 'multipart/form-data', 'id'=>'interestForm']) !!}
 
 				<div class="panel-body">
 					<div class="row col-sm-12">
