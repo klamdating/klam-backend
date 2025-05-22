@@ -69,7 +69,7 @@
 
             <div class="content">
                 <div class="title m-b-md">
-                    <img src="{{ url('public/images/logo.png') }}">
+                    <img alt="fd" src="{{ url('public/images/logo.png') }}">
                 </div>
                 <h2> Comming Soon... </h2>
                 
