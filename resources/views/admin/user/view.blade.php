@@ -144,9 +144,7 @@ padding-right: 40px !important;
 </tr>
 <tr>
 <th>Subscription Plan Expiry Date</th>
-<td><?php  if ($data->is_verified) {
-     echo date("Y-m-d",strtotime($data->expire_date));
-     } else { echo "N/A";  } ?></td>
+<td>{{$data->plan_name}}</td>
 </tr>
 <tr>
 <th>Subscription Description</th>
