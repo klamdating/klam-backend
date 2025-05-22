@@ -26,7 +26,8 @@
                 </div>
 
                 <div class="panel-body">
-                    {{ Form::open(['role' =>'form','route'=>'admin.faq.save','enctype' => 'multipart/form-data','id' => 'FaqForm']) }}
+{{ Form::open(['role' =>'form','route'=>'admin.faq.save',
+'enctype' => 'multipart/form-data','id' => 'FaqForm']) }}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">

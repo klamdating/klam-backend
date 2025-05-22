@@ -31,7 +31,8 @@
                 </div>
 
                 <div class="panel-body">
-                    {{ Form::model($faq, ['route' => ['admin.faq.update', $faq->id], 'method' => 'POST', 'enctype' => 'multipart/form-data', 'id' => 'EditFaqForm']) }}
+                    {{ Form::model($faq, ['route' => ['admin.faq.update', $faq->id],
+    'method' => 'POST', 'enctype' => 'multipart/form-data', 'id' => 'EditFaqForm']) }}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
