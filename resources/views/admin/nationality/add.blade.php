@@ -56,7 +56,7 @@ id="imageInput" accept="image/*" required="required">
 </div>
 <div class="col-sm-4">
 <label for="exampleInputEmail1" class='image-preview'>Image preview</label>
-<img id="image-preview" class="image-preview" alt="Preview" 
+<img id="image-preview" class="image-preview" alt="Preview"
 class="img-fluid rounded-circle" width="150px" style="display: inline" >
 </div>
 </div>
@@ -65,7 +65,7 @@ class="img-fluid rounded-circle" width="150px" style="display: inline" >
 <div class="col-md-12">
 <div class="form-group">
 <button type="submit" class="btn btn-primary">Submit</button>
-<a href="{{ route('admin.Nationalitylist')}}" 
+<a href="{{ route('admin.Nationalitylist')}}"
 class="btn btn-default"><i class="icon-refresh"></i> {{ trans("Cancel") }}</a>
 </div>
 </div>
