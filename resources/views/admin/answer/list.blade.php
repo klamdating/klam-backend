@@ -163,7 +163,7 @@
 
 <td>
     @can('ANSWER_EDIT')
-    <a title="{{ trans('Edit') }}" href="{{ URL::to('admin/answer-list/edit/' . $record->id) }}" 
+    <a title="{{ trans('Edit') }}" href="{{ URL::to('admin/answer-list/edit/' . $record->id) }}"
     class="btn btn-primary">
         <i class="fa fa-pencil"></i>
     </a>
@@ -237,5 +237,4 @@
         });
     });
 </script>
-
 @stop
