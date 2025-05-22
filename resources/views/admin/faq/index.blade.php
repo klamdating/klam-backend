@@ -223,18 +223,18 @@
                                      class="btn btn-primary"><i class="fa fa-edit "></i></a>
                                     @endcan
 
-									@can('FAQ_CHANGE_STATUS')
-										@if ($value->status == 1)
-											<a title="Click To Deactivate Status" 
-                                            href="{{ URL::to('admin/faq-list/status/' . $value->id . '/0') }}"
-                                            class="btn btn-success btn-small status_any_item"><span class="fa fa-check"></span></a>
-										@else
-											<a title="Click To Activate Status"
-                                             href="{{ URL::to('admin/faq-list/status/' . $value->id . '/1') }}
-                                             " class="btn btn-warning btn-small status_any_item">
-                                             <span class="fa fa-ban"></span></a>
-										@endif
-									@endcan
+@can('FAQ_CHANGE_STATUS')
+@if ($value->status == 1)
+<a title="Click To Deactivate Status"
+href="{{ URL::to('admin/faq-list/status/' . $value->id . '/0') }}"
+class="btn btn-success btn-small status_any_item"><span class="fa fa-check"></span></a>
+@else
+<a title="Click To Activate Status"
+href="{{ URL::to('admin/faq-list/status/' . $value->id . '/1') }}
+" class="btn btn-warning btn-small status_any_item">
+<span class="fa fa-ban"></span></a>
+@endif
+@endcan
                                 </td>
 
 
