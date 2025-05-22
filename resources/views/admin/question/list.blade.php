@@ -11,14 +11,14 @@
 <div class="col-xs-12">
 <div class="panel panel-default">
 <div class="panel-body">
-{{ Form::open(['role' => 'form', 'route' => 'admin.listQuestion', 
+{{ Form::open(['role' => 'form', 'route' => 'admin.listQuestion',
 'class' => 'form-inline', 'method' => 'get','onSubmit'=>'return checkDate();']) }}
 {{ Form::hidden('display') }}
 <div class="form_row">
 <div class="form_fields ">
 <div class="form-group">
 {{ Form::text('question_text', isset($searchVariable['question_text'])
-        ? $searchVariable['question_text'] : '', ['id' => 'question_text', 
+        ? $searchVariable['question_text'] : '', ['id' => 'question_text',
         'class' => 'form-control','style'=>'width:300px;' ,'placeholder' => 'Search By Question']) }}
 </div>
 

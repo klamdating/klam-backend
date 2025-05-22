@@ -11,9 +11,6 @@
         </div>
     </div>
 	<div class="head_right">
-		<?php  $totalUnreadNotifi  = get_notification_count(1); ?>
-		<span class="head_right_user">Welcome <?php echo (auth()->user()->first_name); ?>
-         <?php echo (auth()->user()->last_name); ?></span>
 		@can('NOTIFICATION_LIST')
 		<a href="{{ url("/")}}/admin/list-notification" class="header_notofication">
         <i class="fa fa-bell-o" aria-hidden="true"></i>

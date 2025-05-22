@@ -178,7 +178,7 @@ $i++;
 
 @can('NATIONALITY_CHANGE_STATUS')
 @if($record->status == 1)
-<a title="Click To Deactive Status" 
+<a title="Click To Deactive Status"
 href="{{URL::to('admin/nationality-list/status/'.$record->id.'/0')}}"
 	class=" btn btn-success btn-small status_any_item"><span class="fa fa-check">
 
