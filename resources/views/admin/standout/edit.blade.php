@@ -57,7 +57,7 @@
 @else
 <label for="exampleInputEmail1" class="exist_image">Existing Image</label>
 <div class="old_img">
-    <img alt="fvfdv" src="{{ url("public/images/no-image.png") }}" 
+    <img alt="fvfdv" src="{{ url("public/images/no-image.png") }}"
     width="100" style="margin:5px!important">
 </div>
 @endif

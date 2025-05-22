@@ -1,11 +1,9 @@
 @extends('admin.layouts.default_layout')
 @section('content')
 <div class="header">
-	<h1 class="page-header">
-
-	</h1>
 	<ol class="breadcrumb">
-		<li><a href="{{ Route('admin.dashboard') }}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
+		<li><a href="{{ Route('admin.dashboard') }}"><i class="fa fa-dashboard"></i>
+		Dashboard</a></li>
 		<li class="active">Support</li>
 	</ol>
 </div>
@@ -14,29 +12,37 @@
 		<div class="col-xs-12">
 			<div class="panel panel-default">
 				<div class="panel-body">
-					{{ Form::open(['role' => 'form','route' => 'admin.Supportlist','class' => 'form-inline',"method"=>"get",'onSubmit'=>'return checkDate();']) }}
+					{{ Form::open(['role' => 'form','route' => 'admin.Supportlist',
+						'class' => 'form-inline',"method"=>"get",'onSubmit'=>'return checkDate();']) }}
 					{{ Form::hidden('display') }}
 					<div class="form_row">
 					<div class="form_fields ">
 					<div class="form-group">
-						{{ Form::text('name',((isset($searchVariable['name'])) ? $searchVariable['name'] : ''), ['id' => 'name', 'class' => 'form-control','placeholder'=>'Search by Name, Phone Number, Email','size'=>'30', 'style'=>'min-width: 290px;']) }}
+						{{ Form::text('name',((isset($searchVariable['name'])) ? $searchVariable['name'] : ''),
+							 ['id' => 'name', 'class' => 'form-control','placeholder'=>'Search by Name,
+							  Phone Number, Email','size'=>'30', 'style'=>'min-width: 290px;']) }}
 					</div>
 
 					<div class="form-group">
-						{{ Form::text('from',((isset($searchVariable['from'])) ? $searchVariable['from'] : ''), ['id' => 'from', 'class' => 'form-control datepicker','placeholder'=>'From Date']) }}
+						{{ Form::text('from',((isset($searchVariable['from'])) ? $searchVariable['from'] : ''),
+							 ['id' => 'from', 'class' => 'form-control datepicker','placeholder'=>'From Date']) }}
 					</div>
 
 					<div class="form-group">
-						{{ Form::text('to',((isset($searchVariable['to'])) ? $searchVariable['to'] : ''), ['id' => 'to', 'class' => 'form-control datepicker','placeholder'=>'To Date']) }}
+						{{ Form::text('to',((isset($searchVariable['to'])) ? $searchVariable['to'] : ''),
+							 ['id' => 'to', 'class' => 'form-control datepicker','placeholder'=>'To Date']) }}
 					</div>
 
 					<div class="form-group">
-						{{ Form::select('status',['1' => 'Not Replied', '2' => 'Replied','' => 'All'],((isset($searchVariable['status'])) ? $searchVariable['status'] : ''), ['id' => 'status', 'class' => 'form-control form-control-dropdown','placeholder'=>'Status']) }}
+						{{ Form::select('status',['1' => 'Not Replied', '2' => 'Replied','' => 'All'],
+							((isset($searchVariable['status'])) ? $searchVariable['status'] : ''),
+							 ['id' => 'status', 'class' => 'form-control form-control-dropdown','placeholder'=>'Status']) }}
 					</div>
 					</div>
 					<div class="form-action ">
 					<button type="submit" class="btn btn-primary">{{ trans('Search') }}</button>
-					<a href="{{Route('admin.Supportlist')}}" class="btn btn-primary" style="margin:0;"><i class='fa fa-refresh '></i> {{ trans("Reset") }}</a>
+					<a href="{{Route('admin.Supportlist')}}" class="btn btn-primary" style="margin:0;"><i class='fa fa-refresh '></i>
+					 {{ trans("Reset") }}</a>
 					</div>
 					</div>
 					{{ Form::close() }}
@@ -55,7 +61,7 @@
 				</div>
 				<div class="panel-body">
 					<div class="table-responsive">
-						<table class="table table-striped table-bordered table-hover">
+						<table class="table table-striped table-bordered table-hover" aria-describedby="mydesc">
 							<tbody>
 								<tr>
 									<th>
@@ -71,7 +77,9 @@
                                         		'order' => ($sortBy == 'id' && $order == 'desc') ? 'asc' : 'desc',
                                         		$query_string
                                         		),
-                                        		array('class' => (($sortBy == 'id' && $order == 'desc') ? 'sorting desc' : (($sortBy == 'id' && $order == 'asc') ? 'sorting asc' : 'sorting')) )
+                                        		array('class' => (($sortBy == 'id' && $order == 'desc') ?
+												 'sorting desc' : (($sortBy == 'id' && $order == 'asc') ?
+												  'sorting asc' : 'sorting')) )
                                         		)
                                         	}}
 									</th>
@@ -85,7 +93,9 @@
                                         		'order' => ($sortBy == 'users.full_name' && $order == 'desc') ? 'asc' : 'desc',
                                         		$query_string
                                         		),
-                                        		array('class' => (($sortBy == 'users.full_name' && $order == 'desc') ? 'sorting desc' : (($sortBy == 'users.full_name' && $order == 'asc') ? 'sorting asc' : 'sorting')) )
+                                        		array('class' => (($sortBy == 'users.full_name' && $order == 'desc') ?
+												 'sorting desc' : (($sortBy == 'users.full_name' && $order == 'asc') ?
+												  'sorting asc' : 'sorting')) )
                                         		)
                                         	}}
 									</th>
@@ -99,7 +109,9 @@
                                         		'order' => ($sortBy == 'users.email' && $order == 'desc') ? 'asc' : 'desc',
                                         		$query_string
                                         		),
-                                        		array('class' => (($sortBy == 'users.email' && $order == 'desc') ? 'sorting desc' : (($sortBy == 'users.email' && $order == 'asc') ? 'sorting asc' : 'sorting')) )
+                                        		array('class' => (($sortBy == 'users.email' && $order == 'desc') ?
+												 'sorting desc' : (($sortBy == 'users.email' && $order == 'asc') ?
+												  'sorting asc' : 'sorting')) )
                                         		)
                                         	}}
 									</th>
@@ -119,7 +131,9 @@
                                         		'order' => ($sortBy == 'supports.created_at' && $order == 'desc') ? 'asc' : 'desc',
                                         		$query_string
                                         		),
-                                        		array('class' => (($sortBy == 'supports.created_at' && $order == 'desc') ? 'sorting desc' : (($sortBy == 'supports.created_at' && $order == 'asc') ? 'sorting asc' : 'sorting')) )
+                                        		array('class' => (($sortBy == 'supports.created_at' && $order == 'desc') ?
+												 'sorting desc' : (($sortBy == 'supports.created_at' && $order == 'asc') ?
+												  'sorting asc' : 'sorting')) )
                                         		)
                                         	}}
 									</th>
@@ -135,7 +149,9 @@
                                         		'order' => ($sortBy == 'supports.updated_at' && $order == 'desc') ? 'asc' : 'desc',
                                         		$query_string
                                         		),
-                                        		array('class' => (($sortBy == 'supports.updated_at' && $order == 'desc') ? 'sorting desc' : (($sortBy == 'supports.updated_at' && $order == 'asc') ? 'sorting asc' : 'sorting')) )
+                                        		array('class' => (($sortBy == 'supports.updated_at' && $order == 'desc') ?
+												 'sorting desc' : (($sortBy == 'supports.updated_at' && $order == 'asc') ?
+												  'sorting asc' : 'sorting')) )
                                         		)
                                         	}}
 									</th>
@@ -192,7 +208,8 @@
 										Replied
 										@else
 										@can('SUPPORT_MANAGEMENT_REPLY')
-										<a title="{{ trans('Reply') }}" href="{{URL::to('admin/support-list/get/'.$record->id)}}" class="btn btn-primary">
+										<a title="{{ trans('Reply') }}" href="{{URL::to('admin/support-list/get/'.$record->id)}}"
+										 class="btn btn-primary">
 											<i class="fa fa-reply"></i>
 										</a>
 										@endcan

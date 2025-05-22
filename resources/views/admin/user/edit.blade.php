@@ -1,21 +1,18 @@
 @extends('admin.layouts.default_layout')
 @section('content')
-<div class="header"> 
+<div class="header">
             <h1 class="page-header">
-                Edit User 
-                <!-- <small>Welcome John Doe</small> -->
+                Edit User
             </h1>
             <ol class="breadcrumb">
 	          <li><a href="{{URL::to('admin/dashboard')}}">Home</a></li>
 	          <li><a href="{{route('admin.listUsers')}}">Users</a></li>
 	          <li class="active">{{ trans("Edit") }}</li>
-	        </ol> 
+	        </ol>
        
 
 </div>
 <div id="page-inner">
-
-
 <div class="row">
         <div class="col-xs-12">
             <div class="panel panel-default">
@@ -25,12 +22,14 @@
                     </div>
                 </div>
                 <div class="panel-body">
-	{{ Form::open(['role' =>'form','url'=>'admin/users/updateUser/'.$data->id,'enctype' => 'multipart/form-data']) }}
+	{{ Form::open(['role' =>'form','url'=>'admin/users/updateUser/'.$data->id,
+        'enctype' => 'multipart/form-data']) }}
 				<div class="row">
                     <div class="col-md-6">
 						<div class="form-group">
                             <label for="full_name">Name <span class="red_lab"> *</span></label>
-                            {{ Form::text('full_name',$data->full_name,['class' => 'form-control', 'placeholder' => "Name"]) }}
+                            {{ Form::text('full_name',$data->full_name,
+                                ['class' => 'form-control', 'placeholder' => "Name"]) }}
 							@if ($errors->has('full_name'))
 								<span class="invalid-feedback" role="alert" >
 									<strong>{{ $errors->first('full_name') }}</strong>
@@ -45,10 +44,12 @@
                                 <?php $temp = explode("-",$data->phone_number);
                                  ?>
 	                            <div class="col-xs-3 pl-0">
-		                            {{ Form::select("contry_code",$phonecode,$data->country, ['class'=>'form-control']) }}
+		                            {{ Form::select("contry_code",$phonecode,$data->country,
+                                         ['class'=>'form-control']) }}
 		                        </div>
 	                            <div class="col-xs-9">
-		                            {{ Form::text('phone_number',$temp[1],['class' => 'form-control', 'placeholder' => "Phone Number"]) }}
+		                            {{ Form::text('phone_number',$temp[1],['class' => 'form-control',
+                                         'placeholder' => "Phone Number"]) }}
 		                        </div>
 		                    </div>
 							@if ($errors->has('phone_number'))
@@ -64,7 +65,9 @@
                     <div class="col-md-6">
 						<div class="form-group  <?php echo ($errors->first('dob')) ? 'has-error' : ''; ?>">
                             <label for="dob">Body Types</label>
-                            {{ Form::select("body_types",[null=>trans("Please select body type")]+ $body_types,($data->body_types>0)?$data->body_types:"", ['class'=>'form-control']) }}
+                            {{ Form::select("body_types",
+                                [null=>trans("Please select body type")]+ $body_types,($data->body_types>0)?$data->body_types:"",
+                                 ['class'=>'form-control']) }}
 							<div class="error-message help-inline">
 								<?php echo $errors->first('dob'); ?>
 							</div>
@@ -97,7 +100,9 @@
                 	<div class="col-md-6">
 						<div class="form-group  <?php echo ($errors->first('dob')) ? 'has-error' : ''; ?>">
                             <label for="dob">Religions</label>
-                            {{ Form::select("religions",[null=>trans("Please select religion") ] + $religions,($data->religions>0)?$data->religions:"", ['class'=>'form-control']) }}
+                            {{ Form::select("religions",
+                                [null=>trans("Please select religion") ] + $religions,($data->religions>0)?$data->religions:"",
+                                 ['class'=>'form-control']) }}
 							<div class="error-message help-inline">
 								<?php echo $errors->first('dob'); ?>
 							</div>
@@ -107,7 +112,9 @@
                     <div class="col-md-6">
 						<div class="form-group  <?php echo ($errors->first('dob')) ? 'has-error' : ''; ?>">
                             <label for="dob">Looking For</label>
-                            {{ Form::select("looking_for",[null=>'Please select '] +$looking_for,($data->looking_for>0)?$data->looking_for:"", ['class'=>'form-control']) }}
+                            {{ Form::select("looking_for",
+                                [null=>'Please select '] +$looking_for,($data->looking_for>0)?$data->looking_for:"",
+                                 ['class'=>'form-control']) }}
 							<div class="error-message help-inline">
 								<?php echo $errors->first('dob'); ?>
 							</div>
@@ -121,10 +128,13 @@
                             <div class="clearfix">
                                 <?php $height_type = array('Feet'=>'Feet','Cm'=>'Cm'); ?>
                                 <div class="col-xs-3 pl-0">
-                                    {{ Form::select("height_type",$height_type,($data->height_type!='')?$data->height_type:"", ['class'=>'form-control']) }}
+                                    {{ Form::select("height_type",$height_type,
+                                        ($data->height_type!='')?$data->height_type:"",
+                                         ['class'=>'form-control']) }}
                                 </div>
                                 <div class="col-xs-9">
-                                    {{ Form::text('height',$data->height,['class' => 'form-control', 'placeholder' => "Height"]) }}
+                                    {{ Form::text('height',$data->height,['class' => 'form-control',
+                                         'placeholder' => "Height"]) }}
                                 </div>
                             </div>
                             @if ($errors->has('height'))
@@ -146,11 +156,11 @@
                                 @endif
                                 @if(!empty($data->image))
                                     <div class="old_img">
-                                        <img src="{{ url('/public/uploads/users/'.$data->image) }}" width="100">
+                                        <img alt="fhj" src="{{ url('/public/uploads/users/'.$data->image) }}" width="100">
                                     </div>
                                 @endif
                         </div>
-                    </div>   
+                    </div>
                 </div>
 
 				<div class="row">
