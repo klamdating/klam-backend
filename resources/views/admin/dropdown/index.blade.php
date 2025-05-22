@@ -530,5 +530,4 @@ $i++;
 		</div>
 	</div>
 </section>
-
 @endsection
