@@ -145,8 +145,10 @@ href="{{Route('admin.PushNotification')}}"><i class="fa fa-bell"></i>Notificatio
 
           @can('PARTNER_LIST')
           <li>
-            <a class="{{ (request()->is('admin/dropdown/index/partner')|| request()->is('admin/dropdown/add/partner')
-          || $segment5=='partner') ? 'active-menu' : '' }}" href="{{ url('admin/dropdown/index/partner') }}"> Partner List</a>
+            <a class="{{ (request()->is('admin/dropdown/index/partner')||
+             request()->is('admin/dropdown/add/partner')
+          || $segment5=='partner') ? 'active-menu' : '' }}"
+           href="{{ url('admin/dropdown/index/partner') }}"> Partner List</a>
           </li>
           @endcan
           @can('GENDER_LIST')
@@ -255,7 +257,7 @@ href="{{Route('admin.PushNotification')}}"><i class="fa fa-bell"></i>Notificatio
           @endcan
           @can('NOTIFICATION_LIST')
           <li>
-            <a href="{{Route('admin.ListNotification')}}" 
+            <a href="{{Route('admin.ListNotification')}}"
       class="{{ ($segment2=='list-notification') ? 'active-menu' : '' }}">
               My Notifications
             </a>
@@ -266,7 +268,7 @@ href="{{Route('admin.PushNotification')}}"><i class="fa fa-bell"></i>Notificatio
 
       @can('SETTING_MANAGEMENT_LIST')
       <li>
-        <a class="{{ ($segment2=='settings') ? 'active-menu' : '' }}" 
+        <a class="{{ ($segment2=='settings') ? 'active-menu' : '' }}"
       href="{{Route('Settings.index')}}"><i class="fa fa-money"></i>Settings Management</a>
       </li>
       @endcan
