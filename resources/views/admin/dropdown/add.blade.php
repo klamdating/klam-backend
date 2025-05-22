@@ -2,12 +2,10 @@
 @section('content')
 <script type="text/javascript" src="https://cdn.ckeditor.com/4.4.7/full/ckeditor.js"></script>
 <div class="header">
-	<h1 class="page-header">
-
-	</h1>
 	<ol class="breadcrumb">
 		<li><a href="{{ Route('admin.dashboard') }}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
-		<li class="active"><a href="{{ route('dropdown_index',['name'=>$type]) }}" >{{ ucwords(str_replace("_"," ",$type)) }} </a></li>
+		<li class="active"><a href="{{ route('dropdown_index',['name'=>$type]) }}" >
+			{{ ucwords(str_replace("_"," ",$type)) }} </a></li>
         <li class="active">{{ trans("Add") }}</li>
 	</ol>
 </div>
@@ -26,7 +24,8 @@
 					<div class="form-group">
 						<div class="col-sm-8 clearValidation">
 							<label for="exampleInputEmail1">Name<span class="red_lab"> *</span></label>
-							{{ Form::text('name', '' , array('class' => 'form-control ','placeholder'=>'Name','required'=>'required')) }}
+{{ Form::text('name', '' , array('class' => 'form-control ',
+	'placeholder'=>'Name','required'=>'required')) }}
 							@if ($errors->has('name'))
 							<span class="invalid-feedback" role="alert">
 								<strong>{{ $errors->first('name') }}</strong>
@@ -37,7 +36,8 @@
 
 					<div class="box-footer">
 						<button type="submit" class="btn btn-primary">Submit</button>
-						<a href="{{ url('/admin/dropdown/index/'.$type) }}" class="btn btn-default">{{ trans("Cancel") }}</a>
+						<a href="{{ url('/admin/dropdown/index/'.$type) }}" 
+						class="btn btn-default">{{ trans("Cancel") }}</a>
 					</div>
 				</div>
 				{!! Form::close() !!}
@@ -46,7 +46,6 @@
 	</div>
 </section>
 <?php $constant = ''; ?>
-<!--<script type="text/javascript" src="{{ asset('public/assets/bower_components/ckeditor/ckeditor.js') }}"></script>-->
 
 <script>		
 	$(function() {	
@@ -61,13 +60,13 @@
 				},
 			},
 			messages: {
-				name: {minlength:"Please enter name (minimum 2 characters and maximum 30 characters).",maxlength:"Please enter name (minimum 2 characters and maximum 30 characters)."},
+				name: {minlength:"Please enter name (minimum 2 characters and maximum 30 characters).",
+					maxlength:"Please enter name (minimum 2 characters and maximum 30 characters)."},
 				},
 			errorClass: "help-inline",
 			errorElement: "span",
 			highlight:function(element, errorClass, validClass) {
 				$(element).parents('.form-group').addClass('error');
-				//$('.invalid-feedback').hide();
 			},
 			unhighlight: function(element, errorClass, validClass) {
 				$(element).parents('.form-group').removeClass('error');
