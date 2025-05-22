@@ -1,12 +1,15 @@
 @extends('admin.layouts.default_layout')
 @section('content')
+
 <script type="text/javascript" src="https://cdn.ckeditor.com/4.4.7/full/ckeditor.js"></script>
 <div class="header">
+
 	<ol class="breadcrumb">
 		<li><a href="{{ Route('admin.dashboard') }}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
 		<li class="active">{{ ucwords('interest') }}</li>
 	</ol>
 </div>
+
 <section id="page-inner">
 	<div class="row">
 		<div class="col-md-12">
