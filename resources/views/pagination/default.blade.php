@@ -24,7 +24,8 @@ $link_limit = 6;
 @endif
 @endif
 
-@for ($i = max(1, $paginator->currentPage() - $link_limit); $i <= min($paginator->lastPage(), $paginator->currentPage() + $link_limit); $i++)
+@for ($i = max(1, $paginator->currentPage() - $link_limit); $i <= min($paginator->lastPage(),
+ $paginator->currentPage() + $link_limit); $i++)
 <li class="{{ ($paginator->currentPage() == $i) ? ' active' : '' }}">
 <a href='{{ $paginator->url("$i") }}'>{{ $i }}</a>
 </li>
