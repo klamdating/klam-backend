@@ -91,7 +91,8 @@ Route::group(['middleware' => ['log']], function () {
 
 		Route::post('/sendGift', 'api\UserController@sendGift')->name('sendGift');
 		Route::post('/sendNotification', 'api\UserController@sendNotification')->name('sendNotification');
-		Route::post('/updateNotificationSetting', 'api\UserController@updateNotificationSetting')->name('updateNotificationSetting');
+		Route::post('/updateNotificationSetting',
+		 'api\UserController@updateNotificationSetting')->name('updateNotificationSetting');
 		Route::post('/deleteNotification', 'api\UserController@deleteNotification')->name('deleteNotification');
 		Route::get('/notificationList', 'api\UserController@notificationList')->name('notificationList');
 		Route::post('/contactUs', 'api\UserController@contactUs')->name('contactUs');

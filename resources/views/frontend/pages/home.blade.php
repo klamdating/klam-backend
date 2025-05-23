@@ -325,11 +325,13 @@ Ut dictum nonummy diam. Sed a leo. Cras ullamcorper nibh. Sed laoreet.</p>
 <div class="col-12 col-md-7 mt-5 pt-5">
 <div class="download_app_content pl-md-5 pl-0 pt-md-5 pt-0">
 <div class="download_app_content_title mb-4">Simply dummy text of the</div>
-<div class="download_app_content_para mb-5 pr-5">If you are going to use a passage of Lorem Ipsum, you need to be
+<div class="download_app_content_para mb-5 pr-5">If you are going to use a 
+    passage of Lorem Ipsum, you need to be
 sure there isn't anything embarrassing hidden.</div>
 <div class="download_app_free mb-3">Download app it's free</div>
 <ul class="download_app d-flex align-items-center">
-<li class="mr-3"><a href="#"><img src="{{ url('public/frontend/img/app_store_img.png')}}" alt="download_app_img" /></a></li>
+<li class="mr-3"><a href="#"><img src="{{ url('public/frontend/img/app_store_img.png')}}"
+ alt="download_app_img" /></a></li>
 <li><a href="#"><img src="{{ url('public/frontend/img/google_play_img.png')}}" alt="download_app_img" /></a></li>
 </ul>
 </div>
