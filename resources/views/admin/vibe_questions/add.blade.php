@@ -25,7 +25,7 @@
 'enctype' => 'multipart/form-data','id'=>'countryForm']) }}
 <div class="row">
 <div class="col-md-6">
-<div class="clearValidation form-group 
+<div class="clearValidation form-group
 <?php echo ($errors->first('country_code')) ? 'has-error' : ''; ?>"">
 <label for=" country_code">Country Code <span class="red_lab"> *</span></label>
     {{ Form::number('country_code','',['class' => 'form-control ',
