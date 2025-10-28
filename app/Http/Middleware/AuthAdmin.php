@@ -3,24 +3,29 @@
 namespace App\Http\Middleware;
 
 use Closure;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Redirect;
+Use Auth;
+Use Redirect;
 
-class AuthAdmin
+class AuthAdmin 
 {
     /**
-     * Handle an incoming request.
+     * Run the request filter.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  Closure  $next
+     * @param  \Closure  $next
      * @return mixed
      */
     public function handle($request, Closure $next)
     {
-        if (Auth::guest()) {
-            return Redirect::route('admin.login');
-        }
-
+		if (Auth::guest())
+		{ 
+			return Redirect::to('admin/login');
+		}
+		/* if(!in_array(Auth::user()->role_id, [1])){
+			
+			return Redirect::to('/'); 
+		} */
+		
         return $next($request);
     }
 }

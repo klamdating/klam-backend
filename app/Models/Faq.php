@@ -1,40 +1,20 @@
 <?php
 
-namespace App\Models;
+namespace App\Models; 
+use Eloquent;
 
-use Illuminate\Database\Eloquent\Model;
-
-/**
- * Class Faq
- *
- * Represents a Frequently Asked Question.
- */
-class Faq extends Model
+class Faq extends Eloquent
 {
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'faqs';
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array
-     */
+
+	protected $table = 'faqs';
     protected $fillable = [
         'question',
         'answer',
         'status',
-        'category',
+        'category'
     ];
 
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array
-     */
     protected $casts = [
         'status' => 'boolean',
     ];

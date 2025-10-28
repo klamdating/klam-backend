@@ -1,0 +1,2560 @@
+Time: 2024-08-26 08:25:49 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4244;
+====================
+
+Time: 2024-08-26 08:26:15 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4244') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4244')  or (to_id ='4244' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 08:26:15 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4244' and i.status = '0'
+====================
+
+Time: 2024-08-26 08:26:15 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4244') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 08:26:15 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4244,4249,4244,4190,4244,4245,4244,415) and is_primary=1
+====================
+
+Time: 2024-08-26 08:26:18 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.user_id) left join users sender on (sender.id=m.other_user_id) WHERE invitation_id = 199 and Not FIND_IN_SET('4244', deleted_id) AND block_id !='4244' order by m.id asc;
+====================
+
+Time: 2024-08-26 08:26:18 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4249,4244,4244,4249,4244,4249,4244,4249,4244,4249,4244,4249,4244,4249,4244,4249,4244,4249,4244,4249,4244,4249,4249,4244,4249,4244,4249,4244,4249,4244,4249,4244,4249,4244,4249,4244,4249,4244,4249,4244,4249,4244,4249,4244,4249,4244,4249,4244,4249,4244,4249,4244,4244,4249,4244,4249,4249,4244) and is_primary=1
+====================
+
+Time: 2024-08-26 08:26:19 AM
+
+UPDATE `messages` SET `read_status` = 1 WHERE block_id = '' and `messages`.`invitation_id` = '199' and `messages`.`user_id` = '4249'; 
+====================
+
+Time: 2024-08-26 08:26:19 AM
+
+UPDATE `invitations` SET `read_status` = 1 where `invitations`.`id` = '199' and last_message_from ='4249'; 
+====================
+
+Time: 2024-08-26 08:26:19 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '199'; 
+====================
+
+Time: 2024-08-26 08:26:27 AM
+
+SELECT status FROM users WHERE id = '4249'
+====================
+
+Time: 2024-08-26 08:26:27 AM
+
+SELECT * FROM user_blocks WHERE user_id = 4244 AND block_user_id = '4249'
+====================
+
+Time: 2024-08-26 08:26:27 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4244','199', '4', 'Missed Call',  CURRENT_TIMESTAMP,'4249','');
+====================
+
+Time: 2024-08-26 08:26:27 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4244','199', '4', 'Missed Call',  CURRENT_TIMESTAMP,'4249','');
+====================
+
+Time: 2024-08-26 08:26:27 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,receiver.device_type as receiverDeviceType,receiver.notification_status as receiverNotificationSatus,sender.notification_status as senderNotificationSatus,sender.device_type as senderDeviceType,receiver.device_token as receiverDeviceToken,sender.device_token as senderDeviceToken,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.other_user_id) left join users sender on (sender.id=m.user_id) WHERE invitation_id = 199 order by m.id desc limit 1;
+====================
+
+Time: 2024-08-26 08:26:27 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4249,4244) and is_primary=1
+====================
+
+Time: 2024-08-26 08:26:34 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4244') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4244')  or (to_id ='4244' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 08:26:34 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4244' and i.status = '0'
+====================
+
+Time: 2024-08-26 08:26:34 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4244') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 08:26:34 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4244,4249,4244,4190,4244,4245,4244,415) and is_primary=1
+====================
+
+Time: 2024-08-26 08:26:37 AM
+
+SELECT i.status as inviteStatus,f.is_verified,(6371 * acos(cos(radians(26.8553425)) * cos(radians(f.latitude))* cos(radians(f.longitude)- radians(75.8147221))  + sin(radians(26.8553425))* sin(radians(f.latitude)))) as Km ,TIMESTAMPDIFF(YEAR,f.dob,CURDATE()) AS age,na.name as nationalityWithInterest, i.read_status,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) left join nationalities as na on(na.id =f.nationality_with_interest) where f.status=1 and t.status =1 and to_id ='4244' and i.status = '0' order by i.updated_at desc
+====================
+
+Time: 2024-08-26 08:26:37 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4244' and i.status = '0'
+====================
+
+Time: 2024-08-26 08:26:37 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4244') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 08:26:39 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4244') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4244')  or (to_id ='4244' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 08:26:39 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4244' and i.status = '0'
+====================
+
+Time: 2024-08-26 08:26:39 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4244') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 08:26:39 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4244,4249,4244,4190,4244,4245,4244,415) and is_primary=1
+====================
+
+Time: 2024-08-26 08:26:59 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4244;
+====================
+
+Time: 2024-08-26 08:28:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4244;
+====================
+
+Time: 2024-08-26 08:33:32 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4244;
+====================
+
+Time: 2024-08-26 08:33:36 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4244;
+====================
+
+Time: 2024-08-26 08:38:37 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4244;
+====================
+
+Time: 2024-08-26 08:38:40 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4244;
+====================
+
+Time: 2024-08-26 08:43:41 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4244;
+====================
+
+Time: 2024-08-26 08:43:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4244;
+====================
+
+Time: 2024-08-26 08:48:47 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4244;
+====================
+
+Time: 2024-08-26 09:09:54 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 09:10:08 AM
+
+SELECT status FROM users WHERE id = '4157'
+====================
+
+Time: 2024-08-26 09:10:08 AM
+
+SELECT * FROM user_blocks WHERE (user_id ='4266' AND block_user_id = '4157') or (user_id ='4157' AND block_user_id = '4266')
+====================
+
+Time: 2024-08-26 09:10:08 AM
+
+SELECT * FROM invitations WHERE user_id_1 ='4157' AND user_id_2 = '4266'
+====================
+
+Time: 2024-08-26 09:10:08 AM
+
+INSERT INTO `invitations` (`user_id_1`, `user_id_2`, `from_id`, `to_id`, `status`, `created_at`, `updated_at`,`last_message`,`last_message_from`,`last_message_to`) VALUES ( '4157', '4266', '4266', '4157', '0', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP,'Hi','4266','4157'); 
+====================
+
+Time: 2024-08-26 09:10:08 AM
+
+INSERT INTO `messages` (`user_id`, `other_user_id`,`invitation_id`, `message`) VALUES ( '4266', '4157', '222', 'Hi');
+====================
+
+Time: 2024-08-26 09:10:08 AM
+
+SELECT id,status FROM invitations WHERE user_id_1 ='4157' AND user_id_2 = '4266'
+====================
+
+Time: 2024-08-26 09:10:12 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4266') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4266')  or (to_id ='4266' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:10:12 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:10:12 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:10:12 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4266,4157,4269,4266,4263,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:10:14 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.user_id) left join users sender on (sender.id=m.other_user_id) WHERE invitation_id = 208 and Not FIND_IN_SET('4266', deleted_id) AND block_id !='4266' order by m.id asc;
+====================
+
+Time: 2024-08-26 09:10:14 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4269,4266,4266,4269,4266,4269,4266,4269,4266,4269,4266,4269,4266,4269,4266,4269,4266,4269,4266,4269,4266,4269) and is_primary=1
+====================
+
+Time: 2024-08-26 09:10:14 AM
+
+UPDATE `messages` SET `read_status` = 1 WHERE block_id = '' and `messages`.`invitation_id` = '208' and `messages`.`user_id` = '4269'; 
+====================
+
+Time: 2024-08-26 09:10:14 AM
+
+UPDATE `invitations` SET `read_status` = 1 where `invitations`.`id` = '208' and last_message_from ='4269'; 
+====================
+
+Time: 2024-08-26 09:10:14 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '208'; 
+====================
+
+Time: 2024-08-26 09:10:16 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4266') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4266')  or (to_id ='4266' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:10:16 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:10:16 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:10:16 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4266,4157,4269,4266,4263,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:10:18 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.user_id) left join users sender on (sender.id=m.other_user_id) WHERE invitation_id = 222 and Not FIND_IN_SET('4266', deleted_id) AND block_id !='4266' order by m.id asc;
+====================
+
+Time: 2024-08-26 09:10:18 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4157,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:10:18 AM
+
+UPDATE `messages` SET `read_status` = 1 WHERE block_id = '' and `messages`.`invitation_id` = '222' and `messages`.`user_id` = '4157'; 
+====================
+
+Time: 2024-08-26 09:10:18 AM
+
+UPDATE `invitations` SET `read_status` = 1 where `invitations`.`id` = '222' and last_message_from ='4157'; 
+====================
+
+Time: 2024-08-26 09:10:18 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '222'; 
+====================
+
+Time: 2024-08-26 09:10:34 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4266') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4266')  or (to_id ='4266' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:10:34 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:10:34 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:10:34 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4266,4157,4269,4266,4263,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:10:36 AM
+
+SELECT i.status as inviteStatus,f.is_verified,(6371 * acos(cos(radians(26.8553342)) * cos(radians(f.latitude))* cos(radians(f.longitude)- radians(75.8147226))  + sin(radians(26.8553342))* sin(radians(f.latitude)))) as Km ,TIMESTAMPDIFF(YEAR,f.dob,CURDATE()) AS age,na.name as nationalityWithInterest, i.read_status,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) left join nationalities as na on(na.id =f.nationality_with_interest) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0' order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:10:36 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:10:36 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:10:36 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4249,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:10:37 AM
+
+UPDATE `invitations` SET `status` = '2' WHERE `invitations`.`id` = '209'; 
+====================
+
+Time: 2024-08-26 09:10:37 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '209'; 
+====================
+
+Time: 2024-08-26 09:10:37 AM
+
+SELECT i.id,i.status,i.from_id,i.to_id,receiver.full_name as receiverFullName,receiver.device_type as receiverDeviceType,sender.device_type as senderDeviceType,receiver.device_token as receiverDeviceToken,sender.device_token as senderDeviceToken,sender.full_name as senderFullName FROM `invitations` i left join users receiver on (receiver.id=i.to_id) left join users sender on (sender.id=i.from_id) WHERE i.id = 209 ;
+====================
+
+Time: 2024-08-26 09:10:37 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4249,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:10:38 AM
+
+SELECT i.status as inviteStatus,f.is_verified,(6371 * acos(cos(radians(26.8553342)) * cos(radians(f.latitude))* cos(radians(f.longitude)- radians(75.8147226))  + sin(radians(26.8553342))* sin(radians(f.latitude)))) as Km ,TIMESTAMPDIFF(YEAR,f.dob,CURDATE()) AS age,na.name as nationalityWithInterest, i.read_status,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) left join nationalities as na on(na.id =f.nationality_with_interest) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0' order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:10:38 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:10:38 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:10:38 AM
+
+SELECT i.status as inviteStatus,f.is_verified,(6371 * acos(cos(radians(26.8553342)) * cos(radians(f.latitude))* cos(radians(f.longitude)- radians(75.8147226))  + sin(radians(26.8553342))* sin(radians(f.latitude)))) as Km ,TIMESTAMPDIFF(YEAR,f.dob,CURDATE()) AS age,na.name as nationalityWithInterest, i.read_status,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) left join nationalities as na on(na.id =f.nationality_with_interest) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0' order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:10:38 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:10:38 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:10:39 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4266') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4266')  or (to_id ='4266' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:10:39 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:10:39 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:10:39 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4266,4157,4269,4266,4249,4266,4263,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:10:41 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.user_id) left join users sender on (sender.id=m.other_user_id) WHERE invitation_id = 209 and Not FIND_IN_SET('4266', deleted_id) AND block_id !='4266' order by m.id asc;
+====================
+
+Time: 2024-08-26 09:10:41 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4266,4249) and is_primary=1
+====================
+
+Time: 2024-08-26 09:10:41 AM
+
+UPDATE `messages` SET `read_status` = 1 WHERE block_id = '' and `messages`.`invitation_id` = '209' and `messages`.`user_id` = '4249'; 
+====================
+
+Time: 2024-08-26 09:10:41 AM
+
+UPDATE `invitations` SET `read_status` = 1 where `invitations`.`id` = '209' and last_message_from ='4249'; 
+====================
+
+Time: 2024-08-26 09:10:41 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '209'; 
+====================
+
+Time: 2024-08-26 09:10:47 AM
+
+SELECT status FROM users WHERE id = '4249'
+====================
+
+Time: 2024-08-26 09:10:47 AM
+
+SELECT * FROM user_blocks WHERE user_id = 4266 AND block_user_id = '4249'
+====================
+
+Time: 2024-08-26 09:10:47 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4266','209', '3', 'Missed Call',  CURRENT_TIMESTAMP,'4249','');
+====================
+
+Time: 2024-08-26 09:10:47 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4266','209', '3', 'Missed Call',  CURRENT_TIMESTAMP,'4249','');
+====================
+
+Time: 2024-08-26 09:10:47 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,receiver.device_type as receiverDeviceType,receiver.notification_status as receiverNotificationSatus,sender.notification_status as senderNotificationSatus,sender.device_type as senderDeviceType,receiver.device_token as receiverDeviceToken,sender.device_token as senderDeviceToken,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.other_user_id) left join users sender on (sender.id=m.user_id) WHERE invitation_id = 209 order by m.id desc limit 1;
+====================
+
+Time: 2024-08-26 09:10:47 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4249,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:10:51 AM
+
+SELECT status FROM users WHERE id = '4249'
+====================
+
+Time: 2024-08-26 09:10:51 AM
+
+SELECT * FROM user_blocks WHERE user_id = 4266 AND block_user_id = '4249'
+====================
+
+Time: 2024-08-26 09:10:51 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4266','209', '4', 'Missed Call',  CURRENT_TIMESTAMP,'4249','');
+====================
+
+Time: 2024-08-26 09:10:51 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4266','209', '4', 'Missed Call',  CURRENT_TIMESTAMP,'4249','');
+====================
+
+Time: 2024-08-26 09:10:51 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,receiver.device_type as receiverDeviceType,receiver.notification_status as receiverNotificationSatus,sender.notification_status as senderNotificationSatus,sender.device_type as senderDeviceType,receiver.device_token as receiverDeviceToken,sender.device_token as senderDeviceToken,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.other_user_id) left join users sender on (sender.id=m.user_id) WHERE invitation_id = 209 order by m.id desc limit 1;
+====================
+
+Time: 2024-08-26 09:10:51 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4249,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:10:54 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4266') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4266')  or (to_id ='4266' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:10:54 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:10:54 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:10:54 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4266,4249,4266,4157,4269,4266,4263,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:15:54 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 09:15:56 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 09:19:37 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 09:20:15 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 09:24:00 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4310') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4310')  or (to_id ='4310' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:24:00 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4310' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:24:00 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4310') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:27:33 AM
+
+SELECT status FROM users WHERE id = '4266'
+====================
+
+Time: 2024-08-26 09:27:33 AM
+
+SELECT * FROM user_blocks WHERE (user_id ='4310' AND block_user_id = '4266') or (user_id ='4266' AND block_user_id = '4310')
+====================
+
+Time: 2024-08-26 09:27:33 AM
+
+SELECT * FROM invitations WHERE user_id_1 ='4266' AND user_id_2 = '4310'
+====================
+
+Time: 2024-08-26 09:27:33 AM
+
+INSERT INTO `invitations` (`user_id_1`, `user_id_2`, `from_id`, `to_id`, `status`, `created_at`, `updated_at`,`last_message`,`last_message_from`,`last_message_to`) VALUES ( '4266', '4310', '4310', '4266', '0', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP,'Hi','4310','4266'); 
+====================
+
+Time: 2024-08-26 09:27:33 AM
+
+INSERT INTO `messages` (`user_id`, `other_user_id`,`invitation_id`, `message`) VALUES ( '4310', '4266', '223', 'Hi');
+====================
+
+Time: 2024-08-26 09:27:33 AM
+
+SELECT id,status FROM invitations WHERE user_id_1 ='4266' AND user_id_2 = '4310'
+====================
+
+Time: 2024-08-26 09:27:36 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4310') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4310')  or (to_id ='4310' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:27:36 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4310' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:27:36 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4310') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:27:36 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:28:06 AM
+
+SELECT status FROM users WHERE id = '4266'
+====================
+
+Time: 2024-08-26 09:28:06 AM
+
+SELECT * FROM user_blocks WHERE (user_id ='4310' AND block_user_id = '4266') or (user_id ='4266' AND block_user_id = '4310')
+====================
+
+Time: 2024-08-26 09:28:06 AM
+
+SELECT * FROM invitations WHERE user_id_1 ='4266' AND user_id_2 = '4310'
+====================
+
+Time: 2024-08-26 09:28:06 AM
+
+SELECT id,status FROM invitations WHERE user_id_1 ='4266' AND user_id_2 = '4310'
+====================
+
+Time: 2024-08-26 09:28:37 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 09:28:44 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4266') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4266')  or (to_id ='4266' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:28:44 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:28:44 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:28:44 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4266,4249,4266,4157,4269,4266,4263,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:28:47 AM
+
+SELECT i.status as inviteStatus,f.is_verified,(6371 * acos(cos(radians(26.8553482)) * cos(radians(f.latitude))* cos(radians(f.longitude)- radians(75.8147199))  + sin(radians(26.8553482))* sin(radians(f.latitude)))) as Km ,TIMESTAMPDIFF(YEAR,f.dob,CURDATE()) AS age,na.name as nationalityWithInterest, i.read_status,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) left join nationalities as na on(na.id =f.nationality_with_interest) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0' order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:28:47 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:28:47 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:28:47 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:28:50 AM
+
+UPDATE `invitations` SET `status` = '2' WHERE `invitations`.`id` = '223'; 
+====================
+
+Time: 2024-08-26 09:28:50 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:28:50 AM
+
+SELECT i.id,i.status,i.from_id,i.to_id,receiver.full_name as receiverFullName,receiver.device_type as receiverDeviceType,sender.device_type as senderDeviceType,receiver.device_token as receiverDeviceToken,sender.device_token as senderDeviceToken,sender.full_name as senderFullName FROM `invitations` i left join users receiver on (receiver.id=i.to_id) left join users sender on (sender.id=i.from_id) WHERE i.id = 223 ;
+====================
+
+Time: 2024-08-26 09:28:50 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '223'; 
+====================
+
+Time: 2024-08-26 09:28:51 AM
+
+SELECT i.status as inviteStatus,f.is_verified,(6371 * acos(cos(radians(26.8553482)) * cos(radians(f.latitude))* cos(radians(f.longitude)- radians(75.8147199))  + sin(radians(26.8553482))* sin(radians(f.latitude)))) as Km ,TIMESTAMPDIFF(YEAR,f.dob,CURDATE()) AS age,na.name as nationalityWithInterest, i.read_status,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) left join nationalities as na on(na.id =f.nationality_with_interest) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0' order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:28:51 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:28:51 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:28:51 AM
+
+SELECT i.status as inviteStatus,f.is_verified,(6371 * acos(cos(radians(26.8553482)) * cos(radians(f.latitude))* cos(radians(f.longitude)- radians(75.8147199))  + sin(radians(26.8553482))* sin(radians(f.latitude)))) as Km ,TIMESTAMPDIFF(YEAR,f.dob,CURDATE()) AS age,na.name as nationalityWithInterest, i.read_status,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) left join nationalities as na on(na.id =f.nationality_with_interest) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0' order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:28:51 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:28:51 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:28:53 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4266') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4266')  or (to_id ='4266' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:28:53 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:28:53 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:28:53 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266,4266,4249,4266,4157,4269,4266,4263,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:29:05 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 09:29:36 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4310') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4310')  or (to_id ='4310' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:29:36 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4310' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:29:36 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4310') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:29:36 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:29:47 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 09:29:49 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 09:29:50 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4266') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4266')  or (to_id ='4266' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:29:50 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:29:50 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:29:50 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266,4266,4249,4266,4157,4269,4266,4263,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:29:51 AM
+
+SELECT i.status as inviteStatus,f.is_verified,(6371 * acos(cos(radians(26.8553312)) * cos(radians(f.latitude))* cos(radians(f.longitude)- radians(75.8147176))  + sin(radians(26.8553312))* sin(radians(f.latitude)))) as Km ,TIMESTAMPDIFF(YEAR,f.dob,CURDATE()) AS age,na.name as nationalityWithInterest, i.read_status,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) left join nationalities as na on(na.id =f.nationality_with_interest) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0' order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:29:51 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4266') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4266')  or (to_id ='4266' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:29:51 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4266') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4266')  or (to_id ='4266' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:29:51 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:29:51 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:29:51 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:29:51 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:29:51 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266,4266,4249,4266,4157,4269,4266,4263,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:29:51 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:29:51 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:29:51 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266,4266,4249,4266,4157,4269,4266,4263,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:30:07 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 09:30:08 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4310') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4310')  or (to_id ='4310' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:30:08 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4310' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:30:08 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4310') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:30:08 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:30:13 AM
+
+SELECT i.status as inviteStatus,f.is_verified,(6371 * acos(cos(radians(26.8553273)) * cos(radians(f.latitude))* cos(radians(f.longitude)- radians(75.8147204))  + sin(radians(26.8553273))* sin(radians(f.latitude)))) as Km ,TIMESTAMPDIFF(YEAR,f.dob,CURDATE()) AS age,na.name as nationalityWithInterest, i.read_status,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) left join nationalities as na on(na.id =f.nationality_with_interest) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0' order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:30:13 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:30:13 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:30:14 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4266') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4266')  or (to_id ='4266' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:30:14 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:30:14 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:30:14 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266,4266,4249,4266,4157,4269,4266,4263,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:33:14 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 09:33:20 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 09:33:41 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 09:33:53 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 09:33:56 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4266') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4266')  or (to_id ='4266' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:33:56 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:33:56 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:33:56 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266,4266,4249,4266,4157,4269,4266,4263,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:33:59 AM
+
+SELECT i.status as inviteStatus,f.is_verified,(6371 * acos(cos(radians(26.8553174)) * cos(radians(f.latitude))* cos(radians(f.longitude)- radians(75.8147081))  + sin(radians(26.8553174))* sin(radians(f.latitude)))) as Km ,TIMESTAMPDIFF(YEAR,f.dob,CURDATE()) AS age,na.name as nationalityWithInterest, i.read_status,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) left join nationalities as na on(na.id =f.nationality_with_interest) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0' order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:33:59 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:33:59 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:34:01 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4266') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4266')  or (to_id ='4266' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:34:01 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:34:01 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:34:01 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266,4266,4249,4266,4157,4269,4266,4263,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:34:14 AM
+
+SELECT i.status as inviteStatus,f.is_verified,(6371 * acos(cos(radians(26.8553294)) * cos(radians(f.latitude))* cos(radians(f.longitude)- radians(75.814724))  + sin(radians(26.8553294))* sin(radians(f.latitude)))) as Km ,TIMESTAMPDIFF(YEAR,f.dob,CURDATE()) AS age,na.name as nationalityWithInterest, i.read_status,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) left join nationalities as na on(na.id =f.nationality_with_interest) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0' order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:34:14 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:34:14 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:34:16 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4266') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4266')  or (to_id ='4266' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:34:16 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:34:16 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:34:16 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266,4266,4249,4266,4157,4269,4266,4263,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:36:18 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.user_id) left join users sender on (sender.id=m.other_user_id) WHERE invitation_id = 223 and Not FIND_IN_SET('4266', deleted_id) AND block_id !='4266' order by m.id asc;
+====================
+
+Time: 2024-08-26 09:36:18 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4266,4310) and is_primary=1
+====================
+
+Time: 2024-08-26 09:36:19 AM
+
+UPDATE `messages` SET `read_status` = 1 WHERE block_id = '' and `messages`.`invitation_id` = '223' and `messages`.`user_id` = '4310'; 
+====================
+
+Time: 2024-08-26 09:36:19 AM
+
+UPDATE `invitations` SET `read_status` = 1 where `invitations`.`id` = '223' and last_message_from ='4310'; 
+====================
+
+Time: 2024-08-26 09:36:19 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '223'; 
+====================
+
+Time: 2024-08-26 09:36:24 AM
+
+SELECT status FROM users WHERE id = '4310'
+====================
+
+Time: 2024-08-26 09:36:24 AM
+
+SELECT * FROM user_blocks WHERE user_id = 4266 AND block_user_id = '4310'
+====================
+
+Time: 2024-08-26 09:36:24 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4266','223', '3', 'Missed Call',  CURRENT_TIMESTAMP,'4310','');
+====================
+
+Time: 2024-08-26 09:36:24 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4266','223', '3', 'Missed Call',  CURRENT_TIMESTAMP,'4310','');
+====================
+
+Time: 2024-08-26 09:36:24 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,receiver.device_type as receiverDeviceType,receiver.notification_status as receiverNotificationSatus,sender.notification_status as senderNotificationSatus,sender.device_type as senderDeviceType,receiver.device_token as receiverDeviceToken,sender.device_token as senderDeviceToken,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.other_user_id) left join users sender on (sender.id=m.user_id) WHERE invitation_id = 223 order by m.id desc limit 1;
+====================
+
+Time: 2024-08-26 09:36:24 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:36:25 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4310') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4310')  or (to_id ='4310' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:36:25 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4310' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:36:25 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4310') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:36:25 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4266,4310) and is_primary=1
+====================
+
+Time: 2024-08-26 09:36:33 AM
+
+SELECT status FROM users WHERE id = '4310'
+====================
+
+Time: 2024-08-26 09:36:33 AM
+
+SELECT * FROM user_blocks WHERE user_id = 4266 AND block_user_id = '4310'
+====================
+
+Time: 2024-08-26 09:36:33 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4266','223', '3', 'Missed Call',  CURRENT_TIMESTAMP,'4310','');
+====================
+
+Time: 2024-08-26 09:36:33 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4266','223', '3', 'Missed Call',  CURRENT_TIMESTAMP,'4310','');
+====================
+
+Time: 2024-08-26 09:36:33 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,receiver.device_type as receiverDeviceType,receiver.notification_status as receiverNotificationSatus,sender.notification_status as senderNotificationSatus,sender.device_type as senderDeviceType,receiver.device_token as receiverDeviceToken,sender.device_token as senderDeviceToken,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.other_user_id) left join users sender on (sender.id=m.user_id) WHERE invitation_id = 223 order by m.id desc limit 1;
+====================
+
+Time: 2024-08-26 09:36:33 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:36:33 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4310') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4310')  or (to_id ='4310' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:36:33 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4310' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:36:33 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4310') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:36:33 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4266,4310) and is_primary=1
+====================
+
+Time: 2024-08-26 09:37:05 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4266') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4266')  or (to_id ='4266' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:37:05 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:37:05 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:37:05 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4266,4310,4266,4249,4266,4157,4269,4266,4263,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:37:40 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.user_id) left join users sender on (sender.id=m.other_user_id) WHERE invitation_id = 223 and Not FIND_IN_SET('4266', deleted_id) AND block_id !='4266' order by m.id asc;
+====================
+
+Time: 2024-08-26 09:37:40 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4266,4310,4310,4266,4310,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:37:41 AM
+
+UPDATE `messages` SET `read_status` = 1 WHERE block_id = '' and `messages`.`invitation_id` = '223' and `messages`.`user_id` = '4310'; 
+====================
+
+Time: 2024-08-26 09:37:41 AM
+
+UPDATE `invitations` SET `read_status` = 1 where `invitations`.`id` = '223' and last_message_from ='4310'; 
+====================
+
+Time: 2024-08-26 09:37:41 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '223'; 
+====================
+
+Time: 2024-08-26 09:37:43 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.user_id) left join users sender on (sender.id=m.other_user_id) WHERE invitation_id = 223 and Not FIND_IN_SET('4310', deleted_id) AND block_id !='4310' order by m.id asc;
+====================
+
+Time: 2024-08-26 09:37:43 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4266,4310,4310,4266,4310,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:37:43 AM
+
+UPDATE `messages` SET `read_status` = 1 WHERE block_id = '' and `messages`.`invitation_id` = '223' and `messages`.`user_id` = '4266'; 
+====================
+
+Time: 2024-08-26 09:37:43 AM
+
+UPDATE `invitations` SET `read_status` = 1 where `invitations`.`id` = '223' and last_message_from ='4266'; 
+====================
+
+Time: 2024-08-26 09:37:43 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '223'; 
+====================
+
+Time: 2024-08-26 09:37:54 AM
+
+SELECT status FROM users WHERE id = '4310'
+====================
+
+Time: 2024-08-26 09:37:54 AM
+
+SELECT * FROM user_blocks WHERE user_id = 4266 AND block_user_id = '4310'
+====================
+
+Time: 2024-08-26 09:37:54 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4266','223', '6', '0m 2s',  CURRENT_TIMESTAMP,'4310','');
+====================
+
+Time: 2024-08-26 09:37:54 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4266','223', '6', '0m 2s',  CURRENT_TIMESTAMP,'4310','');
+====================
+
+Time: 2024-08-26 09:37:54 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,receiver.device_type as receiverDeviceType,receiver.notification_status as receiverNotificationSatus,sender.notification_status as senderNotificationSatus,sender.device_type as senderDeviceType,receiver.device_token as receiverDeviceToken,sender.device_token as senderDeviceToken,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.other_user_id) left join users sender on (sender.id=m.user_id) WHERE invitation_id = 223 order by m.id desc limit 1;
+====================
+
+Time: 2024-08-26 09:37:54 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:37:54 AM
+
+UPDATE `messages` SET `read_status` = 1 WHERE block_id = '' and `messages`.`invitation_id` = '223' and `messages`.`user_id` = '4266'; 
+====================
+
+Time: 2024-08-26 09:37:54 AM
+
+UPDATE `invitations` SET `read_status` = 1 where `invitations`.`id` = '223' and last_message_from ='4266'; 
+====================
+
+Time: 2024-08-26 09:37:54 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '223'; 
+====================
+
+Time: 2024-08-26 09:38:10 AM
+
+SELECT status FROM users WHERE id = '4266'
+====================
+
+Time: 2024-08-26 09:38:10 AM
+
+SELECT * FROM user_blocks WHERE user_id = 4310 AND block_user_id = '4266'
+====================
+
+Time: 2024-08-26 09:38:10 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4310','223', '4', 'Missed Call',  CURRENT_TIMESTAMP,'4266','');
+====================
+
+Time: 2024-08-26 09:38:10 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4310','223', '4', 'Missed Call',  CURRENT_TIMESTAMP,'4266','');
+====================
+
+Time: 2024-08-26 09:38:10 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,receiver.device_type as receiverDeviceType,receiver.notification_status as receiverNotificationSatus,sender.notification_status as senderNotificationSatus,sender.device_type as senderDeviceType,receiver.device_token as receiverDeviceToken,sender.device_token as senderDeviceToken,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.other_user_id) left join users sender on (sender.id=m.user_id) WHERE invitation_id = 223 order by m.id desc limit 1;
+====================
+
+Time: 2024-08-26 09:38:10 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4266,4310) and is_primary=1
+====================
+
+Time: 2024-08-26 09:38:10 AM
+
+UPDATE `messages` SET `read_status` = 1 WHERE block_id = '' and `messages`.`invitation_id` = '223' and `messages`.`user_id` = '4310'; 
+====================
+
+Time: 2024-08-26 09:38:10 AM
+
+UPDATE `invitations` SET `read_status` = 1 where `invitations`.`id` = '223' and last_message_from ='4310'; 
+====================
+
+Time: 2024-08-26 09:38:10 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '223'; 
+====================
+
+Time: 2024-08-26 09:38:54 AM
+
+SELECT status FROM users WHERE id = '4266'
+====================
+
+Time: 2024-08-26 09:38:54 AM
+
+SELECT * FROM user_blocks WHERE user_id = 4310 AND block_user_id = '4266'
+====================
+
+Time: 2024-08-26 09:38:54 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4310','223', '6', '0m 2s',  CURRENT_TIMESTAMP,'4266','');
+====================
+
+Time: 2024-08-26 09:38:54 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4310','223', '6', '0m 2s',  CURRENT_TIMESTAMP,'4266','');
+====================
+
+Time: 2024-08-26 09:38:54 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,receiver.device_type as receiverDeviceType,receiver.notification_status as receiverNotificationSatus,sender.notification_status as senderNotificationSatus,sender.device_type as senderDeviceType,receiver.device_token as receiverDeviceToken,sender.device_token as senderDeviceToken,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.other_user_id) left join users sender on (sender.id=m.user_id) WHERE invitation_id = 223 order by m.id desc limit 1;
+====================
+
+Time: 2024-08-26 09:38:54 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4266,4310) and is_primary=1
+====================
+
+Time: 2024-08-26 09:38:54 AM
+
+UPDATE `messages` SET `read_status` = 1 WHERE block_id = '' and `messages`.`invitation_id` = '223' and `messages`.`user_id` = '4310'; 
+====================
+
+Time: 2024-08-26 09:38:54 AM
+
+UPDATE `invitations` SET `read_status` = 1 where `invitations`.`id` = '223' and last_message_from ='4310'; 
+====================
+
+Time: 2024-08-26 09:38:54 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '223'; 
+====================
+
+Time: 2024-08-26 09:39:18 AM
+
+SELECT status FROM users WHERE id = '4310'
+====================
+
+Time: 2024-08-26 09:39:18 AM
+
+SELECT * FROM user_blocks WHERE user_id = 4266 AND block_user_id = '4310'
+====================
+
+Time: 2024-08-26 09:39:18 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4266','223', '6', '0m 6s',  CURRENT_TIMESTAMP,'4310','');
+====================
+
+Time: 2024-08-26 09:39:18 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4266','223', '6', '0m 6s',  CURRENT_TIMESTAMP,'4310','');
+====================
+
+Time: 2024-08-26 09:39:18 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,receiver.device_type as receiverDeviceType,receiver.notification_status as receiverNotificationSatus,sender.notification_status as senderNotificationSatus,sender.device_type as senderDeviceType,receiver.device_token as receiverDeviceToken,sender.device_token as senderDeviceToken,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.other_user_id) left join users sender on (sender.id=m.user_id) WHERE invitation_id = 223 order by m.id desc limit 1;
+====================
+
+Time: 2024-08-26 09:39:18 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4310,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:41:25 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4266') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4266')  or (to_id ='4266' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-08-26 09:41:25 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4266' and i.status = '0'
+====================
+
+Time: 2024-08-26 09:41:25 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4266') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-08-26 09:41:25 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4266,4310,4266,4249,4266,4157,4269,4266,4263,4266) and is_primary=1
+====================
+
+Time: 2024-08-26 09:44:18 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 09:44:21 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 09:49:21 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 09:49:24 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 09:54:24 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 09:54:27 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 09:59:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 09:59:36 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 10:04:36 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 10:04:39 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 10:09:39 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 10:09:45 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 10:14:46 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 10:14:48 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 10:14:51 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 10:14:56 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 10:19:56 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 10:19:59 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 10:25:00 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 10:25:03 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 10:30:03 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 10:30:11 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 10:35:11 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 10:35:14 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 10:40:14 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 10:40:17 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 10:45:18 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 10:45:21 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 10:50:21 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 10:50:24 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 10:55:24 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 10:55:26 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 11:00:26 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 11:00:29 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 11:05:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 11:05:33 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 11:10:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 11:10:36 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 11:15:36 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 11:15:40 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 11:20:40 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 11:20:59 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 11:25:59 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 11:26:01 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 11:31:02 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 11:31:05 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 11:36:05 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 11:36:09 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 11:41:09 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 11:41:12 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 11:46:12 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 11:46:16 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 11:51:16 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 11:51:21 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 11:56:21 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 11:56:24 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 12:01:24 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 12:01:28 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 12:06:28 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 12:06:31 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 12:11:31 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 12:11:34 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 12:16:34 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 12:16:37 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 12:21:37 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 12:21:39 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 12:26:39 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 12:26:42 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 12:27:38 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 12:27:41 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 12:32:41 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 12:32:45 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 12:37:45 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 12:37:48 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 12:42:48 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 12:42:52 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 12:47:52 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 12:47:55 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 12:52:55 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 12:52:58 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 12:57:58 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 12:58:03 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 13:03:03 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 13:03:05 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 13:08:06 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 13:08:09 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 13:13:10 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 13:13:12 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 13:18:13 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 13:18:15 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 13:23:16 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 13:23:19 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 13:28:19 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 13:28:23 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 13:33:23 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 13:33:28 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 13:38:28 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 13:38:45 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 13:43:45 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 13:43:48 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 13:48:48 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 13:48:53 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 13:53:53 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 13:58:53 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 13:58:57 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:03:58 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:04:08 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:09:10 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:09:14 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:14:15 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:14:17 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:19:19 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:19:22 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:24:24 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:24:27 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:29:29 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:29:34 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:34:35 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:34:38 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:39:39 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:39:42 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:44:45 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:44:47 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:49:49 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:49:59 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:55:01 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 14:55:03 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:00:05 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:00:09 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:05:11 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:05:13 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:10:15 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:10:18 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:15:20 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:15:23 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:20:25 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:20:41 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:25:44 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:26:07 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:31:09 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:31:12 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:36:14 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:36:17 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:41:19 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:41:22 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:46:24 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:46:36 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:51:38 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:51:42 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:56:44 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 15:56:53 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:01:55 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:01:58 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:07:00 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:07:02 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:12:04 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:12:07 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:17:08 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:17:11 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:22:13 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:22:22 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:25:19 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 16:30:19 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:30:22 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:35:22 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 16:35:25 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 16:40:25 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:40:48 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:45:48 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 16:45:51 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 16:50:52 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:50:54 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 16:55:54 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4266;
+====================
+
+Time: 2024-08-26 17:00:55 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:00:58 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:06:00 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:06:03 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:11:05 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:11:58 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:17:00 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:17:02 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:22:04 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:22:09 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:27:12 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:27:19 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:32:20 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:32:30 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:37:32 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:37:35 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:42:37 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:42:40 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:47:42 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:47:51 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:52:53 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:52:56 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:57:58 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 17:58:03 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:03:05 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:03:08 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:08:09 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:08:22 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:13:24 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:13:40 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:18:42 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:18:45 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:23:47 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:23:50 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:28:52 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:29:28 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:34:30 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:34:39 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:39:41 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:39:44 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:44:46 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:44:49 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:49:51 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:49:53 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:54:55 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 18:55:00 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 19:00:02 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 19:00:05 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 19:05:07 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 19:05:10 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 19:10:12 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 19:10:14 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 19:15:16 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 19:15:19 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 19:20:21 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 19:20:23 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 19:25:25 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 21:13:17 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4310;
+====================
+
+Time: 2024-08-26 21:18:19 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4310;
+====================
+

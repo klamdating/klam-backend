@@ -1,0 +1,76 @@
+Time: 2024-08-23 12:40:32 PM
+
+Duration: 13.488
+
+IP Address: ::ffff:127.0.0.1
+
+URL: /getStages?page=1&limit=3
+
+Method: GET
+
+Bearer Token: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2FnYXBpbW91YXBwLmNvbS9hcGkvYXBpTG9naW4iLCJpYXQiOjE3MjQ0MTYzODUsImV4cCI6MTcyNzQxNjM4NSwibmJmIjoxNzI0NDE2Mzg1LCJqdGkiOiJkRkZhVUcxNDFhRzZLRkxJIiwic3ViIjoiNDE1MSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.t_x1xT5n_J2RmcHB7pb0pgJMmLURNWOZh7DrBAsm0fg
+
+Input: {}
+
+Output: {"success":true,"message":"SUCCESS","results":{"docs":[{"stageId":15,"arn":"arn:aws:ivs:ap-south-1:841689160409:stage/rp03U89KHqoB","name":"ilohefmiju-392","title":"ssss","roomIdentifier":"arn:aws:ivschat:ap-south-1:841689160409:room/l9fm5HVCNUiO","roomId":"l9fm5HVCNUiO","userId":null,"fullName":null,"thumb":null,"imageUrl":"https://agapimouapp.com/public/uploads/users/null/null"},{"stageId":13,"arn":"arn:aws:ivs:ap-south-1:841689160409:stage/Zm3bz9wLTUuU","name":"kuklavbeek-415","title":"Pankaj","roomIdentifier":"arn:aws:ivschat:ap-south-1:841689160409:room/KcMquvazw0ce","roomId":"KcMquvazw0ce","userId":415,"fullName":"Neeraj","thumb":"thumb-1715329743.jpg","imageUrl":"https://agapimouapp.com/public/uploads/users/415/thumb-1715329743.jpg"},{"stageId":9,"arn":"arn:aws:ivs:ap-south-1:841689160409:stage/PkkEDo4DCyU1","name":"kiascetuop-415","title":"Pankaj","roomIdentifier":"arn:aws:ivschat:ap-south-1:841689160409:room/wJkkzEavAlFF","roomId":"wJkkzEavAlFF","userId":null,"fullName":null,"thumb":null,"imageUrl":"https://agapimouapp.com/public/uploads/users/null/null"}],"totalDocs":5,"limit":3,"page":1,"totalPages":2,"prevPage":null,"nextPage":2}}
+
+
+====================
+
+Time: 2024-08-23 12:42:18 PM
+
+Duration: 5.319
+
+IP Address: ::ffff:127.0.0.1
+
+URL: /getTokenZego
+
+Method: POST
+
+Bearer Token: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2FnYXBpbW91YXBwLmNvbS9hcGkvYXBpTG9naW4iLCJpYXQiOjE3MjQ0MTYzODUsImV4cCI6MTcyNzQxNjM4NSwibmJmIjoxNzI0NDE2Mzg1LCJqdGkiOiJkRkZhVUcxNDFhRzZLRkxJIiwic3ViIjoiNDE1MSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.t_x1xT5n_J2RmcHB7pb0pgJMmLURNWOZh7DrBAsm0fg
+
+Input: {"userId":"15","roomId":"123"}
+
+Output: {"success":true,"message":"Token created successfully.","results":{"token":"04AAAAAGbIkboAEHRqa2s5bW85NXViMWdiYncAsJD7aSueusDRTUhfooujSZm39IdQe3yMOpnJFalRDxuNy4Hh0t6FHYx6fgjFBC0Mqk8WDSECZEbfBtOBHU04+ptRs3Q2SVDCYuLePZGWRdx1EZfeRdoDwv/CDeGvQXYCyMmobpdIDSuf6g8M41hNx+7up3FwBmla4OxPVP/5sD0KpHv02AHsHL5lNzZaTJQ8QJ9K/Puy+iTTv2gwieCwGVYXwfpkBR/Wdsy79WDlgbdu"}}
+
+
+====================
+
+Time: 2024-08-23 12:42:25 PM
+
+Duration: 1.434
+
+IP Address: ::ffff:127.0.0.1
+
+URL: /getTokenZego
+
+Method: POST
+
+Bearer Token: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2FnYXBpbW91YXBwLmNvbS9hcGkvYXBpTG9naW4iLCJpYXQiOjE3MjQ0MTYzODUsImV4cCI6MTcyNzQxNjM4NSwibmJmIjoxNzI0NDE2Mzg1LCJqdGkiOiJkRkZhVUcxNDFhRzZLRkxJIiwic3ViIjoiNDE1MSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.t_x1xT5n_J2RmcHB7pb0pgJMmLURNWOZh7DrBAsm0fg
+
+Input: {"userId":"15","roomId":"123"}
+
+Output: {"success":true,"message":"Token created successfully.","results":{"token":"04AAAAAGbIkcEAEGdzdGJyMGlsZnRjMzU2b3AAoCicQ4vL0/jHbd0wHIM/ynBvGBi+XFYbOUM+V6P0J2xv6FMVY5ufRaWhmOxYnOYEuUmBGFU4xX7p3Kcbg11HF8BBZkd0IgtdDdXw7igyYG58Zwu4ZMr4gxz6LVNEIMegIyNFT3M144Itjb986sl8xU0VxaGvQZFNDFMWs30zTC0ySBz+p/QlKVa8TsC1zb3lAKkGdo6aZmmolZ59IMceHhA="}}
+
+
+====================
+
+Time: 2024-08-23 12:42:49 PM
+
+Duration: 1.322
+
+IP Address: ::ffff:127.0.0.1
+
+URL: /getTokenZego
+
+Method: POST
+
+Bearer Token: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2FnYXBpbW91YXBwLmNvbS9hcGkvYXBpTG9naW4iLCJpYXQiOjE3MjQ0MTYzODUsImV4cCI6MTcyNzQxNjM4NSwibmJmIjoxNzI0NDE2Mzg1LCJqdGkiOiJkRkZhVUcxNDFhRzZLRkxJIiwic3ViIjoiNDE1MSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.t_x1xT5n_J2RmcHB7pb0pgJMmLURNWOZh7DrBAsm0fg
+
+Input: {"userId":"15","roomId":"123"}
+
+Output: {"success":true,"message":"Token created successfully.","results":{"token":"04AAAAAGbIkdkAEDZsOTR1aHpncXBwa205ZXEAsOqWnIsmkWdiFKE2oh2QVcqSYtEDW1ERgu98IGXJu4ZG96PMjZwfs2DfJYWstUH0IBXKhBrjpHGOpUUUtH2L4aODSQ6QNbYcic2LbMffTSmad/0ns58EQUkqMyvZjIrI2q+pI0eusS65SpAD6JjSTVwQI9Fh+02UnEWXwQ6avvznsbldSsWkFFPMdI+JptVo+kYMMXqr5ZPDlONDlY5dMV+TgNu8p51kIiaYnz2gsKxt"}}
+
+
+====================
+

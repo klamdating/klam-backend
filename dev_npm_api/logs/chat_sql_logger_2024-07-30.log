@@ -1,0 +1,10 @@
+Time: 2024-07-30 11:45:15 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4269;
+====================
+
+Time: 2024-07-30 11:45:24 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4269;
+====================
+

@@ -27,7 +27,8 @@ class CmsController extends Controller
 
         $lang = (isset($request->lang) ? $request->lang : "en");
         checkLocale($lang);
-        
+
+        $url = $_SERVER['SERVER_NAME'] . $_SERVER['REQUEST_URI'];
     }
 
     public function getCmsPage($slug)

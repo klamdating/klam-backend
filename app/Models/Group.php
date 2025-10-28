@@ -1,45 +1,32 @@
 <?php
 
-namespace App\Models;
-
-use Illuminate\Database\Eloquent\Model;
-
 /**
- * Class Group
- *
+ * Created by Reliese Model.
+ * Date: Wed, 04 Dec 2019 12:56:29 +0000.
+ */
+
+namespace App\Models;
+use Illuminate\Database\Eloquent\Model;
+/**
+ * Class UsersMedia
+ * 
  * @property int $id
- * @property string $name
- * @property \Carbon\Carbon|null $created_at
- * @property \Carbon\Carbon|null $updated_at
+ * @property int $user_id
+ * @property int $media_type
+ * @property string $file
+ * @property \Carbon\Carbon $created_at
+ * @property \Carbon\Carbon $updated_at
+ * 
+ * @property \App\User $user
  *
- * @package App\Models
+ * @package App
  */
 class Group extends Model
 {
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'groups';
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array
-     */
-    protected $fillable = [
-        'name', // Add columns as per your groups table
-    ];
+	protected $table = 'groups';
+    protected $primaryKey = 'id';
 
-    // By default, primary key is 'id', so no need to specify it
 
-    // If your table does not use timestamps:
-    // public $timestamps = false;
 
-    // Example relation if groups belong to users or vice versa
-    // public function users()
-    // {
-    //     return $this->hasMany(User::class);
-    // }
 }

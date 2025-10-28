@@ -1,0 +1,5 @@
+Time: 2024-09-15 02:30:07 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4244;
+====================
+

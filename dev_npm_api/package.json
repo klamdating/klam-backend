@@ -1,0 +1,36 @@
+{
+  "name": "agapi-mou",
+  "version": "1.0.1",
+  "description": "Socket chat, voice & video calls, live streaming with comments",
+  "main": "server.js",
+  "scripts": {
+    "test": "standard",
+    "start": "nodemon server.js",
+    "pm": "pm2 start ecosystem.config.js --node-args='--inspect-brk'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@aws-sdk/client-ivs-realtime": "^3.502.0",
+    "@aws-sdk/client-ivschat": "^3.502.0",
+    "chance": "^1.1.11",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.1",
+    "express": "^4.18.1",
+    "express-validator": "^6.14.2",
+    "firebase-admin": "^11.0.1",
+    "jsonwebtoken": "^8.5.1",
+    "lodash": "^4.17.21",
+    "moment": "^2.29.4",
+    "morgan": "^1.10.0",
+    "mysql2": "^3.9.1",
+    "sequelize": "^6.35.2",
+    "socket.io": "^4.5.2",
+    "twilio": "^4.15.0",
+    "util": "^0.12.5"
+  },
+  "devDependencies": {
+    "standard": "*"
+  }
+}

@@ -1,0 +1,10 @@
+Time: 2025-10-02 15:23:02 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 24;
+====================
+
+Time: 2025-10-02 15:23:14 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 24;
+====================
+

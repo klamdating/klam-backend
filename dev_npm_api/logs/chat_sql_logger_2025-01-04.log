@@ -1,0 +1,30 @@
+Time: 2025-01-04 07:25:56 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-01-04 07:26:00 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-01-04 07:26:04 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-01-04 07:26:07 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-01-04 07:26:09 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-01-04 07:26:11 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 18;
+====================
+

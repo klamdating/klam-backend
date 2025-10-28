@@ -5,7 +5,8 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\Nationality;
-
+use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\NationalityExport;
 use Illuminate\Support\Facades\Request as Input;
 
 use Illuminate\Http\Request;
@@ -19,6 +20,11 @@ class NationalityController extends Controller
         $this->middleware('auth:admin');
         $this->paginate = Config::get('constants.ADMIN_PAGINATION_LIMIT');
     }
+
+        public function exportExcel()
+        {
+            return Excel::download(new NationalityExport, 'nationality.xlsx');
+        }
 
     public function index(Request $request)
     {
@@ -65,7 +71,7 @@ class NationalityController extends Controller
                 $searchVariable =   array_merge($searchVariable, array($fieldName => $fieldValue));
             }
         }
-        $sortBy = (Input::get('sortBy')) ? Input::get('sortBy') : 'updated_at';
+        $sortBy = (Input::get('sortBy')) ? Input::get('sortBy') : 'id';
         $order  = (Input::get('order')) ? Input::get('order')   : 'desc';
 
         $result =   $DB->select('*')

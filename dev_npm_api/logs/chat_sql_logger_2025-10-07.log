@@ -1,0 +1,5 @@
+Time: 2025-10-07 08:57:43 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 13;
+====================
+

@@ -3,28 +3,19 @@
 namespace App\Http\Controllers\frontend;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
+
+use Illuminate\Support\Facades\Request as Input;
+
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use Response,Hash,DB,App,Config,Validator,Session,Redirect,URL,Auth,File;
 
 class PagesController extends Controller
 {
-    /**
-     * Display a CMS page based on slug.
-     *
-     * @param  string  $slug
-     * @return \Illuminate\View\View|\Illuminate\Http\Response
-     */
-    public function index(string $slug)
-    {
-        $data = DB::table('cms_pages')->where('slug', $slug)->first();
-
-        if (!$data) {
-            // Return 404 if page not found
-            abort(404, 'Page not found.');
-        }
-
-        $pageTitle = 'Agapi Mou : ' . $data->title;
-
-        return view('frontend.pages.cms_pages', compact('data', 'pageTitle'));
+    public function index($slug){
+        $data = DB::table('cms_pages')->where('slug',$slug)->first();
+		$pageTitle = 'Klam Mou : '.$data->title;
+        return view('frontend.pages.privacy-policy',compact('data', 'pageTitle'));
     }
+
 }

@@ -1,8 +1,13 @@
 <!DOCTYPE html>
-    <html lang="en">
+
+    <html>
+
     <head>
+
         <meta charset="UTF-8">
+
     	<title>{{ env('APP_NAME') }}</title>
+
         <link href={{ asset('/images/favicon-32x32.png') }} rel=icon sizes=32x32 type=image/png>
 
         <link href={{ asset('/images/favicon-16x16.png') }} rel=icon sizes=16x16 type=image/png>
@@ -17,44 +22,53 @@
 
         <!-- Bootstrap Styles-->
 
-	    <link href="{{ asset('public/assets/css/bootstrap.css') }}" rel="stylesheet" />
+	    <link href="{{ asset('/assets/css/bootstrap.css') }}" rel="stylesheet" />
 
 	    <!-- FontAwesome Styles-->
 
-	    <link href="{{ asset('public/assets/css/font-awesome.css') }}" rel="stylesheet" />
-	    <link href="{{ asset('public/assets/css/custom-styles.css') }}" rel="stylesheet" />
+	    <link href="{{ asset('/assets/css/font-awesome.css') }}" rel="stylesheet" />
+
+	    <!-- Morris Chart Styles-->
+
+	    <!--<link href="{{ asset('assets/js/morris/morris-0.4.3.min.css') }}" rel="stylesheet" />-->
+
+	    <!-- Custom Styles-->
+
+	    <link href="{{ asset('/assets/css/custom-styles.css') }}" rel="stylesheet" />
 
 	    <!-- Google Fonts-->
 
 	    <link href='https://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css' />
 
+	    <!--<link rel="stylesheet" href="{{ asset('assets/js/Lightweight-Chart/cssCharts.css') }}">-->
+
 
 
 	    <!-- REQUIRED JS SCRIPTS -->
 
-		<script src="{{ asset('public/assets/js/jquery-1.10.2.js') }}"></script>
+		<script src="{{ asset('/assets/js/jquery-1.10.2.js') }}"></script>
 
 	    <!-- Bootstrap Js -->
 
-	    <script src="{{ asset('public/assets/js/bootstrap.min.js') }}"></script>
+	    <script src="{{ asset('/assets/js/bootstrap.min.js') }}"></script>
 
 
 
-	    <link href="{{ asset('public/css/toastr.min.css') }}" rel="stylesheet">
+	    <link href="{{ asset('/css/toastr.min.css') }}" rel="stylesheet">
 
-	    <script src="{{ asset ('public/js/toastr.min.js') }}"></script>
-
-		
+	    <script src="{{ asset ('/js/toastr.min.js') }}"></script>
 
 		
 
-		<script src="{{ asset ('public/js/admin/jquery.validate.min.js') }}?id=<?php echo rand();  ?>"></script>
+		
 
-		<script src="{{ asset ('public/js/admin/jquery.validate_custom.min.js') }}?id=<?php echo rand();  ?>"></script>
+		<script src="{{ asset ('/js/admin/jquery.validate.min.js') }}?id=<?php echo rand();  ?>"></script>
+
+		<script src="{{ asset ('/js/admin/jquery.validate_custom.min.js') }}?id=<?php echo rand();  ?>"></script>
 
 		
 
-	    <link href="{{ asset('public/assets/css/admin-custom.css') }}" rel="stylesheet">
+	    <link href="{{ asset('/assets/css/admin-custom.css') }}" rel="stylesheet">
 
     </head>
 
@@ -64,7 +78,7 @@
 
             <div class="login-logo">
 
-				<img src="{{ asset('public/images/logo.png')}}" alt="Logo" width="200" />
+				<img src="{{ asset('/images/logo.png')}}" alt="Logo" width="200" />
 
             </div>
 

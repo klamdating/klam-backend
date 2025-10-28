@@ -1,0 +1,130 @@
+Time: 2024-10-05 04:20:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 9;
+====================
+
+Time: 2024-10-05 04:25:36 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 9;
+====================
+
+Time: 2024-10-05 04:25:38 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 9;
+====================
+
+Time: 2024-10-05 04:30:43 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 9;
+====================
+
+Time: 2024-10-05 04:30:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 9;
+====================
+
+Time: 2024-10-05 04:32:15 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='9') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='9')  or (to_id ='9' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-10-05 04:32:15 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='9' and i.status = '0'
+====================
+
+Time: 2024-10-05 04:32:15 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='9') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-10-05 04:33:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 9;
+====================
+
+Time: 2024-10-05 06:41:08 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2024-10-05 06:46:05 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='10') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='10')  or (to_id ='10' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-10-05 06:46:05 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='10' and i.status = '0'
+====================
+
+Time: 2024-10-05 06:46:05 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='10') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-10-05 06:51:05 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2024-10-05 06:51:08 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2024-10-05 06:56:10 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2024-10-05 06:56:13 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2024-10-05 07:01:15 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2024-10-05 07:01:18 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2024-10-05 07:06:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2024-10-05 07:06:22 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2024-10-05 07:11:24 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2024-10-05 07:11:26 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2024-10-05 07:16:28 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2024-10-05 07:16:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2024-10-05 07:16:41 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+

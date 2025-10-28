@@ -12,10 +12,10 @@ class BroadcastServiceProvider extends ServiceProvider
      *
      * @return void
      */
-    public function boot(): void
+    public function boot()
     {
         Broadcast::routes();
 
-        // No require_once or manual include needed here.
+        require base_path('routes/channels.php');
     }
 }

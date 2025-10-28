@@ -8,12 +8,12 @@
         "php": "^8.1",
         "firebase/php-jwt": "^6.9",
         "guzzlehttp/guzzle": "^7.2",
-        "jenssegers/imagehash": "^0.10.0",
         "laravel/framework": "^10.10",
         "laravel/sanctum": "^3.3",
         "laravel/tinker": "^2.8",
         "laravelcollective/html": "^6.4",
         "maatwebsite/excel": "^3.1",
+        "stripe/stripe-php": "^17.6",
         "tymon/jwt-auth": "^2.0"
     },
     "require-dev": {

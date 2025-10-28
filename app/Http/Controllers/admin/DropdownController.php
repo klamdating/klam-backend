@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\Setting;
 use App\Models\Interest;
+use App\Exports\DynamicTableExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 use Illuminate\Support\Facades\Request as Input;
 
@@ -20,6 +22,15 @@ class DropdownController extends Controller
         $this->middleware('auth:admin');
         $this->paginate = Config::get('constants.ADMIN_PAGINATION_LIMIT');
     }
+
+    public function exportExcel($name)
+{
+    if (!\Schema::hasTable($name)) {
+        abort(404, 'Table not found.');
+    }
+    return Excel::download(new DynamicTableExport($name), $name . '.xlsx');
+}
+
 
     public function add($type, Request $request)
     {
@@ -51,6 +62,9 @@ class DropdownController extends Controller
         }
         else if ($type == "questions") {
             $permission = 'QUESTION_ADD';
+        }
+        else if ($type == "specializations") {
+            $permission = 'SPECIALIZATION_ADD';
         }
 
         if (Auth::user()->hasPermission($permission) || Auth::user()->role_id == 2) {
@@ -121,6 +135,9 @@ class DropdownController extends Controller
         } else if ($type == "questions") {
             $permission = 'QUESTION_LIST';
         }
+        else if ($type == "specializations") {
+            $permission = 'SPECIALIZATION_LIST';
+        }
 
         if (Auth::user()->hasPermission($permission) || Auth::user()->role_id == 2) {
             $DB = DB::table($type);
@@ -166,7 +183,7 @@ class DropdownController extends Controller
                     $searchVariable =   array_merge($searchVariable, array($fieldName => $fieldValue));
                 }
             }
-            $sortBy = ($request->sortBy) ? $request->sortBy : 'updated_at';
+            $sortBy = ($request->sortBy) ? $request->sortBy : 'id';
             $order  = ($request->order) ? $request->order  : 'desc';
             $result = $DB->orderBy($sortBy, $order)->paginate($this->paginate);
             $complete_string        =   Input::query();
@@ -183,6 +200,7 @@ class DropdownController extends Controller
 
     public function edit($Id, $type, Request $request)
     {
+        $permission ='';
         if ($type == "body_types") {
             $permission = 'BODY_TYPE_EDIT';
         } else if ($type == "drinking") {
@@ -208,6 +226,8 @@ class DropdownController extends Controller
             $permission = 'DIETARY_EDIT';
         }else if ($type == "questions") {
             $permission = 'QUESTION_EDIT';
+        }else if ($type == "specializations") {
+            $permission = 'SPECIALIZATION_EDIT';
         }
 
         if (Auth::user()->hasPermission($permission) || Auth::user()->role_id == 2) {
@@ -275,6 +295,9 @@ class DropdownController extends Controller
             $permission = 'DIETARY_CHANGE_STATUS';
         }else if ($type == "questions") {
             $permission = 'QUESTION_CHANGE_STATUS';
+        }
+        else if ($type == "specializations") {
+            $permission = 'SPECIALIZATION_CHANGE_STATUS';
         }
 
         if (Auth::user()->hasPermission($permission) || Auth::user()->role_id == 2) {

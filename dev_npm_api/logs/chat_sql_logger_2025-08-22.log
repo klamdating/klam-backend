@@ -1,0 +1,3835 @@
+Time: 2025-08-22 05:08:26 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:08:26 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:09:27 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:09:28 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:10:28 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:10:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:11:31 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:11:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:12:31 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '64') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '64')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '64')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '64' AND i.status = 2) OR (to_id = '64' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:12:31 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '64' OR i.from_id = '64')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '64' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:12:31 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='64') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:12:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:12:34 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '64') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '64')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '64')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '64' AND i.status = 2) OR (to_id = '64' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:12:34 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '64' OR i.from_id = '64')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '64' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:12:34 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='64') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:12:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:13:34 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:13:35 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:14:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:14:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:14:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:14:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:14:58 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:15:58 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:15:59 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:16:49 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:16:49 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:17:49 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:17:50 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:18:12 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:19:12 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:19:12 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:19:13 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:19:13 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:19:14 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:19:14 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:19:14 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:19:40 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:19:40 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:19:40 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:20:13 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:20:16 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:21:16 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:21:16 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:21:16 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:21:17 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:21:17 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:21:18 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:21:21 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:21:42 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:21:43 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:21:43 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:21:43 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:22:10 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:22:10 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:22:10 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:22:12 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:22:12 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:22:12 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:22:24 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:22:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:22:39 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:22:39 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:22:39 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:22:55 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:22:55 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:22:55 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:22:58 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:22:58 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:22:58 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:22:59 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:22:59 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:22:59 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:23:00 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:23:00 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:23:00 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:23:30 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:23:30 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:23:30 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:23:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:23:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:23:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:23:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:24:05 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.user_id) left join users sender on (sender.id=m.other_user_id) WHERE invitation_id = 64 and Not FIND_IN_SET('65', deleted_id) AND block_id !='65' order by m.id asc;
+====================
+
+Time: 2025-08-22 05:24:06 AM
+
+UPDATE `messages` SET `read_status` = 1 WHERE block_id = '' and `messages`.`invitation_id` = '64' and `messages`.`user_id` = '5'; 
+====================
+
+Time: 2025-08-22 05:24:06 AM
+
+UPDATE `invitations` SET `read_status` = 1 where `invitations`.`id` = '64' and last_message_from ='5'; 
+====================
+
+Time: 2025-08-22 05:24:06 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '64'; 
+====================
+
+Time: 2025-08-22 05:24:11 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:24:11 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:24:11 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:24:36 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:24:37 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:24:37 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:24:37 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:24:37 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:25:37 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:25:39 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:26:39 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:26:40 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:26:40 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:26:40 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:26:40 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:27:40 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:27:40 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:27:40 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:27:41 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:27:42 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:27:42 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:27:42 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:27:42 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:27:43 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:27:43 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:27:43 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:27:43 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:28:43 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:28:44 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:28:46 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:28:46 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:28:46 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:28:49 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:28:49 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:28:49 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:29:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:29:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:29:46 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:29:46 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:29:46 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:30:16 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:30:18 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:30:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:30:19 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:30:19 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:30:19 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:30:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:30:20 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:30:20 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:30:20 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:30:20 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:30:20 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:30:20 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:30:25 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:30:25 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:30:25 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:30:27 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:30:27 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:30:27 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:30:28 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:30:28 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:30:28 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:30:32 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:31:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:31:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:31:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:31:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:31:34 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:31:34 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:31:34 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:31:35 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:31:35 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:31:35 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:31:40 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:31:43 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:31:43 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:31:43 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:32:41 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:32:41 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:32:41 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:32:41 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:32:41 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:32:41 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:32:41 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:32:42 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:32:42 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:32:42 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:32:43 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:32:43 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:32:43 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:33:04 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:33:04 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:33:04 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:33:05 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:33:05 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:33:05 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:33:06 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:33:06 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:33:06 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:33:07 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '5') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '5')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '5')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '5' AND i.status = 2) OR (to_id = '5' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:33:07 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '5' OR i.from_id = '5')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '5' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:33:07 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:33:13 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:33:31 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:33:31 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:33:31 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:33:32 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:33:32 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:33:32 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:33:34 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:33:34 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:33:34 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:33:35 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:33:35 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:33:35 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:33:36 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:33:36 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:33:36 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:33:40 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:33:40 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:33:40 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:34:13 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:34:14 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:34:15 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:34:15 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:34:15 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:35:15 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:35:15 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:35:15 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:35:15 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:35:15 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:35:40 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:36:25 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:36:25 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:36:25 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:36:27 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:36:27 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:36:27 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:36:29 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:36:29 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:36:29 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:36:40 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:36:41 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:36:55 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:37:05 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:38:03 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:38:03 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:38:03 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:38:05 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:38:06 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:38:06 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:38:06 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:38:06 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:38:37 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:38:37 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:38:37 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:39:05 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:39:05 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:39:05 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:39:05 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:39:05 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:39:05 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:39:05 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:39:05 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:39:05 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:39:05 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:39:17 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:40:18 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:40:18 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:40:18 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:40:18 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:40:18 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:40:18 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:40:18 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:40:18 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:40:19 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:40:19 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:40:19 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:40:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:40:19 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:40:19 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:40:19 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:41:19 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:41:21 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:41:47 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:41:47 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:41:47 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:42:21 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:42:22 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:42:22 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:42:22 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:42:22 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:43:04 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:43:06 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:43:07 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:43:10 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:43:10 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:43:10 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:43:10 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:43:10 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:43:10 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:43:10 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:43:23 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:43:23 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '65') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '65')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '65')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '65' AND i.status = 2) OR (to_id = '65' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:43:23 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '65' OR i.from_id = '65')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '65' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:43:23 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='65') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:44:17 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:44:33 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:44:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 60;
+====================
+
+Time: 2025-08-22 05:45:02 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 60;
+====================
+
+Time: 2025-08-22 05:45:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 60;
+====================
+
+Time: 2025-08-22 05:45:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:45:31 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:45:43 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:46:36 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:46:45 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:46:58 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:47:16 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:47:57 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:47:57 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 12;
+====================
+
+Time: 2025-08-22 05:48:08 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 12;
+====================
+
+Time: 2025-08-22 05:48:43 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 12;
+====================
+
+Time: 2025-08-22 05:48:44 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 05:49:44 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:49:45 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:50:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:50:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:50:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:50:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 60;
+====================
+
+Time: 2025-08-22 05:50:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 12;
+====================
+
+Time: 2025-08-22 05:50:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 05:50:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:50:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 12;
+====================
+
+Time: 2025-08-22 05:50:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 60;
+====================
+
+Time: 2025-08-22 05:50:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:50:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:50:47 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 05:51:48 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:51:48 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:51:48 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:51:48 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:51:49 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:51:49 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:52:06 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 05:52:24 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 05:52:25 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:53:07 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:53:36 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:53:37 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 05:54:16 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 05:54:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 05:54:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 05:54:39 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '10') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '10')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '10')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '10' AND i.status = 2) OR (to_id = '10' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:54:39 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '10' OR i.from_id = '10')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '10' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:54:39 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='10') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:54:54 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '10') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '10')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '10')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '10' AND i.status = 2) OR (to_id = '10' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:54:54 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '10' OR i.from_id = '10')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '10' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:54:54 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='10') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:55:21 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '10') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '10')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '10')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '10' AND i.status = 2) OR (to_id = '10' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:55:21 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '10' OR i.from_id = '10')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '10' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:55:21 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='10') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:55:30 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 05:55:30 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 60;
+====================
+
+Time: 2025-08-22 05:55:30 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:55:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 05:55:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 60;
+====================
+
+Time: 2025-08-22 05:55:31 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '10') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '10')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '10')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '10' AND i.status = 2) OR (to_id = '10' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:55:31 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '10' OR i.from_id = '10')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '10' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:55:31 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='10') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:55:31 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '10') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '10')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '10')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '10' AND i.status = 2) OR (to_id = '10' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:55:31 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '10' OR i.from_id = '10')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '10' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:55:31 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='10') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:55:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:55:32 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '10') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '10')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '10')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '10' AND i.status = 2) OR (to_id = '10' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 05:55:32 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '10' OR i.from_id = '10')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '10' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 05:55:32 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='10') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 05:56:31 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:56:31 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:56:31 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 05:56:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 05:56:33 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:56:33 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:57:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:57:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 05:57:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 60;
+====================
+
+Time: 2025-08-22 05:57:33 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 60;
+====================
+
+Time: 2025-08-22 05:57:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 05:57:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:58:34 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:58:34 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 12;
+====================
+
+Time: 2025-08-22 05:58:34 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:58:34 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 05:58:34 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:58:34 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:58:34 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 05:58:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:58:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 05:58:35 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:58:35 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 05:58:35 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 05:58:35 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 12;
+====================
+
+Time: 2025-08-22 05:58:35 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 05:59:09 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 05:59:27 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-08-22 06:00:05 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:00:24 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:00:27 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '10') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '10')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '10')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '10' AND i.status = 2) OR (to_id = '10' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 06:00:27 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '10' OR i.from_id = '10')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '10' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 06:00:27 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='10') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 06:00:53 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '10') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '10')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '10')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '10' AND i.status = 2) OR (to_id = '10' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 06:00:53 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '10' OR i.from_id = '10')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '10' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 06:00:53 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='10') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 06:01:25 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:01:25 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 06:01:26 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 06:01:26 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:02:26 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:02:26 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:02:26 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 12;
+====================
+
+Time: 2025-08-22 06:02:26 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:02:27 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:02:27 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 12;
+====================
+
+Time: 2025-08-22 06:02:27 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:02:29 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:02:30 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '10') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '10')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '10')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '10' AND i.status = 2) OR (to_id = '10' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 06:02:30 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '10' OR i.from_id = '10')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '10' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 06:02:30 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='10') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 06:03:30 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 06:03:31 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '10') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '10')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '10')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '10' AND i.status = 2) OR (to_id = '10' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 06:03:31 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '10' OR i.from_id = '10')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '10' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 06:03:31 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='10') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 06:03:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 06:03:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-08-22 06:04:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:04:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:04:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 60;
+====================
+
+Time: 2025-08-22 06:04:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 06:04:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:04:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:04:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:04:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:04:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 12;
+====================
+
+Time: 2025-08-22 06:04:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 06:04:33 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 60;
+====================
+
+Time: 2025-08-22 06:04:33 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:04:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:04:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 06:04:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:04:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 06:04:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 12;
+====================
+
+Time: 2025-08-22 06:04:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:05:02 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-08-22 06:05:20 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:06:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:06:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:06:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 06:06:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:06:21 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 06:06:21 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:06:21 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:06:23 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:06:23 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:06:23 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:06:35 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:07:35 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 12;
+====================
+
+Time: 2025-08-22 06:07:35 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 60;
+====================
+
+Time: 2025-08-22 06:07:35 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 06:07:35 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:07:35 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:07:36 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 12;
+====================
+
+Time: 2025-08-22 06:07:36 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 06:07:36 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 60;
+====================
+
+Time: 2025-08-22 06:07:36 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:07:37 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:08:37 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:08:38 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:09:38 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:09:38 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 12;
+====================
+
+Time: 2025-08-22 06:09:38 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:09:38 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 06:09:38 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 60;
+====================
+
+Time: 2025-08-22 06:09:38 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:09:38 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:09:39 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 60;
+====================
+
+Time: 2025-08-22 06:09:39 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 06:09:39 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:09:39 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:09:39 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:09:39 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 12;
+====================
+
+Time: 2025-08-22 06:09:39 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:10:28 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 12;
+====================
+
+Time: 2025-08-22 06:10:28 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:10:28 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:10:28 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:10:28 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:10:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 60;
+====================
+
+Time: 2025-08-22 06:10:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:10:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 31;
+====================
+
+Time: 2025-08-22 06:10:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 65;
+====================
+
+Time: 2025-08-22 06:12:40 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:12:41 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '10') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '10')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '10')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '10' AND i.status = 2) OR (to_id = '10' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 06:12:41 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '10' OR i.from_id = '10')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '10' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 06:12:41 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='10') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 06:13:41 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:15:43 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:15:46 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '10') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '10')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '10')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '10' AND i.status = 2) OR (to_id = '10' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 06:15:46 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '10' OR i.from_id = '10')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '10' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 06:15:46 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='10') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 06:16:46 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:17:03 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:17:14 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '10') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '10')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '10')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '10' AND i.status = 2) OR (to_id = '10' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 06:17:14 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '10' OR i.from_id = '10')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '10' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 06:17:14 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='10') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 06:17:29 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '10') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '10')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '10')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '10' AND i.status = 2) OR (to_id = '10' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 06:17:29 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '10' OR i.from_id = '10')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '10' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 06:17:29 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='10') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 06:18:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:23:39 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-08-22 06:23:39 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-08-22 06:23:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-08-22 06:24:08 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-08-22 06:24:09 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:24:11 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '10') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '10')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '10')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '10' AND i.status = 2) OR (to_id = '10' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 06:24:11 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '10' OR i.from_id = '10')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '10' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 06:24:11 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='10') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 06:25:09 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-08-22 06:25:10 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-08-22 06:25:22 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:25:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 10;
+====================
+
+Time: 2025-08-22 06:25:33 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:25:50 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '64') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '64')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '64')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '64' AND i.status = 2) OR (to_id = '64' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 06:25:50 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '64' OR i.from_id = '64')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '64' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 06:25:50 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='64') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 06:25:52 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '64') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '64')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '64')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '64' AND i.status = 2) OR (to_id = '64' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 06:25:52 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '64' OR i.from_id = '64')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '64' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 06:25:52 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='64') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 06:25:52 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '64') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '64')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '64')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '64' AND i.status = 2) OR (to_id = '64' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 06:25:52 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '64' OR i.from_id = '64')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '64' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 06:25:52 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='64') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 06:25:53 AM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '64') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '64')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '64')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '64' AND i.status = 2) OR (to_id = '64' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-08-22 06:25:53 AM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '64' OR i.from_id = '64')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '64' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-08-22 06:25:53 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='64') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-08-22 06:26:06 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-08-22 06:26:06 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-08-22 06:26:06 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 64;
+====================
+
+Time: 2025-08-22 06:26:06 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 10;
+====================
+

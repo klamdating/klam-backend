@@ -1,0 +1,180 @@
+Time: 2025-01-25 04:39:52 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:39:52 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:40:50 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:40:55 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:41:01 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:41:01 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:41:01 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:41:01 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:41:51 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:42:10 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='14') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='14')  or (to_id ='14' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2025-01-25 04:42:10 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='14' and i.status = '0'
+====================
+
+Time: 2025-01-25 04:42:10 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='14') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-01-25 04:42:10 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='14') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='14')  or (to_id ='14' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2025-01-25 04:42:10 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='14' and i.status = '0'
+====================
+
+Time: 2025-01-25 04:42:10 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='14') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-01-25 04:42:18 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='14') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='14')  or (to_id ='14' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2025-01-25 04:42:18 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='14' and i.status = '0'
+====================
+
+Time: 2025-01-25 04:42:18 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='14') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-01-25 04:42:26 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:42:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:42:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:42:41 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:42:41 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:43:47 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:43:48 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:43:53 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:43:54 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:44:00 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:44:00 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:44:16 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 04:44:17 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 14;
+====================
+
+Time: 2025-01-25 10:03:01 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 5;
+====================
+
+Time: 2025-01-25 10:03:42 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='5') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='5')  or (to_id ='5' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2025-01-25 10:03:42 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='5' and i.status = '0'
+====================
+
+Time: 2025-01-25 10:03:42 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='5') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-01-25 10:07:21 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 5;
+====================
+

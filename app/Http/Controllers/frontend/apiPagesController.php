@@ -3,25 +3,23 @@
 namespace App\Http\Controllers\frontend;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\DB;
+use App\Models\User;
 
-class ApiPagesController extends Controller
+use Illuminate\Support\Facades\Request as Input; 
+
+use Illuminate\Http\Request;
+use Response,Hash,DB,App,Config,Validator,Session,Redirect,URL,Auth,File;
+
+class apiPagesController extends Controller
 {
-    /**
-     * Display CMS page content based on slug.
-     *
-     * @param  string  $slug
-     * @return \Illuminate\View\View|\Illuminate\Http\Response
-     */
-    public function index(string $slug)
-    {
-        $data = DB::table('cms_pages')->where('slug', $slug)->first();
-
-        if (!$data) {
-            // Return 404 if page not found
-            abort(404, 'Page not found.');
-        }
-
-        return view('apiPage', compact('data'));
+	public function __construct(){
+       
     }
+
+    public function index($slug){
+        $data = DB::table('cms_pages')->where('slug',$slug)->first();
+
+        return view('apiPage',compact('data'));
+    }
+
 }

@@ -63,6 +63,16 @@ class User extends Authenticatable implements JWTSubject
     {
         return $this->hasMany(UserPhotos::class)->orderBy('is_primary', 'desc');
     }
+    public function coachRatingsGiven()
+    {
+        return $this->hasMany(CoachRating::class, 'user_id');
+    }
+
+    public function ratingsReceived()
+    {
+        return $this->hasMany(CoachRating::class, 'coach_id');
+    }
+
     public function likes(): HasMany
     {
         return $this->hasMany(Like::class)->where('action', 'like');
@@ -74,6 +84,10 @@ class User extends Authenticatable implements JWTSubject
     public function laters(): HasMany
     {
         return $this->hasMany(Like::class)->where('action', 'later');
+    }
+    public function coach()
+    {
+        return $this->hasOne(Coach::class);
     }
 
     public function permissions(): BelongsToMany

@@ -1,15 +1,15 @@
 @extends('admin.layouts.default_layout')
 @section('content')
-
 <script type="text/javascript" src="https://cdn.ckeditor.com/4.4.7/full/ckeditor.js"></script>
 <div class="header">
+	<h1 class="page-header">
 
+	</h1>
 	<ol class="breadcrumb">
 		<li><a href="{{ Route('admin.dashboard') }}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
 		<li class="active">{{ ucwords('interest') }}</li>
 	</ol>
 </div>
-
 <section id="page-inner">
 	<div class="row">
 		<div class="col-md-12">
@@ -19,8 +19,7 @@
 						<div class="title"> Add {{ ucwords('interest') }}</div>
 					</div>
 				</div>
-{!! Form::open(['role' => 'form','class' => 'form-horizontal',
-	'enctype' => 'multipart/form-data', 'id'=>'interestForm']) !!}
+				{!! Form::open(['role' => 'form','class' => 'form-horizontal','enctype' => 'multipart/form-data', 'id'=>'interestForm']) !!}
 
 				<div class="panel-body">
 					<div class="row col-sm-12">
@@ -35,7 +34,7 @@
 								@endif
 							</div>
 						</div>
-					</div>
+					</div>	
 					<div class="row col-sm-12">
 						<div class="col-sm-4">
 							<div class="form-group upload_img">
@@ -51,10 +50,9 @@
 						</div>
 						<div class="col-sm-2">
 							<label for="exampleInputEmail1" class='image-preview'>Image preview</label>
-<img id="image-preview" class="image-preview" alt="Preview" class="img-fluid rounded-circle"
- width="150px" style="display: inline;" >
+				        	<img id="image-preview" class="image-preview" alt="Image Preview" class="img-fluid rounded-circle" width="150px" style="display: inline;" >
 						</div>
-					</div>
+					</div>	
 					
 						<div class="row col-sm-12">
                         <div class="col-md-12">
@@ -73,10 +71,10 @@
 <?php $constant = ''; ?>
 
 
-<script>
-	$(function() {
+<script>		
+	$(function() {	
 		// Form Validation
-		window.formReference =  $("#interestForm").validate({
+		window.formReference =  $("#interestForm").validate({			
 			rules:{
 				name:{
 					required: true,
@@ -85,13 +83,12 @@
 					notNumber:true
 				},
 				'image':{
-						 extension: "jpeg|png|jpg|gif|JPEG|PNG|JPG|GIF",
+						 extension: "jpeg|png|jpg|gif|JPEG|PNG|JPG|GIF",	
 						 filesize: 1,
 				},
 			},
 			messages: {
-		name: {minlength:"Please enter name (minimum 2 characters and maximum 30 characters).",
-		maxlength:"Please enter name (minimum 2 characters and maximum 30 characters)."},
+				name: {minlength:"Please enter name (minimum 2 characters and maximum 30 characters).",maxlength:"Please enter name (minimum 2 characters and maximum 30 characters)."},
 				},
 			errorClass: "help-inline",
 			errorElement: "span",
@@ -102,13 +99,13 @@
 			unhighlight: function(element, errorClass, validClass) {
 				$(element).parents('.form-group').removeClass('error');
 				$(element).parents('.form-group').addClass('success');
-			},
+			},		
 		});
 		checkImageAdd(false,'#interestForm');
 	});
 
-	$("#imageInput").change(function(e) {
-	checkImageAdd(true,'#interestForm');
+	$("#imageInput").change(function(e) {		
+		checkImageAdd(true,'#interestForm');
 	});
 
 </script>

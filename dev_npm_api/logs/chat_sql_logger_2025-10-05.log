@@ -1,0 +1,50 @@
+Time: 2025-10-05 09:25:36 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 24;
+====================
+
+Time: 2025-10-05 09:27:27 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 24;
+====================
+
+Time: 2025-10-05 09:29:18 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 24;
+====================
+
+Time: 2025-10-05 09:51:23 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 8;
+====================
+
+Time: 2025-10-05 16:18:08 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 24;
+====================
+
+Time: 2025-10-05 16:18:08 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 24;
+====================
+
+Time: 2025-10-05 16:19:59 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 24;
+====================
+
+Time: 2025-10-05 16:19:59 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 24;
+====================
+
+Time: 2025-10-05 16:20:00 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 24;
+====================
+
+Time: 2025-10-05 16:21:51 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 24;
+====================
+

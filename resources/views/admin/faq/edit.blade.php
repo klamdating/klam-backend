@@ -15,8 +15,8 @@
     <h1 class="page-header"></h1>
     <ol class="breadcrumb">
         <li><a href="{{ route('admin.dashboard') }}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
-        <li><a href="{{ route('admin.faq.index') }}">FAQ</a></li>
-        <li class="active">Edit FAQ</li>
+        <li><a href="{{ route('admin.faq.index') }}">FAQ/Privacy Policy</a></li>
+        <li class="active">Edit FAQ/Privacy Policy</li>
     </ol>
 </div>
 
@@ -26,13 +26,12 @@
             <div class="panel panel-default">
                 <div class="panel-heading">
                     <div class="card-title">
-                        <div class="title">Edit FAQ</div>
+                        <div class="title">Edit FAQ/Privacy Policy</div>
                     </div>
                 </div>
 
                 <div class="panel-body">
-                    {{ Form::model($faq, ['route' => ['admin.faq.update', $faq->id],
-    'method' => 'POST', 'enctype' => 'multipart/form-data', 'id' => 'EditFaqForm']) }}
+                    {{ Form::model($faq, ['route' => ['admin.faq.update', $faq->id], 'method' => 'POST', 'enctype' => 'multipart/form-data', 'id' => 'EditFaqForm']) }}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
@@ -50,10 +49,10 @@
                     
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="category">Page <span class="red_lab">*</span></label>
+                                <label for="category">Category <span class="red_lab">*</span></label>
                                 {{ Form::select('category', $faqCategories, $faq->category, [
                                     'class' => 'form-control',
-                                    'placeholder' => 'Select Page',
+                                    'placeholder' => 'Select Category',
                                     'required' => 'required',
                                 ]) }}
                                 <div class="error-message help-inline">
@@ -118,7 +117,7 @@
                     maxlength: "Please enter no more than 250 characters.",
                 },
                 category: {
-                    required: "Please select a page."
+                    required: "Please select a category."
                 },
                 answer: {
                     required: "Please provide an answer."

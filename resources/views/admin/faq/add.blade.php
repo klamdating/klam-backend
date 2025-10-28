@@ -11,7 +11,7 @@
     <h1 class="page-header"></h1>
     <ol class="breadcrumb">
         <li><a href="{{ route('admin.dashboard') }}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
-        <li class="active">Add Faq</li>
+        <li class="active">Add Faq/Privacy Policy</li>
     </ol>
 </div>
 
@@ -21,13 +21,12 @@
             <div class="panel panel-default">
                 <div class="panel-heading">
                     <div class="card-title">
-                        <div class="title">Add Faq</div>
+                        <div class="title">Add Faq/Privacy Policy</div>
                     </div>
                 </div>
 
                 <div class="panel-body">
-{{ Form::open(['role' =>'form','route'=>'admin.faq.save',
-'enctype' => 'multipart/form-data','id' => 'FaqForm']) }}
+                    {{ Form::open(['role' =>'form','route'=>'admin.faq.save','enctype' => 'multipart/form-data','id' => 'FaqForm']) }}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
@@ -44,10 +43,10 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="category">Page <span class="red_lab">*</span></label>
+                                <label for="category">Category <span class="red_lab">*</span></label>
                                 {{ Form::select('category', $faqCategories, null, [
                                     'class' => 'form-control',
-                                    'placeholder' => 'Select Page',
+                                    'placeholder' => 'Select Category',
                                     'required' => 'required',
                                 ]) }}
                                 <div class="error-message help-inline">
@@ -116,7 +115,7 @@
                     maxlength: "Please enter no more than 250 characters.",
                 },
                 category: {
-                    required: "Please select a page.",
+                    required: "Please select a category.",
                 },
                 answer: {
                     required: "Please provide an answer."

@@ -6,55 +6,58 @@ use Carbon\Carbon;
 ?>
 
 <div class="header">
-<ol class="breadcrumb">
-<li><a href="{{URL::to('admin/dashboard')}}">Home</a></li>
-<li><a href="{{URL::to('admin/question-list/')}}">Question</a></li>
-<li class="active">{{ trans("View") }}</li>
-</ol>
+    <h1 class="page-header">
+       
+        <!-- <small>Welcome John Doe</small> -->
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="{{URL::to('admin/dashboard')}}">Home</a></li>
+        <li><a href="{{URL::to('admin/question-list/')}}">Question</a></li>
+        <li class="active">{{ trans("View") }}</li>
+    </ol>
 
 
 </div>
 
 <div id="page-inner">
 
-<div class="row">
-<div class="col-xs-12">
-<div class="panel panel-default">
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="panel panel-default">
 
-<div class="panel-body">
-
-
-    <div class="table-responsive">
-        <table class="table table-striped table-bordered table-hover" aria-describedby="mydesc">
-            <thead>
-                <tr style="background-color:#f5eceb; color:white;">
-                    <th class="" colspan="2" style="font-size:14px;">Question</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <th>Question:</th>
-                    <td>{{ isset($data->question_text) ? $data->question_text:'' }}</td>
-                </tr>
-
-                <tr>
-                    <th>Created Date:</th>
-                    <td>{{ !empty($data->created_at) ?
-                        Carbon::parse($data->created_at)->format('Y-m-d h:i:s A') : '' }}</td>
-                </tr>
+                <div class="panel-body">
 
 
-            </tbody>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-hover">
+                            <thead>
+                                <tr style="background-color:#f5eceb; color:white;">
+                                    <th width="30%" height="50%" class="" colspan="2" style="font-size:14px;">Question</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th>Question:</th>
+                                    <td>{{ isset($data->question_text) ? $data->question_text:'' }}</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Created Date:</th>
+                                    <td>{{ !empty($data->created_at) ? Carbon::parse($data->created_at)->format('Y-m-d h:i:s A') : '' }}</td>
+                                </tr>
 
 
-        </table>
+                            </tbody>
+
+
+                        </table>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
     </div>
-
-
-</div>
-</div>
-</div>
-</div>
 </div>
 
 @stop

@@ -1,0 +1,3845 @@
+Time: 2024-06-21 00:05:16 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 00:05:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 00:10:19 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 00:14:26 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 00:19:26 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 00:19:28 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 00:24:28 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 00:26:51 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 00:31:52 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 00:31:53 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 00:36:53 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 00:38:24 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 00:41:05 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 00:46:05 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 00:46:05 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 00:46:07 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 00:46:50 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 00:51:50 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 00:52:18 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 00:57:18 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 00:57:20 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 01:02:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 01:02:22 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 01:07:22 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 01:07:22 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 01:07:25 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 01:11:28 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 01:16:28 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 01:16:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 01:21:30 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 01:21:51 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 01:26:51 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 01:26:51 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 01:26:53 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 01:27:14 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 01:32:15 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 01:32:15 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 01:32:16 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 01:32:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 01:37:30 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 01:37:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 01:42:32 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 01:42:32 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 01:42:33 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 01:43:00 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 01:48:00 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 01:48:01 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 01:53:01 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 01:53:43 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 01:58:43 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 01:58:43 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 01:58:44 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 01:59:18 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 02:04:18 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 02:06:51 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 02:11:51 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 02:11:51 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 02:11:52 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 02:11:53 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 02:16:53 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 02:17:00 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 02:22:00 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 02:22:00 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 02:22:01 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 02:22:22 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 02:27:22 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 02:27:22 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 02:27:24 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 02:27:44 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 02:32:44 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 02:32:44 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 02:32:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 02:33:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 02:38:19 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 02:38:27 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 02:43:27 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 02:43:27 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 02:43:28 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 02:44:14 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 02:49:14 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 02:49:16 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 02:54:16 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 02:54:16 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 02:54:23 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 02:55:03 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 03:00:03 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 03:00:03 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 03:00:04 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 03:00:04 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 03:05:04 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 03:05:04 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 03:05:06 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 03:06:01 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 03:11:01 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 03:11:01 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 03:11:02 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 03:11:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 03:16:31 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 03:16:31 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 03:16:33 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 03:17:07 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 03:22:07 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 03:22:09 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 03:27:09 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 03:27:09 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 03:27:22 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 03:27:40 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 03:32:40 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 03:32:55 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 03:37:55 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 03:37:55 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 03:37:57 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 03:38:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 03:43:30 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 03:43:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 03:48:32 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 03:48:32 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 03:48:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 03:49:10 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 03:54:10 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 03:54:12 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 03:59:12 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 03:59:12 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 03:59:16 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 03:59:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 04:04:32 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 04:05:06 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 04:10:06 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 04:10:06 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 04:10:08 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 04:10:40 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 04:15:40 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 04:15:40 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 04:15:41 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 04:15:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 04:20:46 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 04:21:44 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 04:26:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 04:26:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 04:31:46 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 04:31:46 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 04:31:48 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 04:33:37 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 04:36:57 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 04:38:26 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4168;
+====================
+
+Time: 2024-06-21 04:39:58 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 04:40:18 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4152') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4152')  or (to_id ='4152' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-06-21 04:40:18 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4152' and i.status = '0'
+====================
+
+Time: 2024-06-21 04:40:18 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4152') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-06-21 04:40:18 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4168,4152,4167,4152,4152,4222,416,4152) and is_primary=1
+====================
+
+Time: 2024-06-21 04:44:58 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 04:44:58 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 04:44:59 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 04:45:04 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 04:50:04 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 04:50:04 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 04:50:04 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 04:50:05 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 04:50:06 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 04:50:06 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 04:55:07 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 04:55:07 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 04:55:08 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 04:55:08 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:00:08 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 05:00:08 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:00:10 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:04:28 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 05:09:28 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:09:29 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:14:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 05:14:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:14:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 05:14:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:19:31 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 05:19:36 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 05:24:36 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:24:36 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 05:24:36 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:24:38 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:24:38 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:25:00 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 05:30:00 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 05:30:00 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:30:02 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:30:03 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 05:35:03 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 05:35:05 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 05:40:05 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 05:40:06 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 05:45:06 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:45:06 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 05:45:07 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 05:45:08 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:50:08 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 05:50:08 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:50:09 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 05:50:10 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:55:10 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 05:55:10 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 05:55:10 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 05:55:11 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 05:55:11 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 05:55:11 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:00:11 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:00:13 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:05:13 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 06:05:13 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 06:05:14 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 06:05:14 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 06:10:14 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:10:14 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:10:16 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:10:16 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:15:16 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 06:15:16 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:15:17 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 06:15:18 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:20:18 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 06:20:18 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 06:20:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 06:20:20 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 06:25:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:25:22 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:30:22 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:30:22 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 06:30:22 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 06:30:23 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 06:30:23 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:30:24 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 06:35:24 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 06:35:25 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 06:40:26 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 06:40:27 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 06:45:27 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:45:27 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:45:28 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:45:29 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:50:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 06:50:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 06:55:30 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:55:30 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 06:55:30 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:55:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:55:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 06:55:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 07:00:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:00:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 07:00:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:00:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 07:00:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:00:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:05:34 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 07:05:35 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 07:06:13 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:11:14 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 07:11:14 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:11:15 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 07:12:13 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:17:13 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 07:17:13 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 07:17:14 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 07:17:15 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 07:22:15 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:22:15 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:22:15 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 07:22:16 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 07:22:16 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:22:17 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:27:17 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:27:17 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 07:27:17 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 07:27:18 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 07:27:18 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 07:32:18 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:32:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:37:19 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 07:37:20 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 07:42:21 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:42:21 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:42:21 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 07:42:22 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:42:23 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 07:42:37 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:47:37 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:47:39 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:52:39 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 07:52:39 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:52:41 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 07:53:16 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:58:16 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 07:58:16 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:58:16 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 07:58:17 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 07:58:17 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 07:58:18 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 08:03:18 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 08:03:20 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 08:08:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:08:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:08:21 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:10:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:15:19 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 08:15:20 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 08:20:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:20:22 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:25:22 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:25:24 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:30:24 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 08:30:24 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 08:30:26 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 08:30:27 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 08:35:27 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:35:28 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:40:28 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 08:40:28 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:40:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:40:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 08:45:31 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 08:45:31 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:45:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 08:45:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:45:58 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:49:44 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:54:44 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:54:44 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 08:54:44 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:54:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:54:47 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 08:59:47 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 08:59:47 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:59:47 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:59:47 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 08:59:48 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 08:59:49 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:04:49 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 09:04:49 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:04:49 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:04:50 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:04:50 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 09:09:50 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:09:52 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:14:52 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 09:14:52 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 09:14:54 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 09:14:54 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 09:19:54 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 09:19:54 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:19:55 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 09:19:55 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:24:55 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:24:55 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 09:24:57 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 09:24:58 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:29:58 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:29:58 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 09:29:58 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 09:29:59 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 09:29:59 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:30:02 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 09:35:03 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:35:03 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:35:04 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:35:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:39:38 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:44:38 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:44:38 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 09:44:43 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 09:49:43 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:49:45 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:54:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 09:54:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:54:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 09:54:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 09:54:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:54:47 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 09:59:47 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 09:59:48 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:04:48 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:04:48 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 10:04:48 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 10:04:49 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 10:04:49 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 10:04:50 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:09:50 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 10:09:51 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 10:14:52 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 10:14:52 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:14:52 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:14:53 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:14:53 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 10:14:54 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:19:54 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 10:19:54 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:19:55 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:19:55 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 10:24:55 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 10:25:17 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 10:30:17 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:30:17 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:30:18 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:30:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:33:07 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:33:55 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 10:37:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:40:54 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:40:58 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:43:47 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:43:51 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:48:51 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 10:48:51 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 10:48:51 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:48:51 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:48:51 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 10:48:51 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:48:52 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 10:48:53 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:49:23 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 10:54:23 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 10:54:24 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 10:59:25 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 10:59:25 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:59:25 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:59:26 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 10:59:26 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:00:29 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 11:05:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 11:05:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:05:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:05:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:05:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:05:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 11:10:30 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 11:15:30 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:15:30 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:15:30 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 11:15:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:15:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:15:37 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 11:16:50 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 11:21:51 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:21:51 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 11:21:52 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 11:21:52 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:26:52 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 11:26:52 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:26:52 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 11:26:55 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:26:59 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 11:27:45 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 11:32:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:32:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 11:32:47 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:32:50 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 11:37:50 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:37:50 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:37:51 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:37:52 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:42:52 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 11:42:52 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 11:42:52 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:42:53 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:43:03 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 11:44:08 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 11:49:08 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:49:10 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:54:10 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:54:10 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 11:54:10 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 11:54:12 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 11:54:12 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 11:57:57 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 12:02:57 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:02:57 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:02:57 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 12:02:59 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 12:02:59 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:03:03 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:08:03 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 12:08:03 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 12:08:04 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 12:08:35 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 12:13:35 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 12:13:35 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:13:35 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:13:36 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 12:13:36 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:13:37 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:18:37 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 12:18:37 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 12:18:38 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 12:19:14 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 12:24:14 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:24:16 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:29:16 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 12:29:16 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:29:16 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 12:29:17 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 12:29:18 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:29:29 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 12:34:29 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 12:34:29 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:34:29 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:34:30 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:34:31 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:34:36 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 12:39:36 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:39:36 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 12:39:36 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:39:37 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:39:53 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:41:54 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 12:46:54 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:46:55 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:47:32 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:52:32 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 12:52:32 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:52:32 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 12:52:34 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 12:53:24 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 12:58:24 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:58:24 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:58:25 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 12:58:26 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:03:26 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:03:26 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 13:03:26 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 13:03:28 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:03:28 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 13:03:34 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 13:08:34 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:08:35 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:13:35 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 13:13:35 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:13:37 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:16:13 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:17:20 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:18:16 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:22:22 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 13:27:22 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:27:22 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:27:24 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:32:24 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:32:24 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 13:32:24 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 13:32:25 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 13:32:33 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 13:37:33 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:37:33 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 13:37:35 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 13:37:35 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:42:35 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 13:42:37 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 13:47:37 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 13:47:37 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:47:39 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:48:06 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 13:53:06 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 13:53:07 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 13:58:07 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:58:07 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 13:58:08 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 13:59:23 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 14:04:23 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 14:04:23 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 14:04:25 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 14:04:43 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 14:09:43 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 14:09:43 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 14:09:44 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 14:10:26 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 14:15:26 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 14:15:28 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 14:20:28 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 14:20:28 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 14:20:48 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 14:23:08 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 14:28:08 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 14:28:43 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 14:33:43 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4152;
+====================
+
+Time: 2024-06-21 14:33:43 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 14:34:45 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 14:39:45 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 14:39:49 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 14:44:49 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 14:47:08 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 14:52:08 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 14:52:47 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 14:57:48 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 14:57:56 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 15:02:56 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 15:02:58 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 15:07:58 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 15:09:14 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 15:14:14 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 15:14:18 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 15:19:19 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 15:19:20 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 15:24:20 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 15:24:22 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 15:25:07 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 15:25:07 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 15:30:07 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 15:30:09 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 15:35:10 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 15:40:10 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 15:40:25 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 15:41:06 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 15:46:06 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 15:46:08 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 15:51:08 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 15:51:09 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 15:56:09 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 15:56:43 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 16:01:43 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 16:02:02 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 16:07:02 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 16:07:05 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 16:12:05 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 16:12:22 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 16:17:22 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 16:17:41 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 16:22:41 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 16:22:42 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 16:27:42 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 16:29:31 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 16:34:31 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 16:34:42 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 16:39:42 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 16:40:21 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 16:45:21 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 16:45:23 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 16:50:23 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 16:50:24 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 16:55:24 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 16:56:36 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 17:01:36 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 17:01:39 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 17:06:40 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 17:08:03 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 17:13:04 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 17:13:05 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 17:18:05 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 17:18:12 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 17:23:12 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 17:23:14 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 17:28:14 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 17:28:15 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 17:33:15 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 17:35:03 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 17:40:03 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 17:40:13 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 17:45:13 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 17:46:51 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 17:51:51 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 17:51:58 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 17:56:58 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 18:01:58 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 18:01:59 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 18:02:57 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 18:07:57 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 18:07:59 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 18:12:59 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 18:16:51 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 18:21:51 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 18:21:52 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 18:26:52 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 18:27:26 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 18:32:26 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 18:33:26 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 18:36:24 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 18:36:24 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 18:41:24 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 18:41:34 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 18:46:35 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 18:47:13 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 18:52:13 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 18:53:17 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 18:58:17 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 18:58:48 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 19:03:48 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 19:03:49 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 19:08:49 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 19:09:14 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 19:14:14 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 19:14:15 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 19:19:15 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 19:19:17 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 19:19:29 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 19:24:30 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 19:25:46 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 19:30:46 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 19:30:48 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 19:35:48 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 19:36:10 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 19:41:10 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 19:46:11 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 19:51:11 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 19:56:51 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:01:51 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:01:53 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:06:53 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:07:25 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:12:25 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:14:20 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:19:20 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:19:54 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:24:55 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:27:06 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:32:06 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:32:16 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:37:16 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:37:41 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:42:42 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:43:30 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:48:30 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:51:04 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:56:05 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 20:56:51 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 21:01:51 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 21:02:14 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 21:07:14 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 21:07:58 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 21:12:58 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 21:16:51 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 21:21:51 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 21:26:50 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 21:31:50 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 21:36:53 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 21:41:53 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 21:46:51 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 21:51:52 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 21:54:36 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 21:59:36 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:00:13 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:02:07 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 22:07:07 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:07:58 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:12:58 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4151;
+====================
+
+Time: 2024-06-21 22:17:58 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:19:14 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:24:15 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:24:34 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:29:34 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:32:54 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:37:54 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:37:56 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:42:56 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:44:13 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:49:13 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:52:50 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:57:50 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 22:57:59 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 23:02:59 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 23:05:38 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 23:10:38 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 23:15:50 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 23:20:50 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 23:26:09 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 23:31:10 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 23:31:51 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 23:36:51 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 23:37:42 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 23:42:42 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 23:43:17 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 23:48:17 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 23:48:19 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 23:53:19 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4166;
+====================
+
+Time: 2024-06-21 23:56:51 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4166;
+====================
+

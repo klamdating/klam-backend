@@ -1,24 +1,28 @@
-<header class="navigation">
-<nav class="navbar navbar-expand-md">
-<div class="container">
-<a class="logo" href="{{ url('/') }}" title="Klam Mou">
-<img src="{{ url('public/frontend/img/logo.png') }}" alt="Klam"></a>
-<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse"
-aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-<span class="navbar-toggler-icon"></span>
-<span class="navbar-toggler-icon"></span>
-<span class="navbar-toggler-icon"></span>
-</button>
-<div class="collapse navbar-collapse flex-wrap" id="navbarCollapse">
-<ul id="navigation-menu" class="w-100 navbar-nav d-flex justify-content-end">
-<li class="nav-item"><a href="{{ url("/#home")}}">Home</a></li>
-<li class="nav-item"><a href="{{ url("/#app_features")}}">App Features</a></li>
-<li class="nav-item"><a href="{{ url("/#about_us")}}">About Us</a></li>
-<li class="nav-item"><a href="{{ url("/#showcash")}}">Showcash</a></li>
-<li class="nav-item"><a href="{{ url("/#contact_us")}}">Contact Us</a></li>
-<li class="nav-item"><a href="{{ url("/#faqs")}}">Faq's</a></li>
-</ul>
-</div>
-</div>
-</nav>
+<header>
+    <div class="">
+            <nav class="navbar navbar-expand-lg">
+                <a class="navbar-brand" href="{{ url("/")}}"><img src="{{ url('/frontend/img/logo.svg') }}" alt="logo" /></a>
+                
+                <div class="offcanvas  offcanvas-start" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+                        <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+
+                    <ul class="navbar-nav  mb-2 mb-lg-0">
+                        <li class="nav-item"> <a class="nav-link active" aria-current="page" href="{{ url("/")}}">Home</a> </li>
+                        <li class="nav-item"> <a class="nav-link" aria-current="page" href="{{ url('/') }}#feature_Section">About Us</a>
+                        </li>
+                        <li class="nav-item"> <a class="nav-link" aria-current="page" href="{{ url('/') }}#app_work">How it
+                                Works</a> </li>
+                        <li class="nav-item"> <a class="nav-link" aria-current="page"
+                                href="{{ url('/') }}#feature_Section">Features</a> </li>
+                    </ul>
+                </div>
+                <div class="">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasExample" aria-controls="offcanvasExample"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"><img src="{{ url('/frontend/img/hamburger.png') }}" alt="hamburger" /></span>
+                </button>
+                    <a href="#meet_section" class="themeBlueButton">Get the App</a></div>
+            </nav>
+            </div>
 </header>

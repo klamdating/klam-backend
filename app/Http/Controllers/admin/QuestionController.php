@@ -9,7 +9,8 @@ use App\Models\UserNotification;
 use App\Models\UserVerification;
 use Illuminate\Support\Facades\Request as Input;
 use Illuminate\Validation\Rule;
-
+use Maatwebsite\Excel\Facades\Excel;
+use App\Exports\QuestionExport;
 use Illuminate\Http\Request;
 use  Hash, DB,  Config, Validator, Session, Redirect, Auth, File;
 use App\Helper2\Helper2;
@@ -33,6 +34,10 @@ class QuestionController extends Controller
      /**
      * Question list
      */
+    public function exportExcel()
+    {
+        return Excel::download(new QuestionExport, 'Question.xlsx');
+    }
     public function listQuestion(Request $request)
     {
         $DB                     =   VibeQuestion::query();

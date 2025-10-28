@@ -10,10 +10,10 @@ class Kernel extends ConsoleKernel
     /**
      * The Artisan commands provided by your application.
      *
-     * @var array<int, class-string>
+     * @var array
      */
     protected $commands = [
-        // Register custom commands here if needed
+        //
     ];
 
     /**
@@ -22,10 +22,10 @@ class Kernel extends ConsoleKernel
      * @param  \Illuminate\Console\Scheduling\Schedule  $schedule
      * @return void
      */
-    protected function schedule(Schedule $schedule): void
+    protected function schedule(Schedule $schedule)
     {
-        // Schedule the invitation notification command to run every minute
         $schedule->command('notify:invitations')->everyMinute();
+        $schedule->command('stripe:check-onboarding')->everyMinute();
     }
 
     /**
@@ -33,10 +33,10 @@ class Kernel extends ConsoleKernel
      *
      * @return void
      */
-    protected function commands(): void
+    protected function commands()
     {
-        $this->load(__DIR__ . '/Commands');
+        $this->load(__DIR__.'/Commands');
 
-        require_once base_path('routes/console.php');
+        require base_path('routes/console.php');
     }
 }

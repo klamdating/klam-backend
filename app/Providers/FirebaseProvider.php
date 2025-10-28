@@ -2,25 +2,30 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
 use App\Manager\FirebaseService;
+use Illuminate\Support\ServiceProvider;
+use App\Observers\UserFavouriteObserver;
 
 class FirebaseProvider extends ServiceProvider
 {
     /**
      * Bootstrap any application services.
+     *
+     * @return void
      */
-    public function boot(): void
+    public function boot()
     {
-        // No bootstrap actions required for FirebaseService
+        
     }
 
     /**
      * Register any application services.
+     *
+     * @return void
      */
-    public function register(): void
+    public function register()
     {
-        $this->app->bind(FirebaseService::class, function () {
+        $this->app->bind('FirebaseService', function () {
             return new FirebaseService();
         });
     }

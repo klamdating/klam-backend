@@ -1,0 +1,905 @@
+Time: 2025-05-01 04:47:36 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-05-01 04:47:36 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-05-01 04:52:36 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-05-01 04:52:36 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-05-01 04:52:37 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-05-01 04:52:37 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-05-01 04:52:37 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-05-01 04:52:37 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-05-01 04:52:57 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-05-01 04:52:57 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-05-01 10:08:45 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:08:45 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:08:50 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:08:50 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:08:54 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:08:54 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:09:55 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:09:55 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:11:15 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:11:15 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:12:22 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:12:22 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:13:58 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:13:58 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:14:15 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:14:15 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:15:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:15:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:17:59 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:21:48 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:24:28 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:25:01 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:26:16 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:27:08 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:29:07 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:29:09 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 23;
+====================
+
+Time: 2025-05-01 10:39:11 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:39:11 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:39:55 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:39:55 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:40:47 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:40:47 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:44:38 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:44:38 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:44:44 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:44:44 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:47:00 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='26') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='26')  or (to_id ='26' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2025-05-01 10:47:00 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='26' and i.status = '0'
+====================
+
+Time: 2025-05-01 10:47:00 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='26') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-05-01 10:47:00 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:47:34 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:47:52 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:48:20 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:53:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:53:20 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:53:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:53:28 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:58:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:58:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:58:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:59:12 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:59:12 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 10:59:12 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 11:07:53 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 11:07:53 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 11:08:06 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 11:08:20 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 27;
+====================
+
+Time: 2025-05-01 11:10:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 11:10:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 27;
+====================
+
+Time: 2025-05-01 11:12:16 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 11:12:16 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 27;
+====================
+
+Time: 2025-05-01 11:12:38 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 27;
+====================
+
+Time: 2025-05-01 11:12:53 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 34;
+====================
+
+Time: 2025-05-01 11:14:09 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 34;
+====================
+
+Time: 2025-05-01 11:14:33 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 29;
+====================
+
+Time: 2025-05-01 11:15:24 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 29;
+====================
+
+Time: 2025-05-01 11:19:17 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:24:17 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 11:24:17 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 11:24:17 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 11:24:18 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 11:24:18 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 11:25:58 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:25:58 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 11:26:42 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:27:24 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 11:27:26 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:27:26 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 26;
+====================
+
+Time: 2025-05-01 11:27:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:27:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:29:16 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='37') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='37')  or (to_id ='37' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2025-05-01 11:29:16 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='37' and i.status = '0'
+====================
+
+Time: 2025-05-01 11:29:16 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='37') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-05-01 11:29:18 AM
+
+SELECT i.status as inviteStatus,f.is_verified,(6371 * acos(cos(radians(0)) * cos(radians(f.latitude))* cos(radians(f.longitude)- radians(0))  + sin(radians(0))* sin(radians(f.latitude)))) as Km ,TIMESTAMPDIFF(YEAR,f.dob,CURDATE()) AS age,na.name as nationalityWithInterest, i.read_status,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) left join nationalities as na on(na.id =f.nationality_with_interest) where f.status=1 and t.status =1 and to_id ='37' and i.status = '0' order by i.updated_at desc
+====================
+
+Time: 2025-05-01 11:29:18 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='37' and i.status = '0'
+====================
+
+Time: 2025-05-01 11:29:18 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='37') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-05-01 11:29:18 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='37') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='37')  or (to_id ='37' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2025-05-01 11:29:18 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='37' and i.status = '0'
+====================
+
+Time: 2025-05-01 11:29:18 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='37') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-05-01 11:29:24 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='37') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='37')  or (to_id ='37' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2025-05-01 11:29:24 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='37' and i.status = '0'
+====================
+
+Time: 2025-05-01 11:29:24 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='37') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-05-01 11:31:59 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:31:59 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:34:58 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:34:58 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:38:27 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:38:27 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:38:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:38:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:43:00 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:43:00 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:49:02 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:49:02 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:50:04 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:50:04 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:53:55 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:53:55 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:55:17 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:55:17 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:55:53 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:55:53 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:57:08 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 11:57:08 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:10:28 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:10:28 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:11:00 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:11:00 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:36:53 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:36:53 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:39:42 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:39:42 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:44:12 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:44:12 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:49:12 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:49:13 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:49:13 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:49:13 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:49:14 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:49:25 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:49:25 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:50:49 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:50:49 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:50:49 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:52:50 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:52:50 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:53:51 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:53:51 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:54:08 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:54:08 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:58:40 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 12:58:40 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:16:09 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:16:09 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:16:30 PM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='37') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='37')  or (to_id ='37' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2025-05-01 13:16:30 PM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='37' and i.status = '0'
+====================
+
+Time: 2025-05-01 13:16:30 PM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='37') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-05-01 13:21:10 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:21:10 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:22:15 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:22:15 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:22:38 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:22:38 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:23:03 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:23:25 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:26:28 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:26:28 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:26:46 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:26:46 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:29:33 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:29:33 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:30:15 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:30:15 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:31:49 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:33:09 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-05-01 13:35:16 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:35:16 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-05-01 13:35:58 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-05-01 13:36:43 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 37;
+====================
+
+Time: 2025-05-01 13:39:00 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 20;
+====================
+
+Time: 2025-05-01 13:39:00 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 37;
+====================
+

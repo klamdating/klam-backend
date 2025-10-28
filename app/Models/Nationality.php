@@ -1,36 +1,19 @@
-<?php
-
-namespace App\Models;
-
-use Illuminate\Database\Eloquent\Model;
+<?php 
+namespace App\Models; 
+use Eloquent;
 
 /**
- * Class Nationality
- *
- * Represents a nationality record in the nationalities table.
+ * Cms Model
  */
-class Nationality extends Model
-{
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'nationalities';
+class Nationality extends Eloquent   {
+	
+	/**
+	 * The database table used by the model.
+	 *
+	 * @var string
+	 */
+	 
+	protected $table = 'nationalities';
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array
-     */
-    protected $fillable = [
-        // Add columns like 'name', 'code', etc. here
-    ];
-
-    /**
-     * Indicates if the model should be timestamped.
-     *
-     * @var bool
-     */
-    // public $timestamps = false; // Uncomment if your table does not have created_at/updated_at
+	
 }

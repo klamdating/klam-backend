@@ -2,35 +2,19 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Eloquent;
 
 /**
- * Class SubscriptionPlan
- *
- * Represents a record in the subscription_plans table.
+ * Cms Model
  */
-class SubscriptionPlan extends Model
+class SubscriptionPlans extends Eloquent
 {
-    /**
-     * The table associated with the model.
-     *
-     * @var string
-     */
-    protected $table = 'subscription_plans';
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array
-     */
-    protected $fillable = [
-        // Add your actual column names, for example: 'plan_name', 'price', 'duration'
-    ];
+	/**
+	 * The database table used by the model.
+	 *
+	 * @var string
+	 */
 
-    /**
-     * Indicates if the model should be timestamped.
-     *
-     * @var bool
-     */
-    // public $timestamps = false; // Uncomment if timestamps are not used
+	protected $table = 'subscription_plans';
 }

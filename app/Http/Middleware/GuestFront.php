@@ -3,16 +3,12 @@
 namespace App\Http\Middleware;
 
 use Closure;
-use Illuminate\Support\Facades\App;
-use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\Session;
+Use App,Config,Session,Redirect;
 
-class GuestFront
+class GuestFront 
 {
     /**
-     * Handle an incoming request.
-     *
-     * Sets the application locale from session or fallback.
+     * Run the request filter.
      *
      * @param  \Illuminate\Http\Request  $request
      * @param  \Closure  $next
@@ -20,9 +16,11 @@ class GuestFront
      */
     public function handle($request, Closure $next)
     {
-        $locale = Session::get('applocale', Config::get('app.fallback_locale'));
-        App::setLocale($locale);
-
+        if (Session::has('applocale')) {
+            App::setLocale(Session::get('applocale'));
+        }else {
+            App::setLocale(Config::get('app.fallback_locale'));
+        }
         return $next($request);
     }
 }

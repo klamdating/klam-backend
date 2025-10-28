@@ -1,34 +1,50 @@
-<footer class="py-4 py-md-5">
-<div class="container">
-<div class="row align-items-center">
-<div class="col-md-9 mb-md-0 mb-4">
-<div class="d-sm-flex d-block align-items-center">
-<ul class="footer_menu d-flex align-items-center
-justify-content-sm-start justify-content-center mb-sm-0 mb-3">
-<li><a href="{{ url("/pages/terms-&-conditions")}}" title="Faq's">
-Terms and Condition</a></li>
-<li><a href="{{ url("/pages/privacy-policy")}}" title="Privacy Policy">
-Privacy Policy</a></li>
-</ul>
-</div>
-</div>
-<div class="col-md-3">
-<ul class="footer_social_icons d-flex align-items-center
- justify-content-md-end justify-content-center">
-<li class="mr-3"><a class="d-inline-flex align-items-center
- justify-content-center w-100 h-100" href="#">
-<i class="fab fa-facebook-f"></i></a></li>
-<li class="mr-3"><a class="d-inline-flex align-items-center
- justify-content-center w-100 h-100" href="#">
-<i class="fab fa-twitter"></i></a></li>
-<li class="mr-3"><a class="d-inline-flex align-items-center
- justify-content-center w-100 h-100" href="#">
-<i class="fab fa-instagram"></i></a></li>
-<li class=""><a class="d-inline-flex align-items-center
- justify-content-center w-100 h-100" href="#">
-<i class="fab fa-youtube"></i></a></li>
-</ul>
-</div>
-</div>
-</div>
-</footer>
+ <footer>
+        <div class="container">
+            <div class="footer_inner_box row">
+                <div class="col-md-4 col-lg-5">
+                    <div class="footer_logo_box">
+                        <a href="#" class="footer_logo">
+                            <img src="{{ url('/frontend/img/footer_logo.svg') }}" alt="logo"/>
+                        </a>
+                        <p>Join a growing community of people just like you - Open-hearted, curious, and ready for something real.</p>
+                    </div>
+                </div>
+                <div class="col-md-8 col-lg-7">
+                    <div class="footer_list_box">
+                        <ul class="menu_list">
+                            <h4>Quick Link</h4>
+                            <li class="menu_item">
+                                <a href="{{ url('/') }}#feature_Section">About Us</a>
+                            </li>
+                            <li class="menu_item">
+                                <a href="{{ url("/pages/terms-&-conditions")}}">Terms & Conditions</a>
+                            </li>
+                            <li class="menu_item">
+                                <a href="{{ url("/pages/privacy-policy")}}">Privacy Policy</a>
+                            </li>
+                        </ul>
+                          <ul class="menu_list">
+                            <h4>More Info</h4>
+                            <li class="menu_item">
+                                <a href="#">How it works</a>
+                            </li>
+                            <li class="menu_item">
+                                <a href="#">Features</a>
+                            </li>
+                        </ul>
+                          <ul class="menu_list">
+                            <h4>Follow Us On:</h4>
+                            <div class="social_list">
+                                 <a href="#" class="social_item"><img src="{{ url('/frontend/img/facebook.svg') }}" alt="facebook"/></a>
+                                <a href="#" class="social_item"><img src="{{ url('/frontend/img/twitter.svg') }}" alt="twitter"/></a>
+                                <a href="#" class="social_item"><img src="{{ url('/frontend/img/insta.svg') }}" alt="insta"/></a>
+                            </div>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>Copyright © 2025 | Klam | All Rights Reserved </p>
+            </div>
+        </div>
+    </footer>

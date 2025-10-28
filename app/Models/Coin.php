@@ -1,30 +1,20 @@
-<?php
+<?php 
+namespace App\Models; 
+use Eloquent;
 
-namespace App\Models;
+/**
+ * Cms Model
+ */
+class Coin extends Eloquent   {
+	
+	/**
+	 * The database table used by the model.
+	 *
+	 * @var string
+	 */
+	 
+	protected $table = 'coins';
 
-use Illuminate\Database\Eloquent\Model;
-
-class Coin extends Model
-{
-    /**
-     * The database table used by the model.
-     *
-     * @var string
-     */
-    protected $table = 'coins';
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array
-     */
-    protected $fillable = [
-        // add your fillable columns here, e.g. 'name', 'symbol', 'value'
-    ];
-
-    // Optionally specify primary key if different than 'id'
-    // protected $primaryKey = 'coin_id';
-
-    // Optionally disable timestamps if you don't have created_at and updated_at columns
-    // public $timestamps = false;
+	
+	
 }

@@ -24,8 +24,7 @@
                     </div>
                 </div>
                 <div class="panel-body">
-{{ Form::open(['role' =>'form','route'=>'admin.saveAnswer',
-'enctype' => 'multipart/form-data', 'id'=>'AddAnswerForm']) }}
+                    {{ Form::open(['role' =>'form','route'=>'admin.saveAnswer','enctype' => 'multipart/form-data', 'id'=>'AddAnswerForm']) }}
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
@@ -33,8 +32,7 @@
                                <select name="vibe_question_id" class="form-control">
                                 <option value="">Select Question</option>
                                 @foreach ($questions as $question)
-<option value="{{$question->id}}" {{ old('vibe_question_id') == $question->id ? 'selected' : '' }}>
-{{ \Illuminate\Support\Str::limit($question->question_text ?? '', 50, '...') }}</option>
+                                     <option value="{{$question->id}}" {{ old('vibe_question_id') == $question->id ? 'selected' : '' }}>{{ \Illuminate\Support\Str::limit($question->question_text ?? '', 50, '...') }}</option>
                                 @endforeach
                                </select>
                                 @if ($errors->has('vibe_question_id'))
@@ -49,8 +47,7 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="question_text">Answer<span class="red_lab"> *</span></label>
-{{ Form::text('answer_text', old('answer_text'), ['class' => 'form-control',
-'placeholder' => 'Answer', 'required' => 'required']) }}
+                              {{ Form::text('answer_text', old('answer_text'), ['class' => 'form-control', 'placeholder' => 'Answer', 'required' => 'required']) }}
 
                                 @if ($errors->has('answer_text'))
                                 <span class="invalid-feedback" role="alert">
@@ -69,8 +66,7 @@
                     <div class="form-group">
 
                         <button type="submit" class="btn btn-primary">Submit</button>
-<a href="{{route('admin.listAnswer')}}" class="btn btn-default">
-<i class="icon-refresh"></i> {{ trans("Cancel") }}</a>
+                        <a href="{{route('admin.listAnswer')}}" class="btn btn-default"><i class="icon-refresh"></i> {{ trans("Cancel") }}</a>
                     </div>
                 </div>
             </div>
@@ -93,7 +89,7 @@
                     
                 },
                 vibe_question_id: {
-                    required: true,
+                    required: true,       
                 },
                
             },
@@ -113,6 +109,7 @@
             errorElement: "span",
             highlight: function(element, errorClass, validClass) {
                 $(element).parents('.form-group').addClass('error');
+                //$('.invalid-feedback').hide();
             },
             unhighlight: function(element, errorClass, validClass) {
                 $(element).parents('.form-group').removeClass('error');
@@ -123,5 +120,7 @@
         });
     });
 </script>
+
+
 
 @stop

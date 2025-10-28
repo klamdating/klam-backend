@@ -8,7 +8,7 @@
 <div class="panel-body">
 	{!! Form::open(['role' => 'form','route' => 'sendPassword','id' => 'forgotPassword','class'=>'pwdForm']) !!}
 		<div class="form-group has-feedback">
-			{{ Form::email('email', null, ['placeholder' => 'Email','class'=>'form-control','required'=>'required']) }}
+			{{ Form::email('email', null, ['placeholder' => 'Email address','class'=>'form-control','required'=>'required']) }}
 			@if ($errors->has('email'))
 				<span class="invalid-feedback login-error-font-size" role="alert">
 					<strong>{{ $errors->first('email') }}</strong>

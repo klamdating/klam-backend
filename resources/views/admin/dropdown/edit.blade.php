@@ -2,11 +2,12 @@
 @section('content')
 <script type="text/javascript" src="https://cdn.ckeditor.com/4.4.7/full/ckeditor.js"></script>
 <div class="header">
+  <h1 class="page-header">
+
+  </h1>
   <ol class="breadcrumb">
   	<li><a href="{{ Route('admin.dashboard') }}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
-      <li class="active"><a href="{{ route('dropdown_index',['name'=>$type]) }}" >
-		{{ ucwords(str_replace("_"," ",$type)) }} </a>
-	</li>
+      <li class="active"><a href="{{ route('dropdown_index',['name'=>$type]) }}" >{{ ucwords(str_replace("_"," ",$type)) }} </a></li>
       <li class="active">{{ trans("Edit") }}</li>
     </ol>
 </div>
@@ -34,7 +35,7 @@
 							</div>
 							<div class="box-footer">
 								<button type="submit" class="btn btn-primary">Submit</button>
-	<a href="{{ url('/admin/dropdown/index/'.$type) }}" class="btn btn-default">{{ trans("Cancel") }}</a>
+								<a href="{{ url('/admin/dropdown/index/'.$type) }}" class="btn btn-default">{{ trans("Cancel") }}</a>
 							</div>
 						</div>
 					{!! Form::close() !!}
@@ -43,9 +44,10 @@
 		</div>
 	</section>
 	<?php  $constant = ''; ?>
-	<script>
-	$(function() {
-		window.formReference =  $("#dropDownForm").validate({
+	<script>		
+	$(function() {	
+		// Form Validation
+		window.formReference =  $("#dropDownForm").validate({			
 			rules:{
 				name:{
 					required: true,
@@ -54,10 +56,13 @@
 					notNumber:true
 				},
 			},
-			messages: {
-				name: {minlength:"Please enter name (minimum 2 characters and maximum 30 characters).",
-					maxlength:"Please enter name (minimum 2 characters and maximum 30 characters)."},
-				},
+			   messages: {
+            name: {
+                required: "Please enter name.",
+                minlength: "Please enter name (minimum 2 characters and maximum 30 characters).",
+                maxlength: "Please enter name (minimum 2 characters and maximum 30 characters)."
+            },
+        },
 			errorClass: "help-inline",
 					errorElement: "span",
 					highlight:function(element, errorClass, validClass) {
@@ -67,7 +72,7 @@
 					unhighlight: function(element, errorClass, validClass) {
 						$(element).parents('.form-group').removeClass('error');
 						$(element).parents('.form-group').addClass('success');
-					},
+					},		
 				});
 			});
 		</script>

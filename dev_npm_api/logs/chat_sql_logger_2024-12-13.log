@@ -1,0 +1,25 @@
+Time: 2024-12-13 01:42:09 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 12;
+====================
+
+Time: 2024-12-13 01:42:39 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='12') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='12')  or (to_id ='12' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-12-13 01:42:39 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='12' and i.status = '0'
+====================
+
+Time: 2024-12-13 01:42:39 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='12') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-12-13 01:42:52 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 12;
+====================
+

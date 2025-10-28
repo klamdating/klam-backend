@@ -1,0 +1,320 @@
+Time: 2025-09-25 05:32:15 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 05:33:58 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 05:34:00 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 05:35:42 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 05:35:44 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 05:37:25 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 05:37:27 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 05:39:10 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 05:39:12 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 05:40:54 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 05:46:49 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 05:48:31 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 05:58:38 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 06:00:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 06:17:35 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 06:19:16 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 06:19:18 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 06:21:00 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 06:21:08 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 06:22:50 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 13;
+====================
+
+Time: 2025-09-25 09:10:40 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:10:40 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:12:22 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:12:22 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:12:23 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:12:23 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:12:24 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:12:24 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:12:24 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:12:25 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:12:26 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:12:26 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:12:27 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:12:28 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:12:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:12:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:12:41 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:16:47 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:16:47 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:17:08 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 09:17:08 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 18;
+====================
+
+Time: 2025-09-25 17:04:56 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 22;
+====================
+
+Time: 2025-09-25 17:04:58 PM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '22') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '22')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '22')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '22' AND i.status = 2) OR (to_id = '22' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-09-25 17:04:58 PM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '22' OR i.from_id = '22')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '22' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-09-25 17:04:58 PM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='22') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-09-25 17:04:58 PM
+
+SELECT count(*) as total from coach_invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='22') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-09-25 17:04:58 PM
+
+SELECT user_id,thumb from user_photos where user_id in (22,21) and is_primary=1
+====================
+
+Time: 2025-09-25 17:05:00 PM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.user_id) left join users sender on (sender.id=m.other_user_id) WHERE invitation_id = 97 and Not FIND_IN_SET('22', deleted_id) AND block_id !='22' order by m.id asc;
+====================
+
+Time: 2025-09-25 17:05:00 PM
+
+SELECT user_id,thumb from user_photos where user_id in (21,22,22,21,22,21,21,22,21,22,21,22,21,22,21,22,21,22,21,22,21,22,21,22,21,22,21,22) and is_primary=1
+====================
+
+Time: 2025-09-25 17:05:02 PM
+
+UPDATE `messages` SET `read_status` = 1 WHERE block_id = '' and `messages`.`invitation_id` = '97' and `messages`.`user_id` = '21'; 
+====================
+
+Time: 2025-09-25 17:05:02 PM
+
+UPDATE `invitations` SET `read_status` = 1 where `invitations`.`id` = '97' and last_message_from ='21'; 
+====================
+
+Time: 2025-09-25 17:05:02 PM
+
+select * from `invitations` WHERE `invitations`.`id` = '97'; 
+====================
+
+Time: 2025-09-25 17:05:13 PM
+
+SELECT i.status as inviteStatus, i.invitation_time as invitation_time, (SELECT COUNT(*) FROM messages WHERE messages.invitation_id = i.id AND block_id = '' AND read_status = 0 AND other_user_id = '22') AS totalUnread, i.read_status, i.deleted_id, i.last_message_from, i.last_message_to, i.id, i.from_id as from_id, i.to_id, f.full_name as fromFullName, f.status as fromStatus, f.image as fromImage, t.full_name as toFullName, t.status as toStatus, t.image as toImage, i.last_message, i.last_message_time, i.last_message_type, CASE   WHEN EXISTS (     SELECT 1 FROM user_feedbacks uf     WHERE uf.invitation_id = i.id AND (uf.from_id = '22')  ) THEN 1 ELSE 0 END AS isFeedbackDone, CASE   WHEN EXISTS (     SELECT 1 FROM userMobile_requests umr     WHERE umr.invitation_id = i.id AND (umr.from_id = '22')  ) THEN 1 ELSE 0 END AS isMobileRequestDone FROM invitations as i LEFT JOIN users as f ON (f.id = i.from_id) LEFT JOIN users as t ON (t.id = i.to_id) WHERE f.status = 1 AND t.status = 1 AND i.last_message_from IS NOT NULL AND ((from_id = '22' AND i.status = 2) OR (to_id = '22' AND i.status = 2)) ORDER BY i.updated_at DESC
+====================
+
+Time: 2025-09-25 17:05:13 PM
+
+SELECT COUNT(*) AS total
+FROM (
+    SELECT MAX(i.id) AS latest_id
+    FROM invitations AS i
+    LEFT JOIN users AS f ON f.id = i.from_id
+    LEFT JOIN users AS t ON t.id = i.to_id
+    WHERE f.status = 1
+      AND t.status = 1
+      AND (i.to_id = '22' OR i.from_id = '22')
+      AND i.status = '0'
+    GROUP BY 
+      CASE 
+          WHEN i.from_id = '22' THEN i.to_id
+          ELSE i.from_id
+      END
+) AS grouped_invitations
+====================
+
+Time: 2025-09-25 17:05:13 PM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='22') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-09-25 17:05:13 PM
+
+SELECT count(*) as total from coach_invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='22') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-09-25 17:05:13 PM
+
+SELECT user_id,thumb from user_photos where user_id in (22,21) and is_primary=1
+====================
+
+Time: 2025-09-25 17:05:26 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 22;
+====================
+

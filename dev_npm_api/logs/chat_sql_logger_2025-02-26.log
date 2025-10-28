@@ -1,0 +1,400 @@
+Time: 2025-02-26 10:19:57 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:19:57 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:20:04 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:20:05 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:20:49 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:20:57 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:21:03 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4')  or (to_id ='4' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2025-02-26 10:21:03 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4' and i.status = '0'
+====================
+
+Time: 2025-02-26 10:21:03 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-02-26 10:21:03 AM
+
+SELECT user_id,thumb from user_photos where user_id in (17,4) and is_primary=1
+====================
+
+Time: 2025-02-26 10:21:03 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4')  or (to_id ='4' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2025-02-26 10:21:03 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4' and i.status = '0'
+====================
+
+Time: 2025-02-26 10:21:03 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-02-26 10:21:03 AM
+
+SELECT user_id,thumb from user_photos where user_id in (17,4) and is_primary=1
+====================
+
+Time: 2025-02-26 10:21:05 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.user_id) left join users sender on (sender.id=m.other_user_id) WHERE invitation_id = 2 and Not FIND_IN_SET('4', deleted_id) AND block_id !='4' order by m.id asc;
+====================
+
+Time: 2025-02-26 10:21:05 AM
+
+SELECT user_id,thumb from user_photos where user_id in (17,4,17,4,17,4,17,4,4,17,4,17,17,4,4,17,4,17,17,4,17,4,4,17) and is_primary=1
+====================
+
+Time: 2025-02-26 10:21:05 AM
+
+UPDATE `messages` SET `read_status` = 1 WHERE block_id = '' and `messages`.`invitation_id` = '2' and `messages`.`user_id` = '17'; 
+====================
+
+Time: 2025-02-26 10:21:05 AM
+
+UPDATE `invitations` SET `read_status` = 1 where `invitations`.`id` = '2' and last_message_from ='17'; 
+====================
+
+Time: 2025-02-26 10:21:05 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '2'; 
+====================
+
+Time: 2025-02-26 10:21:09 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.user_id) left join users sender on (sender.id=m.other_user_id) WHERE invitation_id = 2 and Not FIND_IN_SET('4', deleted_id) AND block_id !='4' order by m.id asc;
+====================
+
+Time: 2025-02-26 10:21:09 AM
+
+SELECT user_id,thumb from user_photos where user_id in (17,4,17,4,17,4,17,4,4,17,4,17,17,4,4,17,4,17,17,4,17,4,4,17) and is_primary=1
+====================
+
+Time: 2025-02-26 10:21:09 AM
+
+UPDATE `messages` SET `read_status` = 1 WHERE block_id = '' and `messages`.`invitation_id` = '2' and `messages`.`user_id` = '17'; 
+====================
+
+Time: 2025-02-26 10:21:09 AM
+
+UPDATE `invitations` SET `read_status` = 1 where `invitations`.`id` = '2' and last_message_from ='17'; 
+====================
+
+Time: 2025-02-26 10:21:09 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '2'; 
+====================
+
+Time: 2025-02-26 10:21:10 AM
+
+SELECT status FROM users WHERE id = '17'
+====================
+
+Time: 2025-02-26 10:21:10 AM
+
+SELECT * FROM user_blocks WHERE user_id = 4 AND block_user_id = '17'
+====================
+
+Time: 2025-02-26 10:21:10 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4','2', '4', 'Missed Call',  CURRENT_TIMESTAMP,'17','');
+====================
+
+Time: 2025-02-26 10:21:10 AM
+
+INSERT INTO `messages` (`user_id`, `invitation_id`, `type`, `message`, `created_at`,`other_user_id`,`block_id`) VALUES ( '4','2', '4', 'Missed Call',  CURRENT_TIMESTAMP,'17','');
+====================
+
+Time: 2025-02-26 10:21:10 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,receiver.device_type as receiverDeviceType,receiver.notification_status as receiverNotificationSatus,sender.notification_status as senderNotificationSatus,sender.device_type as senderDeviceType,receiver.device_token as receiverDeviceToken,sender.device_token as senderDeviceToken,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.other_user_id) left join users sender on (sender.id=m.user_id) WHERE invitation_id = 2 order by m.id desc limit 1;
+====================
+
+Time: 2025-02-26 10:21:10 AM
+
+SELECT user_id,thumb from user_photos where user_id in (17,4) and is_primary=1
+====================
+
+Time: 2025-02-26 10:21:13 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4')  or (to_id ='4' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2025-02-26 10:21:13 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4' and i.status = '0'
+====================
+
+Time: 2025-02-26 10:21:13 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-02-26 10:21:13 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4,17) and is_primary=1
+====================
+
+Time: 2025-02-26 10:24:26 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:24:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:24:32 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:29:32 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:31:29 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:31:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:31:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:31:31 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:31:38 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:31:40 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:37:12 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:37:12 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:37:15 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:37:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:37:26 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:37:56 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:38:06 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:38:22 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:38:24 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:38:25 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:38:36 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:38:48 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:38:49 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:38:51 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:39:00 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4')  or (to_id ='4' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2025-02-26 10:39:00 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4' and i.status = '0'
+====================
+
+Time: 2025-02-26 10:39:00 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-02-26 10:39:00 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4,17) and is_primary=1
+====================
+
+Time: 2025-02-26 10:39:00 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='4') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='4')  or (to_id ='4' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2025-02-26 10:39:00 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='4' and i.status = '0'
+====================
+
+Time: 2025-02-26 10:39:00 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='4') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2025-02-26 10:39:00 AM
+
+SELECT user_id,thumb from user_photos where user_id in (4,17) and is_primary=1
+====================
+
+Time: 2025-02-26 10:39:03 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.user_id) left join users sender on (sender.id=m.other_user_id) WHERE invitation_id = 2 and Not FIND_IN_SET('4', deleted_id) AND block_id !='4' order by m.id asc;
+====================
+
+Time: 2025-02-26 10:39:03 AM
+
+SELECT user_id,thumb from user_photos where user_id in (17,4,17,4,17,4,17,4,4,17,4,17,17,4,4,17,4,17,17,4,17,4,4,17,17,4) and is_primary=1
+====================
+
+Time: 2025-02-26 10:39:03 AM
+
+UPDATE `messages` SET `read_status` = 1 WHERE block_id = '' and `messages`.`invitation_id` = '2' and `messages`.`user_id` = '17'; 
+====================
+
+Time: 2025-02-26 10:39:03 AM
+
+UPDATE `invitations` SET `read_status` = 1 where `invitations`.`id` = '2' and last_message_from ='17'; 
+====================
+
+Time: 2025-02-26 10:39:03 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '2'; 
+====================
+
+Time: 2025-02-26 10:39:04 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:39:05 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:39:05 AM
+
+SELECT m.*,m.message as last_message,m.user_id as from_id,m.other_user_id as to_id,receiver.full_name as receiverFullName,sender.full_name as senderFullName FROM `messages` m left join users receiver on (receiver.id=m.user_id) left join users sender on (sender.id=m.other_user_id) WHERE invitation_id = 2 and Not FIND_IN_SET('4', deleted_id) AND block_id !='4' order by m.id asc;
+====================
+
+Time: 2025-02-26 10:39:05 AM
+
+SELECT user_id,thumb from user_photos where user_id in (17,4,17,4,17,4,17,4,4,17,4,17,17,4,4,17,4,17,17,4,17,4,4,17,17,4) and is_primary=1
+====================
+
+Time: 2025-02-26 10:39:06 AM
+
+UPDATE `messages` SET `read_status` = 1 WHERE block_id = '' and `messages`.`invitation_id` = '2' and `messages`.`user_id` = '17'; 
+====================
+
+Time: 2025-02-26 10:39:06 AM
+
+UPDATE `invitations` SET `read_status` = 1 where `invitations`.`id` = '2' and last_message_from ='17'; 
+====================
+
+Time: 2025-02-26 10:39:06 AM
+
+select * from `invitations` WHERE `invitations`.`id` = '2'; 
+====================
+
+Time: 2025-02-26 10:44:05 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+
+Time: 2025-02-26 10:48:40 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4;
+====================
+

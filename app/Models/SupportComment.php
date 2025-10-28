@@ -1,33 +1,31 @@
-<?php
-
-declare(strict_types=1);
-
-namespace App\Models;
-
-use Illuminate\Database\Eloquent\Model;
+<?php 
+namespace App\Models; 
+use Eloquent;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/**
- * Class SupportComment
- *
- * Represents a comment on a support ticket.
- */
-final class SupportComment extends Model
-{
-    /**
-     * The database table used by the model.
-     *
-     * @var string
-     */
-    protected $table = 'support_comments';
 
-    /**
-     * Get the user who posted the comment.
-     *
-     * @return BelongsTo
-     */
-    public function user(): BelongsTo
+/**
+ * Cms Model
+ */
+class SupportComment extends Eloquent   {
+	
+	/**
+	 * The database table used by the model.
+	 *
+	 * @var string
+	 */
+	 
+	protected $table = 'support_comments';
+	
+	public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
+
+	public function support()
+{
+    return $this->belongsTo(Support::class, 'support_id');
+}
+
+	
 }

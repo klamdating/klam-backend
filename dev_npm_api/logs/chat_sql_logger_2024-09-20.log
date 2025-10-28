@@ -1,0 +1,1585 @@
+Time: 2024-09-20 04:50:52 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 04:55:53 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 05:54:56 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 05:59:57 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:00:00 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:00:27 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='7') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='7')  or (to_id ='7' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-09-20 06:00:27 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='7' and i.status = '0'
+====================
+
+Time: 2024-09-20 06:00:27 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='7') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-09-20 06:05:27 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:05:35 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:10:37 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:10:39 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:11:13 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 06:16:13 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:16:17 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:21:17 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 06:26:17 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:26:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:31:32 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:31:35 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:36:36 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:36:40 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:41:42 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:41:47 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:46:49 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:46:58 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:51:59 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:52:03 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:57:04 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 06:57:09 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:02:11 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:02:14 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:07:15 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:07:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:12:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:12:23 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:17:25 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:17:29 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:22:30 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:22:34 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:27:35 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:27:38 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:32:40 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:32:45 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:37:46 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:37:50 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:42:51 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:42:54 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:47:56 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:47:59 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:53:01 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:53:03 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:58:04 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 07:58:08 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:03:09 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:03:12 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:08:14 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:08:18 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:13:20 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:13:22 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:18:24 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:18:27 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:23:28 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:23:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:28:32 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:28:35 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:33:36 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:33:39 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:38:40 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:38:44 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:43:45 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:43:48 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:48:50 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:48:53 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:53:54 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:53:56 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 08:58:00 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 08:59:23 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 08:59:44 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 09:04:44 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 09:04:48 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 09:09:48 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 09:14:48 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 09:14:52 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 09:19:54 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 09:19:56 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 09:24:58 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 09:25:01 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 09:30:03 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 09:30:05 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 09:32:58 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 09:33:13 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 09:33:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 09:35:31 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 09:35:48 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 09:37:04 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 09:37:22 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 09:40:41 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 09:40:59 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 09:46:00 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 09:46:02 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 09:51:02 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 09:56:02 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 09:56:17 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:01:18 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:01:21 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:06:23 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:06:26 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:11:27 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:11:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:16:31 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:16:35 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:21:37 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:21:40 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:26:42 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:27:12 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:32:14 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:32:27 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:37:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:37:33 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:42:34 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:42:37 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:47:39 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:47:42 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:50:38 AM
+
+SELECT i.status as inviteStatus,(select count(*) from messages where messages.invitation_id = i.id and block_id ='' and read_status=0 and (other_user_id ='7') ) as totalUnread, i.read_status,i.deleted_id,i.last_message_from,i.last_message_to,i.id,i.from_id as from_id,i.to_id,f.full_name as fromFullName,f.status as fromStatus,f.image as fromImage,t.full_name as toFullName,t.status as toStatus,t.image as toImage,i.last_message,i.last_message_time,i.last_message_type from invitations as i left join users as f on (f.id=i.last_message_from) left join users as t on(t.id =i.last_message_to) where f.status=1 and t.status =1 and ((from_id ='7')  or (to_id ='7' and i.status=2))  order by i.updated_at desc
+====================
+
+Time: 2024-09-20 10:50:38 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and to_id ='7' and i.status = '0'
+====================
+
+Time: 2024-09-20 10:50:38 AM
+
+SELECT count(*) as total from invitations as i left join users as f on (f.id=i.from_id) left join users as t on(t.id =i.to_id) where f.status=1 and t.status =1 and (last_message_to ='7') and i.status = 2 and i.read_status=0
+====================
+
+Time: 2024-09-20 10:55:38 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 10:55:40 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 11:00:42 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 11:00:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 11:02:10 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:03:12 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:03:29 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:05:58 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:06:19 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:08:25 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:08:42 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:13:42 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 11:13:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 11:17:08 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:17:30 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:18:39 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:18:57 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:23:57 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 11:24:00 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 11:25:30 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:25:50 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:26:24 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:26:38 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:31:38 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 11:31:44 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 11:32:15 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:32:32 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:34:29 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:34:46 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:36:04 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:36:22 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:41:22 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 11:41:26 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 11:46:26 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 11:51:26 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 11:51:31 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 11:56:33 AM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 11:56:35 AM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:01:37 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:01:40 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:06:42 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:06:45 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:11:47 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:11:50 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:16:52 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:17:02 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:22:03 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:22:08 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:27:09 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:27:12 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:32:14 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:32:16 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:37:17 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:37:20 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:42:21 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:42:24 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:47:26 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:47:29 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:50:15 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 12:52:17 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 12:52:35 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 12:54:18 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 12:54:36 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 12:59:36 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 12:59:40 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 13:04:40 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 13:09:40 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 13:09:43 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 13:14:45 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 13:14:47 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 13:19:49 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 13:19:52 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 13:22:57 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 13:25:14 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 13:25:32 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 13:30:32 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 13:30:35 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 13:35:35 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 13:40:35 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 13:40:39 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 13:40:47 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 13:45:22 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 4201;
+====================
+
+Time: 2024-09-20 13:50:22 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 13:50:25 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 13:55:27 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 13:55:30 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:00:31 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:00:39 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:05:40 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:05:44 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:10:46 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:10:56 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:15:57 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:16:01 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:19:08 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:24:08 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:29:08 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:29:11 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:34:12 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:34:14 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:39:16 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:39:19 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:44:21 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:44:23 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:49:24 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:49:27 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:54:29 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:54:31 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:59:33 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 14:59:35 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:04:37 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:04:39 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:09:41 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:09:44 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:14:45 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:14:49 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:19:52 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:19:55 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:24:58 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:25:09 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:30:11 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:30:14 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:35:16 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:35:18 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:40:20 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:40:31 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:45:33 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:45:36 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:50:38 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:50:43 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:55:45 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 15:55:51 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:00:52 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:00:59 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:06:01 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:06:04 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:11:06 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:11:09 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:16:12 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:16:15 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:21:17 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:21:20 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:26:22 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:26:25 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:31:27 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:31:32 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:36:34 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:36:37 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:41:39 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:41:43 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:46:44 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:46:47 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:51:49 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:51:52 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 16:56:54 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 17:45:04 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 17:46:03 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 17:46:22 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 17:50:28 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 17:55:28 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 18:00:28 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 18:00:32 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 18:05:34 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 18:05:36 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 18:10:20 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 18:15:20 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 18:20:20 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 18:20:31 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 18:25:33 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 18:25:43 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 18:30:45 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 18:30:47 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 18:35:49 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 18:35:59 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 18:41:01 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 23:15:08 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 23:20:10 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 23:25:07 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 23:30:08 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 23:30:11 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 23:35:13 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 23:35:16 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 23:40:18 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 23:40:22 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 23:45:24 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 23:45:44 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 23:50:45 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 23:50:58 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 23:56:00 PM
+
+UPDATE `users` SET `is_online` = '0' WHERE `users`.`id` = 7;
+====================
+
+Time: 2024-09-20 23:56:04 PM
+
+UPDATE `users` SET `is_online` = '1' WHERE `users`.`id` = 7;
+====================
+
