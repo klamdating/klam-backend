@@ -2507,8 +2507,127 @@ return response()->json([
         ]);
     }
 
-
     public function uploadPhoto(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'image.*'       => 'required|image|mimes:jpeg,jpg,png,gif|max:1024',
+            'photo_type'    => 'required|in:0,1'
+        ]);
+
+        if ($validator->fails()) {
+            $messages = $validator->messages();
+            if ($messages->count() > 0) {
+                foreach ($messages->all() as $message) {
+                    $this->msg = $message;
+                    $this->status = 201;
+                    break;
+                }
+            }
+        } else {
+            try {
+                $uploadedFiles = $request->file('image');
+                $userId = JWTAuth::user()->id;
+                $uploadPath = "/uploads/users/" . $userId . "/";
+
+                $uploadedImages = [];
+
+                foreach ($uploadedFiles as $file) {
+
+                    // Upload original image
+                    $fileName = fileUpload($file, '', $uploadPath);
+
+                    // Create thumbnail
+                    resize_image(
+                        $uploadPath . $fileName,
+                        150,
+                        150,
+                        false,
+                        [
+                            'folder' => public_path() . $uploadPath,
+                            'file' => 'thumb-' . $fileName,
+                            'type' => ''
+                        ]
+                    );
+
+                    // Prepare data for DB insert
+                    $data = [
+                        'user_id'    => $userId,
+                        'image'      => $fileName,
+                        'thumb'      => 'thumb-' . $fileName,
+                        'photo_type' => $request->photo_type,
+                        'is_primary' => 0,
+                        'created_at' => now(),
+                        'updated_at' => now()
+                    ];
+
+                    // If no primary photo exists, make first uploaded photo primary
+                    $hasPrimary = DB::table('user_photos')
+                        ->where('user_id', $userId)
+                        ->where('is_primary', 1)
+                        ->exists();
+
+                    if (!$hasPrimary) {
+                        $data['is_primary'] = 1;
+                    }
+
+                    $photoId = DB::table('user_photos')->insertGetId($data);
+
+                    $uploadedImages[] = [
+                        'id'         => $photoId,
+                        'is_primary' => $data['is_primary'],
+                        'image'      => url($uploadPath . $data['image']),
+                        'thumb'      => url($uploadPath . $data['thumb']),
+                        'photo_type' => $data['photo_type'],
+                    ];
+                }
+
+                // Update profile completion if needed
+                $count = DB::table('user_photos')
+                    ->where('user_id', $userId)
+                    ->where('photo_type', 0)
+                    ->count();
+
+                $user = User::find($userId);
+                if ($user->is_profile_completed < 6 && $count >= 4) {
+                    if ($user->photo_verified == 1) {
+                        $user->is_profile_completed = 6;
+                        $user->save();
+
+                        if (!empty($user->parent_id)) {
+                            $parentDetails = User::find($user->parent_id);
+                            if ($parentDetails) {
+                                $notification_data = [
+                                    "user_id" => $parentDetails->id,
+                                    "type" => "ReferralJoined",
+                                    "title" => "One of user joined with your referral code.",
+                                    "description" => "One of user joined with your referral code.",
+                                    "link_id" => $user->id
+                                ];
+                                Helper2::sendPushNotification($parentDetails, $notification_data);
+                            }
+                        }
+                    }
+                }
+
+                $this->data = $uploadedImages;
+                $this->msg = __("messages.photo_upload");
+                $this->status = 200;
+            } catch (\Throwable $e) {
+                $this->msg = $e->getMessage();
+                $this->status = 201;
+            }
+        }
+
+        return response()->json([
+            'msg' => $this->msg,
+            'status' => $this->status,
+            'data' => $this->data ?? []
+        ]);
+    }
+
+
+
+    public function uploadPhoto_singleImage(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'image'         => 'required|image|mimes:jpeg,jpg,png,gif|max:1024',
